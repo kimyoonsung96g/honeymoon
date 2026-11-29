@@ -861,7 +861,7 @@ OFFICIAL_S2 = {
           "ci": "2027-09-12", "co": "2027-09-16", "nights": 4,
           "room": ["ponent"], "cancel": "Free cancellation", "meal": "Bed & Breakfast"},
     "3": {"site": "세비야 센터 공식(Hoteles Center)", "engine": "mirai",
-          "host": "www.hotelescenter.es", "path": "/en/bookingstep1/",
+          "host": "www.hotelescenter.es", "path": "/en/bookingstep1/", "home": "https://www.hotelescenter.es/en/",
           "chain": "410", "idtoken": "33409455", "idchain": "500343",
           "ci": "2027-09-16", "co": "2027-09-19", "nights": 3,
           "room": ["standard"], "exclude": ["extra bed", "suite"]},
@@ -884,7 +884,7 @@ OFFICIAL_S3 = {
           "ci": "2027-09-12", "co": "2027-09-15", "nights": 3,
           "room": ["standard"], "exclude": ["single"]},
     "3": {"site": "세비야 센터 공식(Hoteles Center)", "engine": "mirai",
-          "host": "www.hotelescenter.es", "path": "/en/bookingstep1/",
+          "host": "www.hotelescenter.es", "path": "/en/bookingstep1/", "home": "https://www.hotelescenter.es/en/",
           "chain": "410", "idtoken": "33409455", "idchain": "500343",
           "ci": "2027-09-15", "co": "2027-09-18", "nights": 3,
           "room": ["standard"], "exclude": ["extra bed", "suite"]},
@@ -1211,33 +1211,58 @@ def mirai_opt(card, prefix):
 
 
 def mirai_click(page, cfg, prefix):
-    """카드의 해당 옵션을 실제 클릭으로 고르고, 화면에서 골라진 것을 확인한다."""
-    for _ in range(3):
+    """카드의 해당 옵션을 실제 클릭으로 고르고, 화면에서 골라진 것을 확인한다.
+    (화면이 다시 그려지며 요소가 바뀌므로 매번 다시 찾고, 안 되면 글자·좌표 클릭으로도 시도한다)"""
+    for attempt in range(4):
         idx, card = mirai_pick(mirai_cards(page), cfg)
         o = mirai_opt(card, prefix)
         if not card or not o:
             return False
         if o.get("checked"):
             return True
+        # 앞선 선택으로 아직 다시 그리는 중이면 기다렸다 누른다
+        try:
+            page.wait_for_load_state("networkidle", timeout=6000)
+        except Exception:
+            pass
+        page.wait_for_timeout(1500)
         try:
             h = page.evaluate_handle(MIRAI_CLICK_JS, [idx, prefix.lower()])
             el = h.as_element() if h else None
         except Exception:
             el = None
         if el is None:
-            return False
+            page.wait_for_timeout(3000)
+            continue
         try:
-            el.scroll_into_view_if_needed(timeout=5000)
+            el.scroll_into_view_if_needed(timeout=8000)
         except Exception:
             pass
-        try:
-            el.click(timeout=8000)
-        except Exception:
+        clicked = False
+        for how in ("normal", "label", "force", "point"):
             try:
-                el.click(timeout=8000, force=True)
+                if how == "normal":
+                    el.click(timeout=10000)
+                elif how == "label":
+                    lab = el.query_selector("ui-text") or el
+                    lab.click(timeout=6000)
+                elif how == "force":
+                    el.click(timeout=8000, force=True)
+                else:
+                    box = el.bounding_box()
+                    if not box:
+                        continue
+                    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                clicked = True
             except Exception:
-                return False
-        for _ in range(6):
+                clicked = False
+            if clicked:
+                break
+        if not clicked:
+            page.wait_for_timeout(3000)
+            continue
+        # 선택이 화면에 반영될 때까지(요금이 다시 계산될 때까지) 기다린다
+        for _ in range(12):
             page.wait_for_timeout(1500)
             _, c2 = mirai_pick(mirai_cards(page), cfg)
             o2 = mirai_opt(c2, prefix)
@@ -1249,10 +1274,48 @@ def mirai_click(page, cfg, prefix):
 def fetch_official_mirai(page, key, cfg):
     """mirai 예약엔진 화면에서 무료 취소·조식 포함 요금(숙박 전체, 회원 혜택 적용가)을 읽는다."""
     url = mirai_url(cfg)
-    try:
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    except Exception as e:
-        return None, f"공식 사이트 열기 실패: {str(e)[:80]}"
+    home = cfg.get("home")
+
+    def blocked():
+        try:
+            t = page.inner_text("body")[:800]
+        except Exception:
+            t = ""
+        return any(k in t for k in ("403 ERROR", "Request blocked", "Access Denied", "비정상적인 트래픽"))
+
+    # 호텔 홈페이지를 먼저 열어 쿠키를 받고(WAF 통과), 예약 화면을 연다.
+    # 차단 화면(403)이 나오면 홈페이지부터 다시 시도한다.
+    ok = False
+    for attempt in range(3):
+        if home:
+            try:
+                page.goto(home, wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_timeout(5000)
+            except Exception:
+                pass
+        try:
+            if home:
+                page.goto(url, wait_until="domcontentloaded", timeout=60000, referer=home)
+            else:
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        except Exception as e:
+            print(f"  {cfg['site']}: 화면 열기 오류({attempt + 1}/3) {str(e)[:80]}")
+            page.wait_for_timeout(6000)
+            continue
+        page.wait_for_timeout(3000)
+        if not blocked():
+            ok = True
+            break
+        print(f"  {cfg['site']}: 차단 화면(403) - {attempt + 1}/3번째 재시도")
+        page.wait_for_timeout(10000)
+    if not ok:
+        try:
+            body = page.inner_text("body")[:800]
+        except Exception:
+            body = ""
+        save_debug(f"official_{key}.txt",
+                   f"=== {cfg['site']} {cfg['ci']}~{cfg['co']} / 차단됨 ===\n{url}\n\n{body}")
+        return None, "공식 사이트가 자동 조회를 차단함 (403·잠시 후 재시도)"
     # 쿠키 안내가 떠 있으면 닫아 둔다(없으면 그냥 지나감)
     try:
         b = page.get_by_role("button", name=re.compile(r"accept|agree", re.I)).first
@@ -1263,7 +1326,7 @@ def fetch_official_mirai(page, key, cfg):
         pass
 
     cards, card = [], None
-    for _ in range(14):
+    for _ in range(18):
         page.wait_for_timeout(4000)
         cards = mirai_cards(page)
         _, card = mirai_pick(cards, cfg)
@@ -1470,6 +1533,8 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
                     orec["per_night"] = ov["per_night"]
                 else:
                     orec.pop("per_night", None)
+                # 조회하면서 남긴 메모(무료 취소 요금 없음·조식 선택 실패 등)
+                orec["note"] = ov.get("note")
                 if ov.get("public") is not None:
                     orec["public"] = {"amt": round(ov["public"], 2), "krw": to_krw(ov["public"])}
                 else:
