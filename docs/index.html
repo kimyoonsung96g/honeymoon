@@ -624,9 +624,10 @@ function renderHotels(){
         const money=(a)=> of.cur==='EUR' ? `€${Number(a).toLocaleString('ko-KR',{maximumFractionDigits:2})}` : `${Math.round(a).toLocaleString('ko-KR')}원`;
         const parts=[];
         const krwOf=o=> (of.cur==='EUR' && o && o.amt) ? Math.round(o.amt*fx) : ((o&&o.krw)||0);
-        if(of.public && of.public.amt) parts.push(`일반 ${money(of.public.amt)} (약 ${fmt(krwOf(of.public))})`);
-        if(of.member && of.member.amt) parts.push(`회원 ${money(of.member.amt)} (약 ${fmt(krwOf(of.member))})`);
-        const b=document.createElement('strong'); b.textContent=/free cancellation/i.test(of.cancel||'')?'공식 홈페이지 무료취소·조식 ':'공식 홈페이지 조식(환불불가) ';
+        if(of.public && of.public.amt) parts.push(`일반 ${money(of.public.amt)}${of.cur==='EUR'?` (약 ${fmt(krwOf(of.public))})`:''}`);
+        if(of.member && of.member.amt) parts.push(`회원 ${money(of.member.amt)}${of.cur==='EUR'?` (약 ${fmt(krwOf(of.member))})`:''}`);
+        // 취소 조건이 확인된 호텔이 환불불가일 때만 그렇게 적고, 아직 조회 전·차단이면 기본 문구
+        const b=document.createElement('strong'); b.textContent=(!of.cancel||/free cancellation/i.test(of.cancel))?'공식 홈페이지 무료취소·조식 ':'공식 홈페이지 조식(환불불가) ';
         ol.append(b, document.createTextNode(parts.length?parts.join(' / '):(of.error||'아직 조회 전')));
         if(of.rate){ const t=document.createElement('span'); t.className='history'; t.textContent=` · ${of.rate}${of.cancel?' · '+of.cancel:''}`; ol.append(t); }
         box.append(ol);
@@ -999,10 +1000,10 @@ function s2OfficialLine(of){
   const money=a=>of.cur==='EUR'?`€${Number(a).toLocaleString('ko-KR',{maximumFractionDigits:2})}`:`${Math.round(a).toLocaleString('ko-KR')}원`;
   const krwOf=o=>(of.cur==='EUR'&&o&&o.amt)?Math.round(o.amt*fx):((o&&o.krw)||0);
   const parts=[];
-  if(of.public&&of.public.amt) parts.push(`일반 ${money(of.public.amt)} (약 ${fmt(krwOf(of.public))})`);
-  if(of.member&&of.member.amt) parts.push(`회원 ${money(of.member.amt)} (약 ${fmt(krwOf(of.member))})`);
+  if(of.public&&of.public.amt) parts.push(`일반 ${money(of.public.amt)}${of.cur==='EUR'?` (약 ${fmt(krwOf(of.public))})`:''}`);
+  if(of.member&&of.member.amt) parts.push(`회원 ${money(of.member.amt)}${of.cur==='EUR'?` (약 ${fmt(krwOf(of.member))})`:''}`);
   // 취소 조건은 호텔마다 달라서(페스타나 아레나처럼 환불불가만 있는 곳) 문구를 그에 맞춘다
-  const b=document.createElement('strong'); b.textContent=/free cancellation/i.test(of.cancel||'')?'공식 홈페이지 무료취소·조식 ':'공식 홈페이지 조식(환불불가) ';
+  const b=document.createElement('strong'); b.textContent=(!of.cancel||/free cancellation/i.test(of.cancel))?'공식 홈페이지 무료취소·조식 ':'공식 홈페이지 조식(환불불가) ';
   ol.append(b, document.createTextNode(parts.length?parts.join(' / '):(of.error||'아직 조회 전')));
   if(of.rate){const t=document.createElement('span');t.textContent=` · ${of.rate}${of.cancel?' · '+of.cancel:''}`;ol.append(t);}
   return ol;
