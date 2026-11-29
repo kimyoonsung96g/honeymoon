@@ -863,11 +863,19 @@ const S2_TOUR_DEFAULT=380000;         // 투어 3개 + 여행자보험 참고값
 const S2_AI_TOTAL=ZOETRY_AI_UPGRADE_TOTAL;   // €1,600 (2인 4박)
 const S2_CAR='https://www.kayak.co.kr/cars/PMI/2027-09-12-12h/2027-09-16-12h?sort=price_a';
 const S2_CAR_SUV=S2_CAR+'&fs=carclass=suv';
+// 공식 예약엔진(mirai) — 체크인·박수·인원(2인)을 URL에 실어 보낸다(2026-11-29 실제 예약화면으로 확인).
+// checkin=DD/MM/YYYY, nights=박수, parties=2인. 이 링크를 열면 날짜를 다시 고를 필요 없이 그 날짜 요금이 바로 뜬다.
+const MIRAI=(host,path,chain,idtoken,idchain,ci,co)=>{
+  const d=ci.split('-'), nights=Math.round((Date.parse(co)-Date.parse(ci))/86400000);
+  return `https://${host}${path}?chainSelectorValue=${chain}&checkin=${d[2]}%2F${d[1]}%2F${d[0]}`
+    +`&idtokenprovider=${idtoken}&currency=KRW&idchain=${idchain}&clientCode=&hsri=02080&lang=en&nights=${nights}`
+    +'&parties=W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119XQ%3D%3D&type=chain&step=1';
+};
 const S2_OFF={
  '1':'https://booking.ohlaboutiquehotels.com/en/bookcore/availability/ohlcrs/2027-09-08/2027-09-12/2/0/?rrc=1&adults=2&occupancies=%5B%7B%22adults%22%3A%202%2C%20%22children%22%3A%200%2C%20%22ages%22%3A%20%22%22%7D%5D&occp=1',
  '2':'https://bookings.hyattinclusivecollection.com/bookcore/availability/satorre/2027-09-12/2027-09-16/2/0/?rrc=1&adults=2&occupancies=%5B%7B%22adults%22%3A%202%2C%20%22children%22%3A%200%2C%20%22ages%22%3A%20%22%22%7D%5D&occp=1',
- '3':'https://www.hotelescenter.es/en/hotel-sevilla-center/',
- '4':'https://www.oneshothotels.com/en/hotels/porto/aliados-goldsmith/'
+ '3':MIRAI('www.hotelescenter.es','/en/bookingstep1/','410','33409455','500343','2027-09-16','2027-09-19'),   // 세비야 9/16~19
+ '4':MIRAI('www.oneshothotels.com','/reservations/bookingstep1.html','17576','100377172','501180','2027-09-19','2027-09-22')  // 포르투 9/19~22
 };
 const GHL2={'1':GHQ('Ohla Eixample Barcelona','2027-09-08','2027-09-12'),
  '2':GHQ('Zoetry Mallorca','2027-09-12','2027-09-16'),
@@ -1078,7 +1086,7 @@ function renderS2Hotels(){
 
     const act=document.createElement('div'); act.className='hotel-actions';
     const links=h.custom
-      ? [['부킹닷컴 세비야 검색','https://www.booking.com/searchresults.ko.html?ss=Sevilla&checkin=2027-09-12&checkout=2027-09-15&group_adults=2&no_rooms=1&selected_currency=KRW']]
+      ? [['부킹닷컴 세비야 검색','https://www.booking.com/searchresults.ko.html?ss=Sevilla&checkin=2027-09-16&checkout=2027-09-19&group_adults=2&no_rooms=1&selected_currency=KRW']]
       : [['부킹닷컴',h.booking],['구글 호텔',h.google],['카약',h.kayak],['공식 홈페이지',S2_OFF[h.id]]];
     for(const [t,u] of links){ const a=document.createElement('a'); a.className='btn'; a.href=u; a.target='_blank'; a.rel='noopener'; a.textContent=t; act.append(a); }
     box.append(act);
@@ -1282,9 +1290,9 @@ const S3_CAR='https://www.kayak.co.kr/cars/PMI/2027-09-08-12h/2027-09-12-12h?sor
 const S3_CAR_SUV=S3_CAR+'&fs=carclass=suv';
 const S3_OFF={
  '1':'https://bookings.hyattinclusivecollection.com/bookcore/availability/satorre/2027-09-08/2027-09-12/2/0/?rrc=1&adults=2&occupancies=%5B%7B%22adults%22%3A%202%2C%20%22children%22%3A%200%2C%20%22ages%22%3A%20%22%22%7D%5D&occp=1',
- '2':'https://www.oneshothotels.com/en/hotels/porto/aliados-goldsmith/',
- '3':'https://www.hotelescenter.es/en/hotel-sevilla-center/',
- '4':'https://www.pestana.com/en/hotel/pestana-arena-barcelona'
+ '2':MIRAI('www.oneshothotels.com','/reservations/bookingstep1.html','17576','100377172','501180','2027-09-12','2027-09-15'),  // 포르투 9/12~15
+ '3':MIRAI('www.hotelescenter.es','/en/bookingstep1/','410','33409455','500343','2027-09-15','2027-09-18'),   // 세비야 9/15~18
+ '4':MIRAI('www.pestana.com','/step1','36249','100378245','500659','2027-09-18','2027-09-22')           // 바르셀로나 9/18~22
 };
 const GHL3={'1':GHQ('Zoetry Mallorca','2027-09-08','2027-09-12'),
  '2':GHQ('One Shot Aliados Goldsmith','2027-09-12','2027-09-15'),
@@ -1480,7 +1488,7 @@ function renderS3Hotels(){
 
     const act=document.createElement('div'); act.className='hotel-actions';
     const links=h.custom
-      ? [['부킹닷컴 세비야 검색','https://www.booking.com/searchresults.ko.html?ss=Sevilla&checkin=2027-09-12&checkout=2027-09-15&group_adults=2&no_rooms=1&selected_currency=KRW']]
+      ? [['부킹닷컴 세비야 검색','https://www.booking.com/searchresults.ko.html?ss=Sevilla&checkin=2027-09-15&checkout=2027-09-18&group_adults=2&no_rooms=1&selected_currency=KRW']]
       : [['부킹닷컴',h.booking],['구글 호텔',h.google],['카약',h.kayak],['공식 홈페이지',S3_OFF[h.id]]];
     for(const [t,u] of links){ const a=document.createElement('a'); a.className='btn'; a.href=u; a.target='_blank'; a.rel='noopener'; a.textContent=t; act.append(a); }
     box.append(act);
