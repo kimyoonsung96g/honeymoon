@@ -1,5 +1,5 @@
 === 원샷 공식(One Shot) 2027-09-12~2027-09-15 / https://www.oneshothotels.com/reservations/bookingstep1.html?chainSelectorValue=17576&checkin=12%2F09%2F2027&idtokenprovider=100377172&currency=KRW&idchain=501180&clientCode=&hsri=02080&lang=en&nights=3&parties=W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119XQ%3D%3D&type=chain&step=1 ===
-선택: {'room': 'One Shot Standard', 'rate': '10% off Early booking. Do not wait any longer! · 회원 혜택 적용', 'meal': 'Breakfast included', 'cancel': 'Free cancellation Until Aug 13 + ₩35,163', 'cur': 'KRW', 'public': None, 'member': 741137.0, 'per_night': 247046.0, 'strike': 866821.0, 'note': None}
+선택: {'room': 'One Shot Standard', 'rate': '10% off Early booking. Do not wait any longer! · 회원 혜택 적용 -5%', 'meal': 'Breakfast included', 'cancel': 'Free cancellation Until Aug 13 + ₩35,163', 'cur': 'KRW', 'public': None, 'member': 741137.0, 'per_night': 247046.0, 'strike': 866821.0, 'note': None}
 메모: None
 - One Shot Standard | [{'p': '₩597,857', 'strike': False}, {'p': '₩699,228', 'strike': True}] | ₩199,281 per night
 - One Shot Executive | [{'p': '₩627,909', 'strike': False}, {'p': '₩734,391', 'strike': True}] | ₩209,298 per night
