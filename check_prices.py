@@ -1139,7 +1139,8 @@ MIRAI_CARDS_JS = r"""
     const opts = [...card.querySelectorAll('ui-pressable')].map(p => ({t: (p.innerText || '').replace(/\s+/g, ' ').trim(), checked: /checked/i.test(p.className || '')})).filter(o => o.t && o.t.length < 160);
     out.push({room: (h.innerText || '').trim(), cells: cells,
               per: perEl ? (perEl.innerText || '').trim() : '', opts: opts,
-              member: /Members' benefits applied/i.test(card.innerText || '')});
+              member: /Members' benefits applied/i.test(card.innerText || ''),
+              mbadge: ((card.innerText || '').match(/Members' benefits applied\s*-?\d+%/i) || [''])[0]});
   }
   return out;
 }
@@ -1286,7 +1287,7 @@ def fetch_official_mirai(page, key, cfg):
     # 호텔 홈페이지를 먼저 열어 쿠키를 받고(WAF 통과), 예약 화면을 연다.
     # 차단 화면(403)이 나오면 홈페이지부터 다시 시도한다.
     ok = False
-    for attempt in range(3):
+    for attempt in range(2):
         if home:
             try:
                 page.goto(home, wait_until="domcontentloaded", timeout=60000)
@@ -1299,14 +1300,14 @@ def fetch_official_mirai(page, key, cfg):
             else:
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
         except Exception as e:
-            print(f"  {cfg['site']}: 화면 열기 오류({attempt + 1}/3) {str(e)[:80]}")
+            print(f"  {cfg['site']}: 화면 열기 오류({attempt + 1}/2) {str(e)[:80]}")
             page.wait_for_timeout(6000)
             continue
         page.wait_for_timeout(3000)
         if not blocked():
             ok = True
             break
-        print(f"  {cfg['site']}: 차단 화면(403) - {attempt + 1}/3번째 재시도")
+        print(f"  {cfg['site']}: 차단 화면(403) - {attempt + 1}/2번째 재시도")
         page.wait_for_timeout(10000)
     if not ok:
         try:
@@ -1315,7 +1316,7 @@ def fetch_official_mirai(page, key, cfg):
             body = ""
         save_debug(f"official_{key}.txt",
                    f"=== {cfg['site']} {cfg['ci']}~{cfg['co']} / 차단됨 ===\n{url}\n\n{body}")
-        return None, "공식 사이트가 자동 조회를 차단함 (403·잠시 후 재시도)"
+        return None, "공식 사이트가 자동 조회를 차단함(403) — 부킹닷컴·구글 호텔 값으로 비교"
     # 쿠키 안내가 떠 있으면 닫아 둔다(없으면 그냥 지나감)
     try:
         b = page.get_by_role("button", name=re.compile(r"accept|agree", re.I)).first
@@ -1404,7 +1405,8 @@ def fetch_official_mirai(page, key, cfg):
         cancel = nr or "환불불가 요금"
     mo = mirai_opt(card, "breakfast included")
     meal = "Breakfast included" if (mo and mo.get("checked")) else "Room Only"
-    rate = " · ".join(x for x in [offer, "회원 혜택 적용" if card.get("member") else ""] if x) or "공식 요금"
+    badge = (card.get("mbadge") or "").replace("Members' benefits applied", "회원 혜택 적용").strip()
+    rate = " · ".join(x for x in [offer, badge if card.get("member") else ""] if x) or "공식 요금"
 
     res = {"room": card.get("room"), "rate": rate, "meal": meal, "cancel": cancel,
            "cur": cur, "public": None, "member": final, "per_night": per, "strike": strike,
@@ -1518,6 +1520,12 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
         oc = off_map.get(hid)
         if oc:
             orec = off_store.setdefault(hid, {})
+            # 호텔 순서가 바뀌어 같은 키에 다른 호텔 기록이 남아 있으면 추이를 이어 쓰지 않는다(헛 알림·잘못된 비교 방지)
+            if orec.get("name") and orec["name"] != oc["site"]:
+                for k in ("history", "member_history", "public", "member", "room", "rate", "cancel", "meal", "per_night"):
+                    orec.pop(k, None)
+                orec["error"] = None
+                orec["member_error"] = None
             orec["name"], orec["last_check"] = oc["site"], now.strftime("%Y-%m-%d %H:%M")
             try:
                 ov, oerr = fetch_official(page, tag + hid, oc)
