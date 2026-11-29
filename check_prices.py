@@ -13,6 +13,9 @@ prices.json의 eur_krw / eur_krw_date에 저장한다 (실패하면 저장값, �
   - 조식 포함 / 조식 포함 + 무료 취소 / 조식 미포함 / 올인클루시브
   (부킹닷컴 주소의 필터는 호텔 페이지에서 적용되지 않아서, 표의 조건 문구로 직접 구분)
 호텔(구글 호텔): 견적서와 같은 객실의 조식 포함 / 올인클루시브 표시 요금만 읽음 (카약은 자동 조회 차단으로 제외)
+호텔(공식 홈페이지): 올라·조에트리·투림(eMascaró 엔진), 아코르(ALL 회원가),
+  세비야 센터·원샷·페스타나(mirai 엔진)의 무료 취소·조식 포함 요금
+  - mirai는 예약 내용을 URL에 실어 열고, 방 카드에서 '무료 취소'와 '조식 포함'을 클릭해 고른 뒤 금액을 읽음
 항공(구글 항공편): 검색 결과 목록의 편도 최저가 + 위탁 수하물 1개(20kg) 요금 x 2인
   - 구글 항공편의 '수하물' 필터는 기내 수하물만 지원하고 위탁 수하물 필터가 없어서,
     최저가 항공편의 예약 화면에 구글이 표시하는 '첫 번째 위탁 수하물 비용'을 더한다 (2026-11 확인)
@@ -826,7 +829,27 @@ OFFICIAL = {
           "room": ["double superior"], "cancel": "Free cancellation", "meal": "Bed & Breakfast"},
 }
 
-# 일정 2 공식 홈페이지 (바르셀로나 올라 9/8~9/12 · 마요르카 조에트리 9/12~9/16)
+# ---------------- 세비야 센터·원샷·페스타나: mirai 예약엔진 ----------------
+# 호텔 공식 사이트의 예약 화면을 체크인·박수·2인을 실은 URL로 바로 열면 그 날짜 요금이 뜬다.
+# 화면은 방 카드마다 '취소 조건 / 요금(Offer) / 식사(Accommodation plan)'을 고르게 되어 있고,
+# 카드 오른쪽 아래에 지금 고른 조합의 숙박 전체 금액(회원 혜택 적용가)과 1박 평균이 나온다.
+# 기본 선택은 가장 싼 조합(보통 환불불가)이라, 실제 예약 조건인 '무료 취소 + 조식 포함'을 클릭해 고른 뒤 금액을 읽는다.
+# (페스타나 아레나 바르셀로나는 무료 취소 요금이 없어 환불불가 요금 그대로 기록한다)
+MIRAI_PARTIES = "W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119XQ%3D%3D"  # [{"adults":2,"children":[]}]
+
+
+def mirai_url(cfg):
+    """mirai 예약엔진 화면 URL (체크인 DD/MM/YYYY, 박수, 2인)."""
+    a = datetime.strptime(cfg["ci"], "%Y-%m-%d")
+    b = datetime.strptime(cfg["co"], "%Y-%m-%d")
+    nights = cfg.get("nights") or (b - a).days
+    cin = urllib.parse.quote(a.strftime("%d/%m/%Y"), safe="")
+    return (f"https://{cfg['host']}{cfg['path']}?chainSelectorValue={cfg['chain']}"
+            f"&checkin={cin}&idtokenprovider={cfg['idtoken']}&currency=KRW&idchain={cfg['idchain']}"
+            f"&clientCode=&hsri=02080&lang=en&nights={nights}&parties={MIRAI_PARTIES}&type=chain&step=1")
+
+
+# 일정 2 공식 홈페이지 (바르셀로나 올라 9/8~9/12 · 마요르카 조에트리 9/12~9/16 · 세비야 센터 9/16~9/19 · 원샷 포르투 9/19~9/22)
 OFFICIAL_S2 = {
     "1": {"site": "올라 공식(Privilege Club)", "engine": "emascaro", "cur": "auto",
           "home": "https://booking.ohlaboutiquehotels.com/en/",
@@ -837,14 +860,39 @@ OFFICIAL_S2 = {
           "url": "https://bookings.hyattinclusivecollection.com/bookcore/availability/satorre/{ci}/{co}/2/0/?rrc=1&adults=2&occupancies=" + EMAS_OCC + "&occp=1",
           "ci": "2027-09-12", "co": "2027-09-16", "nights": 4,
           "room": ["ponent"], "cancel": "Free cancellation", "meal": "Bed & Breakfast"},
+    "3": {"site": "세비야 센터 공식(Hoteles Center)", "engine": "mirai",
+          "host": "www.hotelescenter.es", "path": "/en/bookingstep1/",
+          "chain": "410", "idtoken": "33409455", "idchain": "500343",
+          "ci": "2027-09-16", "co": "2027-09-19", "nights": 3,
+          "room": ["standard"], "exclude": ["extra bed", "suite"]},
+    "4": {"site": "원샷 공식(One Shot)", "engine": "mirai",
+          "host": "www.oneshothotels.com", "path": "/reservations/bookingstep1.html",
+          "chain": "17576", "idtoken": "100377172", "idchain": "501180",
+          "ci": "2027-09-19", "co": "2027-09-22", "nights": 3,
+          "room": ["standard"], "exclude": ["single"]},
 }
 
-# 일정 3 공식 홈페이지 (마요르카 조에트리 9/8~9/12)
+# 일정 3 공식 홈페이지 (마요르카 조에트리 9/8~9/12 · 포르투 원샷 9/12~9/15 · 세비야 센터 9/15~9/18 · 페스타나 바르셀로나 9/18~9/22)
 OFFICIAL_S3 = {
     "1": {"site": "조에트리 공식(World of Hyatt)", "engine": "emascaro", "cur": "auto",
           "url": "https://bookings.hyattinclusivecollection.com/bookcore/availability/satorre/{ci}/{co}/2/0/?rrc=1&adults=2&occupancies=" + EMAS_OCC + "&occp=1",
           "ci": "2027-09-08", "co": "2027-09-12", "nights": 4,
           "room": ["ponent"], "cancel": "Free cancellation", "meal": "Bed & Breakfast"},
+    "2": {"site": "원샷 공식(One Shot)", "engine": "mirai",
+          "host": "www.oneshothotels.com", "path": "/reservations/bookingstep1.html",
+          "chain": "17576", "idtoken": "100377172", "idchain": "501180",
+          "ci": "2027-09-12", "co": "2027-09-15", "nights": 3,
+          "room": ["standard"], "exclude": ["single"]},
+    "3": {"site": "세비야 센터 공식(Hoteles Center)", "engine": "mirai",
+          "host": "www.hotelescenter.es", "path": "/en/bookingstep1/",
+          "chain": "410", "idtoken": "33409455", "idchain": "500343",
+          "ci": "2027-09-15", "co": "2027-09-18", "nights": 3,
+          "room": ["standard"], "exclude": ["extra bed", "suite"]},
+    "4": {"site": "페스타나 공식(Pestana Guest Club)", "engine": "mirai",
+          "host": "www.pestana.com", "path": "/step1",
+          "chain": "36249", "idtoken": "100378245", "idchain": "500659",
+          "ci": "2027-09-18", "co": "2027-09-22", "nights": 4,
+          "room": ["standard"], "exclude": ["suite", "premium", "family"]},
 }
 
 OFF_FIG_JS = r"""
@@ -1065,9 +1113,250 @@ def fetch_official_accor(page, key, cfg):
     return res, None
 
 
+# ---------------- 호텔 공식 홈페이지(mirai 예약엔진) ----------------
+# 방 카드마다 (방 이름, 지금 고른 조합의 숙박 전체 금액·정가·1박 평균, 고를 수 있는 옵션 목록)을 읽는다.
+MIRAI_CARDS_JS = r"""
+() => {
+  const out = [];
+  for (const h of document.querySelectorAll('ui-text[aria-level="2"], h2, h3')) {
+    let el = h, card = null;
+    for (let i = 0; i < 8 && el; i++) {
+      el = el.parentElement; if (!el) break;
+      const t = el.innerText || '';
+      if (/per night/i.test(t) && /Accommodation plan/i.test(t) && t.length < 4000) { card = el; break; }
+    }
+    if (!card) continue;
+    const perEl = [...card.querySelectorAll('ui-text')].find(t => /per night/i.test(t.innerText || ''));
+    let cells = [];
+    if (perEl && perEl.parentElement) {
+      const pv = [...perEl.parentElement.querySelectorAll('ui-view')].find(v => {
+        const xs = [...v.querySelectorAll('ui-text')];
+        return xs.length <= 3 && xs.some(t => /^[₩€]\s?[\d,.]+$/.test((t.innerText || '').trim()))
+               && !/per night/i.test(v.innerText || '');
+      });
+      if (pv) cells = [...pv.querySelectorAll('ui-text')].map(t => ({p: (t.innerText || '').trim(), strike: /lineThrough/i.test(t.className || '')}));
+    }
+    const opts = [...card.querySelectorAll('ui-pressable')].map(p => ({t: (p.innerText || '').replace(/\s+/g, ' ').trim(), checked: /checked/i.test(p.className || '')})).filter(o => o.t && o.t.length < 160);
+    out.push({room: (h.innerText || '').trim(), cells: cells,
+              per: perEl ? (perEl.innerText || '').trim() : '', opts: opts,
+              member: /Members' benefits applied/i.test(card.innerText || '')});
+  }
+  return out;
+}
+"""
+
+# 카드 안에서 지정한 옵션(무료 취소·조식 포함)을 고르기 위한 요소 찾기
+MIRAI_CLICK_JS = r"""
+([idx, prefix]) => {
+  const cards = [];
+  for (const h of document.querySelectorAll('ui-text[aria-level="2"], h2, h3')) {
+    let el = h, card = null;
+    for (let i = 0; i < 8 && el; i++) {
+      el = el.parentElement; if (!el) break;
+      const t = el.innerText || '';
+      if (/per night/i.test(t) && /Accommodation plan/i.test(t) && t.length < 4000) { card = el; break; }
+    }
+    if (card) cards.push(card);
+  }
+  const card = cards[idx];
+  if (!card) return null;
+  return [...card.querySelectorAll('ui-pressable')].find(p =>
+    ((p.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase().startsWith(prefix))) || null;
+}
+"""
+
+
+def _mirai_num(s):
+    """'₩1,234,567'·'€1.234,56' 같은 표시 금액을 (숫자, 통화)로."""
+    s = (s or "").strip()
+    cur = "EUR" if "€" in s else ("KRW" if "₩" in s else "")
+    v = re.sub(r"[^\d.,]", "", s)
+    if not v:
+        return None, cur
+    v = v.replace(".", "").replace(",", ".") if cur == "EUR" else v.replace(",", "")
+    try:
+        return float(v), cur
+    except ValueError:
+        return None, cur
+
+
+def mirai_cards(page):
+    try:
+        return page.evaluate(MIRAI_CARDS_JS) or []
+    except Exception:
+        return []
+
+
+def mirai_pick(cards, cfg):
+    """설정한 객실(첫 카드)의 위치와 카드 내용"""
+    keep = [w.lower() for w in (cfg.get("room") or ["standard"])]
+    skip = [w.lower() for w in (cfg.get("exclude") or [])]
+    for i, c in enumerate(cards):
+        room = (c.get("room") or "").strip().lower()
+        if not room or not any(w in room for w in keep):
+            continue
+        if any(w in room for w in skip):
+            continue
+        if not (c.get("cells") or []):
+            continue
+        return i, c
+    return None, None
+
+
+def mirai_opt(card, prefix):
+    for o in (card or {}).get("opts") or []:
+        if (o.get("t") or "").strip().lower().startswith(prefix):
+            return o
+    return None
+
+
+def mirai_click(page, cfg, prefix):
+    """카드의 해당 옵션을 실제 클릭으로 고르고, 화면에서 골라진 것을 확인한다."""
+    for _ in range(3):
+        idx, card = mirai_pick(mirai_cards(page), cfg)
+        o = mirai_opt(card, prefix)
+        if not card or not o:
+            return False
+        if o.get("checked"):
+            return True
+        try:
+            h = page.evaluate_handle(MIRAI_CLICK_JS, [idx, prefix.lower()])
+            el = h.as_element() if h else None
+        except Exception:
+            el = None
+        if el is None:
+            return False
+        try:
+            el.scroll_into_view_if_needed(timeout=5000)
+        except Exception:
+            pass
+        try:
+            el.click(timeout=8000)
+        except Exception:
+            try:
+                el.click(timeout=8000, force=True)
+            except Exception:
+                return False
+        for _ in range(6):
+            page.wait_for_timeout(1500)
+            _, c2 = mirai_pick(mirai_cards(page), cfg)
+            o2 = mirai_opt(c2, prefix)
+            if o2 and o2.get("checked"):
+                return True
+    return False
+
+
+def fetch_official_mirai(page, key, cfg):
+    """mirai 예약엔진 화면에서 무료 취소·조식 포함 요금(숙박 전체, 회원 혜택 적용가)을 읽는다."""
+    url = mirai_url(cfg)
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    except Exception as e:
+        return None, f"공식 사이트 열기 실패: {str(e)[:80]}"
+    # 쿠키 안내가 떠 있으면 닫아 둔다(없으면 그냥 지나감)
+    try:
+        b = page.get_by_role("button", name=re.compile(r"accept|agree", re.I)).first
+        if b.count() and b.is_visible():
+            b.click(timeout=4000)
+            page.wait_for_timeout(1000)
+    except Exception:
+        pass
+
+    cards, card = [], None
+    for _ in range(14):
+        page.wait_for_timeout(4000)
+        cards = mirai_cards(page)
+        _, card = mirai_pick(cards, cfg)
+        if card:
+            break
+        try:
+            body = page.inner_text("body")
+        except Exception:
+            body = ""
+        low = body.lower()
+        if has(body, NO_ROOM) or "no rooms available" in low or "no availability" in low or "no results" in low:
+            save_debug(f"official_{key}.txt",
+                       f"=== {cfg['site']} {cfg['ci']}~{cfg['co']} / 예약 가능한 객실 없음 ===\n{url}")
+            return None, "공식 사이트에 해당 날짜 예약 가능한 객실 없음 (판매 전이거나 매진)"
+    if not card:
+        try:
+            body = page.inner_text("body")[:1200]
+        except Exception:
+            body = ""
+        save_debug(f"official_{key}.txt",
+                   f"=== {cfg['site']} {cfg['ci']}~{cfg['co']} / 객실 카드 없음 ===\n{url}\n\n{body}\n\n" +
+                   "\n".join(f"- {c.get('room')}" for c in cards[:20]))
+        return None, "공식 사이트에서 해당 객실을 찾지 못함"
+
+    # 실제 예약 조건에 맞춰 '무료 취소' → '조식 포함'을 차례로 고른다 (없는 조건은 그대로 둠)
+    notes = []
+    if mirai_opt(card, "free cancellation") is None:
+        notes.append("무료 취소 요금 없음(환불불가 요금 기록)")
+    elif not mirai_opt(card, "free cancellation").get("checked"):
+        if not mirai_click(page, cfg, "free cancellation"):
+            notes.append("무료 취소 선택 실패")
+    page.wait_for_timeout(1200)
+    _, card = mirai_pick(mirai_cards(page), cfg)
+    if not card:
+        return None, "공식 사이트 화면을 다시 읽지 못함"
+    if mirai_opt(card, "breakfast included") is not None and not mirai_opt(card, "breakfast included").get("checked"):
+        if not mirai_click(page, cfg, "breakfast included"):
+            notes.append("조식 포함 선택 실패")
+    page.wait_for_timeout(1500)
+    idx, card = mirai_pick(mirai_cards(page), cfg)
+    if not card:
+        return None, "공식 사이트 화면을 다시 읽지 못함"
+
+    final = strike = None
+    cur = cfg.get("cur") or "KRW"
+    for c in card.get("cells") or []:
+        v, cu = _mirai_num(c.get("p"))
+        if v is None:
+            continue
+        if cu:
+            cur = cu
+        if c.get("strike"):
+            strike = v
+        elif final is None:
+            final = v
+    if final is None:
+        save_debug(f"official_{key}.txt", f"=== {cfg['site']} {cfg['ci']}~{cfg['co']} / 금액 읽기 실패 ===\n{url}\n{card}")
+        return None, "공식 사이트 요금을 읽지 못함"
+    per = None
+    m = re.search(r"[₩€]\s*[\d.,]+\s*per night", card.get("per") or "", re.I)
+    if m:
+        per, _ = _mirai_num(m.group(0))
+
+    # 어떤 요금으로 골랐는지(요금 이름·취소 조건)를 남긴다
+    offer = next((o.get("t") for o in card.get("opts") or []
+                  if o.get("checked") and re.search(r"%\s*off|rate|offer", o.get("t") or "", re.I)
+                  and not (o.get("t") or "").lower().startswith(
+                      ("free cancellation", "breakfast", "half board", "full board", "room only"))), "")
+    fco = mirai_opt(card, "free cancellation")
+    if fco and fco.get("checked"):
+        cancel = fco.get("t")
+    else:
+        nr = next((o.get("t") for o in card.get("opts") or []
+                   if o.get("checked") and re.match(r"(non[ -]?refundable|환불)", o.get("t") or "", re.I)), "")
+        cancel = nr or "환불불가 요금"
+    mo = mirai_opt(card, "breakfast included")
+    meal = "Breakfast included" if (mo and mo.get("checked")) else "Room Only"
+    rate = " · ".join(x for x in [offer, "회원 혜택 적용" if card.get("member") else ""] if x) or "공식 요금"
+
+    res = {"room": card.get("room"), "rate": rate, "meal": meal, "cancel": cancel,
+           "cur": cur, "public": None, "member": final, "per_night": per, "strike": strike,
+           "note": "; ".join(notes) or None}
+    save_debug(f"official_{key}.txt",
+               f"=== {cfg['site']} {cfg['ci']}~{cfg['co']} / {url} ===\n선택: {res}\n메모: {res['note']}\n" +
+               "\n".join(f"- {c.get('room')} | {c.get('cells')} | {c.get('per')}" for c in cards[:12]))
+    return res, None
+
+
 def fetch_official(page, key, cfg):
     if cfg["engine"] == "accor":
         return fetch_official_accor(page, key, cfg)
+    if cfg["engine"] == "mirai":
+        return fetch_official_mirai(page, key, cfg)
     return fetch_official_emascaro(page, key, cfg)
 
 
@@ -1081,6 +1370,14 @@ def record(rec, key, price, today):
         hist.append({"date": today, "krw": price})
     rec[key] = hist[-120:]
     return prev
+
+
+def prune_store(store, keep):
+    """현재 설정에 없는 옛 키(호텔 순서가 바뀌기 전 기록)를 덜어낸다. 지운 키 목록을 돌려준다."""
+    gone = [k for k in list(store) if k not in keep]
+    for k in gone:
+        store.pop(k, None)
+    return gone
 
 
 def notify(title, msg):
@@ -1169,12 +1466,23 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
                     return round(v * EUR_KRW) if ov["cur"] == "EUR" else round(v)
                 orec["room"], orec["rate"], orec["cancel"], orec["meal"] = ov["room"], ov["rate"], ov["cancel"], ov["meal"]
                 orec["cur"] = ov["cur"]
+                if ov.get("per_night") is not None:
+                    orec["per_night"] = ov["per_night"]
+                else:
+                    orec.pop("per_night", None)
                 if ov.get("public") is not None:
                     orec["public"] = {"amt": round(ov["public"], 2), "krw": to_krw(ov["public"])}
-                    put(orec, "history", to_krw(ov["public"]), "error", None, oc["site"])
+                else:
+                    orec.pop("public", None)
                 if ov.get("member") is not None:
                     orec["member"] = {"amt": round(ov["member"], 2), "krw": to_krw(ov["member"])}
                     put(orec, "member_history", to_krw(ov["member"]), "member_error", None, oc["site"] + " 회원")
+                else:
+                    orec.pop("member", None)
+                # mirai 엔진처럼 회원가 하나만 보여 주는 사이트는 그 금액을 가격 추이 기록에도 남긴다
+                hist = ov["public"] if ov.get("public") is not None else ov.get("member")
+                if hist is not None:
+                    put(orec, "history", to_krw(hist), "error", None, oc["site"])
             print("  official:", oc["site"], ov and {kk: ov[kk] for kk in ("room", "rate", "public", "member", "cur")}, oerr or "")
 
 
@@ -1251,13 +1559,23 @@ def main():
         page = ctx.new_page()
 
         if only in ("", "s1"):
-            track_hotels(page, HOTELS, OFFICIAL, data.setdefault("hotels", {}),
-                         data.setdefault("official", {}), "", now, put)
-            track_extras(page, EXTRAS, data.setdefault("extras", {}), "", now, put)
+            h1, o1, e1 = data.setdefault("hotels", {}), data.setdefault("official", {}), data.setdefault("extras", {})
+            track_hotels(page, HOTELS, OFFICIAL, h1, o1, "", now, put)
+            track_extras(page, EXTRAS, e1, "", now, put)
+            # 설정에서 빠진 옛 호텔·요금 키는 남기지 않는다
+            for store, keep, label in ((h1, HOTELS, "호텔"), (o1, OFFICIAL, "공식 요금"), (e1, EXTRAS, "이동·렌터카")):
+                gone = prune_store(store, keep)
+                if gone:
+                    print(f"옛 기록 정리(일정 1 {label}): {', '.join(gone)}")
         if only in ("", "s2"):
-            track_hotels(page, HOTELS_S2, OFFICIAL_S2, data.setdefault("hotels_s2", {}),
-                         data.setdefault("official_s2", {}), "s2_", now, put)
-            track_extras(page, EXTRAS_S2, data.setdefault("extras_s2", {}), "s2_", now, put)
+            h2, o2, e2 = data.setdefault("hotels_s2", {}), data.setdefault("official_s2", {}), data.setdefault("extras_s2", {})
+            track_hotels(page, HOTELS_S2, OFFICIAL_S2, h2, o2, "s2_", now, put)
+            track_extras(page, EXTRAS_S2, e2, "s2_", now, put)
+            # 호텔 순서가 바뀌기 전(세비야·포르투 이전) 남은 옛 키는 지운다
+            for store, keep, label in ((h2, HOTELS_S2, "호텔"), (o2, OFFICIAL_S2, "공식 요금"), (e2, EXTRAS_S2, "이동·렌터카")):
+                gone = prune_store(store, keep)
+                if gone:
+                    print(f"옛 기록 정리(일정 2 {label}): {', '.join(gone)}")
         if only in ("", "s3"):
             s3hot = data.setdefault("hotels_s3", {})
             s3off = data.setdefault("official_s3", {})
@@ -1275,6 +1593,11 @@ def main():
             for k in REUSE_EXTRAS_S3:
                 if data.get("extras_s2", {}).get(k):
                     s3ex[k] = json.loads(json.dumps(data["extras_s2"][k]))
+            # 설정에 없는 옛 호텔·요금 키(옛 올라·아코르 메르쿠르 기록)는 남기지 않는다
+            for store, keep, label in ((s3hot, HOTELS_S3, "호텔"), (s3off, OFFICIAL_S3, "공식 요금"), (s3ex, EXTRAS_S3, "이동·렌터카")):
+                gone = prune_store(store, keep)
+                if gone:
+                    print(f"옛 기록 정리(일정 3 {label}): {', '.join(gone)}")
         browser.close()
 
     data["updated"] = now.strftime("%Y-%m-%d %H:%M")
