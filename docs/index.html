@@ -517,6 +517,7 @@ for(const id of Object.keys(DEFAULT_HOTEL_ACTUAL)){
   }
 }
 let prices={}; let aiNote=''; let official={};  // id -> {krw, auto, rec} / 공식 홈페이지 요금
+const hotelPaints={};   // id -> 그 호텔의 가격줄 다시 그리기 (옵션을 바꾸면 계산과 함께 금액·기준 라벨을 맞춘다)
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const fmtEur=n=>'€'+Number(n).toLocaleString('ko-KR',{maximumFractionDigits:2});
 const round2=n=>Math.round(n*100)/100;
@@ -613,8 +614,8 @@ function renderHotels(){
     const a0=hotelActual[h.id];
     if(a0){ ain.value=(a0.v===''||a0.v==null)?'':a0.v; asel.value=a0.cur||'KRW'; }
     inRow.append(ain,asel); ab.append(lb,inRow,aconv); box.append(ab);
-    const paint=()=>{
-      const r=hotelCalc(h);
+    const paint=(r0)=>{
+      const r=r0||hotelCalc(h);
       k.textContent=fmt(r.v);
       const e=document.createElement('span'); e.className='est'+(r.actual?' actual':''); e.textContent=basisLabel(r); k.append(e);
       const a=hotelActual[h.id]; const v=a?Number(a.v):0;
@@ -639,6 +640,7 @@ function renderHotels(){
       save(); paint(); calculate();
     });
     paint();
+    hotelPaints[h.id]=paint;
     const rec=p.rec;
     if(rec){
       box.append(srcLine('부킹닷컴', rec.history, rec.last_error, p.src==='booking'));
@@ -777,6 +779,7 @@ function calculate(){
     if(r.aiMiss) aiMiss=true;
     if(r.roMiss) roMiss++;
     if(r.fcMiss) fcMiss++;
+    if(hotelPaints[h.id]) hotelPaints[h.id](r);   // 옵션을 바꾸면 호텔별 금액·기준 라벨도 바로 맞춘다
   }
   if(aiMiss) notes.push(`올인클루시브 전환 추가 요금 반영: 인당·1박당 €${ZOETRY_AI_UPGRADE_EUR} (2인 4박 +€${ZOETRY_AI_UPGRADE_TOTAL.toLocaleString('ko-KR')} ≈ ${fmt(ZOETRY_AI_UPGRADE_TOTAL*fx)})`);
   if(roMiss) notes.push(`조식 없는 요금 조회 전 ${roMiss}곳: 예상 차액 사용`);
