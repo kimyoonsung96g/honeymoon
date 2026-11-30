@@ -1,0 +1,163 @@
+"""ntfy 알림 문구 검사 — 일정 표기와 '내 예약가 대비' 차액.
+
+실제 사이트를 열지 않고 모의 put으로 알림 문구가 만들어지는지 확인한다.
+    python3 -m unittest discover -s tests -v
+"""
+import os
+import re
+import sys
+import unittest
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+import check_prices as cp  # noqa: E402
+
+INDEX = os.path.join(ROOT, "docs", "index.html")
+
+
+def booked_from_index():
+    """docs/index.html의 DEFAULT_HOTEL_ACTUAL 상수에서 (tag, 호텔 id) -> 유로 금액을 뽑는다."""
+    with open(INDEX, encoding="utf-8") as f:
+        html = f.read()
+    tags = {"DEFAULT_HOTEL_ACTUAL": "", "S2_DEFAULT_HOTEL_ACTUAL": "s2_", "S3_DEFAULT_HOTEL_ACTUAL": "s3_"}
+    out = {}
+    for name, tag in tags.items():
+        m = re.search(r"const " + name + r"\s*=\s*\{(.*?)\};", html, re.S)
+        assert m, name + " 를 docs/index.html에서 찾지 못함"
+        for hid, val in re.findall(r"'(\d)'\s*:\s*\{v\s*:\s*'([\d.]+)'\s*,\s*cur\s*:\s*'[A-Z]+'\s*\}", m.group(1)):
+            out[(tag, hid)] = float(val)
+    return out
+
+
+class SchedHeadTest(unittest.TestCase):
+    def test_schedule_names(self):
+        self.assertEqual(cp.sched_head("", "9/6~9/10"), "일정 1 · 9/6~9/10")
+        self.assertEqual(cp.sched_head("s2_", "9/12~9/16"), "일정 2 · 9/12~9/16")
+        self.assertEqual(cp.sched_head("s3_", "9/15~9/18"), "일정 3 · 9/15~9/18")
+
+    def test_without_dates(self):
+        self.assertEqual(cp.sched_head(""), "일정 1")
+        self.assertEqual(cp.sched_head("s2_"), "일정 2")
+        self.assertEqual(cp.sched_head("s3_"), "일정 3")
+
+    def test_url_dates(self):
+        self.assertEqual(cp.url_dates("https://www.kayak.co.kr/cars/PMI/2027-09-10-12h/2027-09-14-12h?sort=price_a"),
+                         "9/10~9/14")
+        self.assertEqual(cp.url_dates("https://www.google.com/travel/flights?q=Flights%20to%20PMI%20from%20BCN%20on%202027-09-10"),
+                         "9/10")
+        self.assertEqual(cp.url_dates("https://example.com/no-date"), "")
+
+
+class AlertLineTest(unittest.TestCase):
+    def test_label_only_when_no_schedule(self):
+        self.assertEqual(cp.alert_line("", "Ohla Eixample", 2000000, 1900000),
+                         "[Ohla Eixample] 2,000,000 -> 1,900,000 KRW")
+
+    def test_schedule_prefix_each_plan(self):
+        self.assertEqual(cp.alert_line("일정 1 · 9/6~9/10", "Ohla Eixample", 2000000, 1900000),
+                         "[일정 1 · 9/6~9/10 | Ohla Eixample] 2,000,000 -> 1,900,000 KRW")
+        self.assertEqual(cp.alert_line("일정 2 · 9/12~9/16", "Google Zoëtry Mallorca", 2542635, 2256264),
+                         "[일정 2 · 9/12~9/16 | Google Zoëtry Mallorca] 2,542,635 -> 2,256,264 KRW")
+        self.assertEqual(cp.alert_line("일정 3 · 9/8~9/12", "Google Zoëtry Mallorca 올인클루시브", 5000000, 4200000),
+                         "[일정 3 · 9/8~9/12 | Google Zoëtry Mallorca 올인클루시브] 5,000,000 -> 4,200,000 KRW")
+
+    def test_booked_difference(self):
+        self.assertEqual(
+            cp.alert_line("일정 2 · 9/12~9/16", "Google Zoëtry Mallorca", 2542635, 2256264, 3733220),
+            "[일정 2 · 9/12~9/16 | Google Zoëtry Mallorca] 2,542,635 -> 2,256,264 KRW "
+            "(내 예약가 3,733,220원 대비 -1,476,956원)")
+        # 조회가가 예약가보다 비싸면 +, 같으면 부호 없음
+        self.assertTrue(cp.alert_line("일정 1 · 9/6~9/10", "Ohla Eixample", 1900000, 1850000, 1800000)
+                        .endswith("(내 예약가 1,800,000원 대비 +50,000원)"))
+        self.assertTrue(cp.alert_line("일정 1 · 9/6~9/10", "Ohla Eixample", 1900000, 1850000, 1850000)
+                        .endswith("(내 예약가 1,850,000원 대비 0원)"))
+
+
+class BookedMatchesIndexTest(unittest.TestCase):
+    def test_booked_eur_matches_index_html(self):
+        want = booked_from_index()
+        got = {(tag, hid): eur for (tag, hid), (eur, _cond) in cp.BOOKED_EUR.items()}
+        self.assertEqual(got, want)
+
+    def test_booked_condition_keys_are_known(self):
+        for cond in {c for _e, c in cp.BOOKED_EUR.values()}:
+            self.assertIn(cond, set(cp.BOOKED_COND.values()))
+
+
+def fake_run_hotels(tag, hotels, off_map=None, official=False):
+    """track_hotels를 사이트 조회 없이 돌려 put 호출을 모은다."""
+    calls = []
+
+    def put(rec, key, val, err_key, err, label, sched="", booked=None):
+        calls.append({"key": key, "label": label, "sched": sched, "booked": booked})
+
+    def fake_rows(page, h, hid, tag_):
+        return ([{"fake": True}], None)
+
+    def fake_analyze(rows, room):
+        return ({"breakfast": 3000000, "fc": 2900000, "ro": 2800000, "ai": 4000000, "ai_fc": 4100000},
+                "모의 객실", ["모의 객실"])
+
+    orig = (cp.fetch_booking_rows, cp.analyze_rows, cp.google_hotel)
+    cp.fetch_booking_rows, cp.analyze_rows = fake_rows, fake_analyze
+    cp.google_hotel = lambda page, hid, h, tag_: (None, "테스트: 구글 호텔 생략")
+    try:
+        cp.track_hotels(None, hotels, off_map or {}, {}, {}, tag, datetime(2026, 11, 30, 9, 0), put)
+    finally:
+        cp.fetch_booking_rows, cp.analyze_rows, cp.google_hotel = orig
+    return calls
+
+
+class TrackHotelsTest(unittest.TestCase):
+    def setUp(self):
+        self._rate = cp.EUR_KRW
+        cp.EUR_KRW = 1475
+
+    def tearDown(self):
+        cp.EUR_KRW = self._rate
+
+    def test_each_plan_gets_its_own_schedule_label(self):
+        for tag, hotels, num in (("", cp.HOTELS, "일정 1"), ("s2_", cp.HOTELS_S2, "일정 2"),
+                                 ("s3_", cp.HOTELS_S3, "일정 3")):
+            calls = fake_run_hotels(tag, hotels)
+            self.assertTrue(calls, f"{num}: put 호출이 없음")
+            seen = set()
+            for c in calls:
+                h = next(h for h in hotels.values() if h["name"] in c["label"])
+                self.assertEqual(c["sched"], f"{num} · {h['dates']}", f"{num} {c['label']} {c['key']}")
+                seen.add(h["name"])
+            self.assertEqual(seen, {h["name"] for h in hotels.values()})
+
+    def test_booked_price_reaches_the_matching_condition_only(self):
+        for tag, hotels in (("", cp.HOTELS), ("s2_", cp.HOTELS_S2), ("s3_", cp.HOTELS_S3)):
+            for c in fake_run_hotels(tag, hotels):
+                # put에는 호텔 id가 없으므로 라벨(호텔명)로 호텔을 찾아 기대값을 만든다
+                him = next(hid for hid, h in hotels.items() if h["name"] in c["label"])
+                eur, cond = cp.BOOKED_EUR.get((tag, him), (None, None))
+                want = round(eur * 1475) if eur and cp.BOOKED_COND.get(c["key"]) == cond else None
+                self.assertEqual(c["booked"], want, f"{tag} {him} {c['key']}")
+
+
+class TrackExtrasTest(unittest.TestCase):
+    def test_flight_uses_name_date_and_car_uses_url_date(self):
+        calls = []
+
+        def put(rec, key, val, err_key, err, label, sched="", booked=None):
+            calls.append({"label": label, "sched": sched})
+
+        orig_flight, orig_car = cp.fetch_flight, cp.fetch_car
+        cp.fetch_flight = lambda page, url, key: (None, "테스트")
+        cp.fetch_car = lambda page, url, key, prev: (None, "테스트")
+        try:
+            cp.track_extras(None, cp.EXTRAS, {}, "", datetime(2026, 11, 30, 9, 0), put)
+        finally:
+            cp.fetch_flight, cp.fetch_car = orig_flight, orig_car
+        by_label = {c["label"]: c["sched"] for c in calls}
+        self.assertEqual(by_label["바르셀로나→마요르카 9/10"], "일정 1")          # 이름에 이미 날짜
+        self.assertEqual(by_label["마요르카 렌터카 자동 최저가 (4일)"], "일정 1 · 9/10~9/14")  # URL에서 채움
+
+
+if __name__ == "__main__":
+    unittest.main()

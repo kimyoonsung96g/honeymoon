@@ -1456,12 +1456,69 @@ def notify(title, msg):
         print("알림 실패:", e)
 
 
+# ---------------- 알림 문구 ----------------
+# 일정 구분은 track_hotels/track_extras가 받는 tag로 정해진다('' = 일정 1, 's2_' = 일정 2, 's3_' = 일정 3).
+SCHED_NAMES = {"": "일정 1", "s2_": "일정 2", "s3_": "일정 3"}
+
+# 내가 실제로 예약한 금액(유로, 현장 도시세 제외) — docs/index.html의 DEFAULT_HOTEL_ACTUAL·
+# S2_DEFAULT_HOTEL_ACTUAL·S3_DEFAULT_HOTEL_ACTUAL과 같은 값이다(화면과 다르면 화면이 기준).
+# key: (tag, 호텔 id) → (유로 금액, 예약한 요금 조건). 같은 조건의 조회가가 내려가면 예약가와 차이를 함께 알린다.
+BOOKED_EUR = {
+    ("", "1"): (1222.65, "breakfast"),     # 일정 1 올라 에이샴플레(조식 포함) [w3c0u2was1]
+    ("", "2"): (2661, "ai"),               # 일정 1 조에트리 마요르카(올인클루시브) [grscmdzhf]
+    ("s2_", "1"): (1259.70, "fc"),         # 일정 2 올라 에이샴플레(조식 포함 · 무료 취소) [tamcctcef1]
+    ("s2_", "2"): (2557, "ai"),             # 일정 2 조에트리 마요르카(올인클루시브 20% 할인) [hggxhgg6h1]
+    ("s3_", "1"): (2731, "ai"),             # 일정 3 조에트리 마요르카(올인클루시브) [esbgq9jtt]
+}
+
+# 기록 키 → 요금 조건. 조건이 다른 기록에는 예약가를 견주지 않는다(예: 올인클루시브 예약가를 조식 요금과 비교 금지).
+BOOKED_COND = {"history": "breakfast", "gh_history": "breakfast",
+               "fc_history": "fc", "gh_fc_history": "fc",
+               "ai_history": "ai", "gh_ai_history": "ai"}
+
+
+def sched_head(tag, dates=""):
+    """알림 머리에 붙일 '일정 2 · 9/12~9/16' 같은 표기를 만든다. 날짜를 모르면 일정 번호만."""
+    name = SCHED_NAMES.get(tag, tag.rstrip("_") or tag)
+    return f"{name} · {dates}" if dates else name
+
+
+def url_dates(url):
+    """조회 URL에 든 날짜를 '9/10~9/14'(하루면 '9/10')로 줄여 돌려준다. 날짜가 없으면 빈 문자열."""
+    ds = re.findall(r"20\d{2}-(\d{2})-(\d{2})", url or "")
+    if not ds:
+        return ""
+    first = f"{int(ds[0][0])}/{int(ds[0][1])}"
+    if len(ds) > 1 and ds[1] != ds[0]:
+        return f"{first}~{int(ds[1][0])}/{int(ds[1][1])}"
+    return first
+
+
+def alert_line(sched, label, prev, val, booked_krw=None):
+    """푸시 알림 한 줄. 예: [일정 2 · 9/12~9/16 | Google Zoëtry Mallorca] 2,542,635 -> 2,256,264 KRW (내 예약가 3,733,220원 대비 -1,476,956원)"""
+    head = f"{sched} | {label}" if sched else label
+    line = f"[{head}] {prev:,} -> {val:,} KRW"
+    if booked_krw:
+        d = val - booked_krw
+        sign = "+" if d > 0 else ("-" if d < 0 else "")
+        line += f" (내 예약가 {booked_krw:,}원 대비 {sign}{abs(d):,}원)"
+    return line
+
+
 def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
     """호텔 묶음(일정 1 또는 일정 2)을 부킹닷컴 → 구글 호텔 → 공식 홈페이지 순서로 조회해 기록한다.
     tag는 debug 파일 이름 접두사('' 또는 's2_')로, 두 일정의 확인용 화면 글자가 섞이지 않게 한다."""
     for hid, h in hotels.items():
         rec = store.setdefault(hid, {})
         rec["name"], rec["dates"] = h["name"], h["dates"]
+        sched = sched_head(tag, h.get("dates", ""))  # 어느 일정·날짜의 가격인지 알림에 함께 적는다
+
+        def booked_krw(key):
+            """이 기록과 같은 요금 조건으로 실제 예약한 금액을 오늘 환율로 환산한다. 없으면 None."""
+            eur, cond = BOOKED_EUR.get((tag, hid), (None, None))
+            if not eur or BOOKED_COND.get(key) != cond:
+                return None
+            return round(eur * EUR_KRW)
         rec["last_check"] = now.strftime("%Y-%m-%d %H:%M")
         # 계산 방식이 바뀐 예전 기록(VAT 미포함 등)은 정확하지 않아 한 번 비움
         # 구글 호텔 조회 방식이 바뀌어(상세 화면 + ts) 이전 구글 값은 한 번 비움
@@ -1485,12 +1542,12 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
         else:
             r = {"breakfast": None, "fc": None, "ro": None, "ai": None, "ai_fc": None}
         nb = "조식 포함 요금이 표에 없음" if rows and r["breakfast"] is None else err
-        put(rec, "history", r["breakfast"], "last_error", nb, h["name"])
-        put(rec, "fc_history", r["fc"], "fc_error", ("조식 포함 무료 취소 요금이 없음" if rows and r["fc"] is None else err), h["name"] + " 무료취소")
-        put(rec, "ro_history", r["ro"], "ro_error", ("조식 미포함 요금이 없음" if rows and r["ro"] is None else err), h["name"] + " 조식없음")
+        put(rec, "history", r["breakfast"], "last_error", nb, h["name"], sched=sched, booked=booked_krw("history"))
+        put(rec, "fc_history", r["fc"], "fc_error", ("조식 포함 무료 취소 요금이 없음" if rows and r["fc"] is None else err), h["name"] + " 무료취소", sched=sched, booked=booked_krw("fc_history"))
+        put(rec, "ro_history", r["ro"], "ro_error", ("조식 미포함 요금이 없음" if rows and r["ro"] is None else err), h["name"] + " 조식없음", sched=sched)
         if h.get("all_inclusive"):
-            put(rec, "ai_history", r["ai"], "ai_error", ("올인클루시브 요금이 표에 없음" if rows and r["ai"] is None else err), h["name"] + " 올인클루시브")
-            put(rec, "ai_fc_history", r["ai_fc"], "ai_fc_error", ("올인클루시브 무료 취소 요금이 표에 없음" if rows and r["ai_fc"] is None else err), h["name"] + " 올인클루시브 무료취소")
+            put(rec, "ai_history", r["ai"], "ai_error", ("올인클루시브 요금이 표에 없음" if rows and r["ai"] is None else err), h["name"] + " 올인클루시브", sched=sched, booked=booked_krw("ai_history"))
+            put(rec, "ai_fc_history", r["ai_fc"], "ai_fc_error", ("올인클루시브 무료 취소 요금이 표에 없음" if rows and r["ai_fc"] is None else err), h["name"] + " 올인클루시브 무료취소", sched=sched)
 
         try:
             g, gerr = google_hotel(page, hid, h, tag)
@@ -1509,11 +1566,11 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
             kf, kferr = gp(g["fc"], r["fc"], "조식 포함 무료 취소")
         else:
             k, kerr2, kf, kferr = None, gerr, None, gerr
-        put(rec, "gh_history", k, "gh_error", kerr2, "Google " + h["name"])
-        put(rec, "gh_fc_history", kf, "gh_fc_error", kferr, "Google " + h["name"] + " 무료취소")
+        put(rec, "gh_history", k, "gh_error", kerr2, "Google " + h["name"], sched=sched, booked=booked_krw("gh_history"))
+        put(rec, "gh_fc_history", kf, "gh_fc_error", kferr, "Google " + h["name"] + " 무료취소", sched=sched, booked=booked_krw("gh_fc_history"))
         if h.get("all_inclusive"):
             ka, aerr = gp(g["ai"], r["ai"], "올인클루시브") if g else (None, gerr)
-            put(rec, "gh_ai_history", ka, "gh_ai_error", aerr, "Google " + h["name"] + " 올인클루시브")
+            put(rec, "gh_ai_history", ka, "gh_ai_error", aerr, "Google " + h["name"] + " 올인클루시브", sched=sched, booked=booked_krw("gh_ai_history"))
         rec["gh_note"] = "; ".join(notes) or None
         print(tag or "s1", h["name"], r, "| google:", k, kerr2 or "", rec["gh_note"] or "")
 
@@ -1549,13 +1606,13 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
                     orec.pop("public", None)
                 if ov.get("member") is not None:
                     orec["member"] = {"amt": round(ov["member"], 2), "krw": to_krw(ov["member"])}
-                    put(orec, "member_history", to_krw(ov["member"]), "member_error", None, oc["site"] + " 회원")
+                    put(orec, "member_history", to_krw(ov["member"]), "member_error", None, oc["site"] + " 회원", sched=sched)
                 else:
                     orec.pop("member", None)
                 # mirai 엔진처럼 회원가 하나만 보여 주는 사이트는 그 금액을 가격 추이 기록에도 남긴다
                 hist = ov["public"] if ov.get("public") is not None else ov.get("member")
                 if hist is not None:
-                    put(orec, "history", to_krw(hist), "error", None, oc["site"])
+                    put(orec, "history", to_krw(hist), "error", None, oc["site"], sched=sched)
             print("  official:", oc["site"], ov and {kk: ov[kk] for kk in ("room", "rate", "public", "member", "cur")}, oerr or "")
 
 
@@ -1588,7 +1645,10 @@ def track_extras(page, extra_map, store, tag, now, put):
                 v, verr = fetch_car(page, e["url"], tag + key, prev_hist[-1]["krw"] if prev_hist else None)
         except Exception as err:
             v, verr = None, f"조회 오류: {str(err)[:80]}"
-        put(rec, "history", v, "error", verr, e["name"])
+        # 이름에 이미 날짜가 있으면(항공 '바르셀로나→마요르카 9/12') 일정 번호만,
+        # 없으면(렌터카) 조회 URL의 날짜를 붙여 어느 일정·날짜의 가격인지 알림에서 바로 보이게 한다
+        sched = sched_head(tag, "" if re.search(r"\d{1,2}/\d{1,2}", e["name"]) else url_dates(e.get("url")))
+        put(rec, "history", v, "error", verr, e["name"], sched=sched)
         print(e["name"], v, verr or "")
 
 
@@ -1617,12 +1677,12 @@ def main():
     data["eur_krw_updated"] = now.strftime("%Y-%m-%d %H:%M")
     print(f"환율 1 EUR = {rate:,}원 ({rate_src}{', 기준일 ' + rate_date if rate_date else ''})")
 
-    def put(rec, key, val, err_key, err, label):
+    def put(rec, key, val, err_key, err, label, sched="", booked=None):
         rec[err_key] = err
         if val is not None:
             prev = record(rec, key, val, today)
             if prev is not None and prev - val >= DROP_ALERT_KRW:
-                alerts.append(f"[{label}] {prev:,} -> {val:,} KRW")
+                alerts.append(alert_line(sched, label, prev, val, booked))
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
