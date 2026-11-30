@@ -2170,7 +2170,7 @@ fetch(RAW+'?t='+Date.now()).then(r=>{if(!r.ok) throw 0; return r.json();})
     pricesS3[h.id]=best?{krw:best.krw,src:best.src,auto:true,rec}:{krw:h.est,auto:false,rec};
   }
   extrasS3=d.extras_s3||{}; officialS3=d.official_s3||{};
-  if(d.updated) $('updatedHint').textContent=`마지막 자동 조회: ${d.updated}. 실제 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준이고, 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.`;
+  if(d.updated) $('updatedHint').textContent=`마지막 자동 조회: ${d.updated}. 실제 예약 금액이 없는 숙소는 공식 홈페이지 요금(회원가 우선·없으면 일반가) 기준이고, 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.`;
   if(d.updated) $('s2UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 1과 같은 호텔을 날짜만 9/8~22로 바꿔 조회하고, 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산해요.`;
   if(d.updated) $('s3UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 3 날짜(9/8~22)로 같은 호텔·객실을 조회하고, 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산해요.`;
   if(d.updated) $('s4UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 2의 바르셀로나·세비야·포르투 3곳(10박) 조회가와 공식 홈페이지 요금을 공유하고, 마요르카 숙소는 양쪽 모두 제외했어요.`;
