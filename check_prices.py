@@ -89,14 +89,14 @@ HOTELS_S2 = {
           "gh_name": ["Hotel Sevilla Center", "호텔 세비야 센터"],
           "gh": ("Hotel Sevilla Center", "2027-09-16", "2027-09-19"),
           "booking": "https://www.booking.com/hotel/es/sevillacenter.ko.html?checkin=2027-09-16&checkout=2027-09-19" + BQ,
-          "kayak": "https://www.kayak.co.kr/hotels/Hotel-Sevilla-Center,Seville,Spain-h45565-details/2027-09-16/2027-09-19" + KQ},
+          "kayak": "https://www.kayak.co.kr/hotels/Hotel-Sevilla-Center,Seville,Spain-h45843-details/2027-09-16/2027-09-19" + KQ},
     "4": {"name": "One Shot Aliados Goldsmith", "dates": "9/19~9/22", "nights": 3, "room": ["Standard", "스탠다드"],
           "k_room": (["Standard", "스탠다드"], ["Superior", "수페리어", "슈페리어", "Deluxe", "디럭스", "Suite", "스위트"]),
           "g_room": (["Standard", "스탠다드"], ["Superior", "수페리어", "슈페리어", "Deluxe", "디럭스", "Suite", "스위트", "Single", "싱글"]),
           "gh_name": ["One Shot Aliados Goldsmith"],
           "gh": ("One Shot Aliados Goldsmith", "2027-09-19", "2027-09-22"),
           "booking": "https://www.booking.com/hotel/pt/one-shot-aliados-goldsmith-12.ko.html?checkin=2027-09-19&checkout=2027-09-22" + BQ,
-          "kayak": "https://www.kayak.co.kr/hotels/One-Shot-Aliados-Goldsmith,Porto,Portugal-h6179049-details/2027-09-19/2027-09-22" + KQ},
+          "kayak": "https://www.kayak.co.kr/hotels/One-Shot-Aliados-Goldsmith,Porto,Portugal-c22089-h4293956-details/2027-09-19/2027-09-22" + KQ},
 }
 
 
@@ -119,21 +119,21 @@ HOTELS_S3 = {
           "gh_name": ["One Shot Aliados Goldsmith"],
           "gh": ("One Shot Aliados Goldsmith", "2027-09-12", "2027-09-15"),
           "booking": "https://www.booking.com/hotel/pt/one-shot-aliados-goldsmith-12.ko.html?checkin=2027-09-12&checkout=2027-09-15" + BQ,
-          "kayak": "https://www.kayak.co.kr/hotels/One-Shot-Aliados-Goldsmith,Porto,Portugal-h6179049-details/2027-09-12/2027-09-15" + KQ},
+          "kayak": "https://www.kayak.co.kr/hotels/One-Shot-Aliados-Goldsmith,Porto,Portugal-c22089-h4293956-details/2027-09-12/2027-09-15" + KQ},
     "3": {"name": "Hotel Sevilla Center", "dates": "9/15~9/18", "nights": 3, "room": ["Standard", "스탠다드", "더블", "Double"],
           "k_room": (["Standard", "스탠다드"], ["Suite", "스위트", "Junior", "주니어", "Triple", "트리플"]),
           "g_room": (["Standard", "스탠다드"], ["Suite", "스위트", "Junior", "주니어", "Triple", "트리플", "Single", "싱글"]),
           "gh_name": ["Hotel Sevilla Center", "호텔 세비야 센터"],
           "gh": ("Hotel Sevilla Center", "2027-09-15", "2027-09-18"),
           "booking": "https://www.booking.com/hotel/es/sevillacenter.ko.html?checkin=2027-09-15&checkout=2027-09-18" + BQ,
-          "kayak": "https://www.kayak.co.kr/hotels/Hotel-Sevilla-Center,Seville,Spain-h45565-details/2027-09-15/2027-09-18" + KQ},
+          "kayak": "https://www.kayak.co.kr/hotels/Hotel-Sevilla-Center,Seville,Spain-h45843-details/2027-09-15/2027-09-18" + KQ},
     "4": {"name": "Pestana Arena Barcelona", "dates": "9/18~9/22", "nights": 4, "room": ["Standard", "스탠다드", "더블", "Double"],
           "k_room": (["Standard", "스탠다드"], ["Suite", "스위트", "Junior", "주니어", "Family", "패밀리"]),
           "g_room": (["Standard", "스탠다드"], ["Suite", "스위트", "Junior", "주니어", "Family", "패밀리", "Single", "싱글"]),
           "gh_name": ["Pestana Arena Barcelona", "페스타나 아레나 바르셀로나"],
           "gh": ("Pestana Arena Barcelona", "2027-09-18", "2027-09-22"),
           "booking": "https://www.booking.com/hotel/es/pestana-arena-barcelona.ko.html?checkin=2027-09-18&checkout=2027-09-22" + BQ,
-          "kayak": "https://www.kayak.co.kr/hotels/Pestana-Arena-Barcelona,Barcelona,Spain-c22567-h106172-details/2027-09-18/2027-09-22" + KQ},
+          "kayak": "https://www.kayak.co.kr/hotels/Pestana-Arena-Barcelona,Barcelona,Spain-c22567-h145852-details/2027-09-18/2027-09-22" + KQ},
 }
 REUSE_HOTELS_S3 = set()          # 일정 2 순서 변경(BCN→PMI→SVQ→OPO)으로 일정 3과 날짜·호텔이 달라져 독립 조회
 
