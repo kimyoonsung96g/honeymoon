@@ -202,7 +202,7 @@ h2{font-size:1rem;font-weight:700;margin:0 0 4px}
 
   <section>
     <h2>호텔 가격</h2>
-    <p class="hint" id="updatedHint">실제 예약 금액이 확인된 숙소는 그 금액으로 고정해요. 아직 예약 전인 숙소는 매일 오전 9시에 공식 홈페이지 요금(무료취소·조식, 일반가 우선·없으면 회원가)을 자동 조회해 그 금액으로 계산하고, 공식 사이트 조회가 막힌 숙소만 부킹닷컴·구글 호텔 중 싼 값을 써요. 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.</p>
+    <p class="hint" id="updatedHint">실제 예약 금액이 확인된 숙소는 그 금액으로 고정해요. 아직 예약 전인 숙소는 매일 오전 9시에 공식 홈페이지 요금(무료취소·조식, 회원가 우선·없으면 일반가)을 자동 조회해 그 금액으로 계산하고, 공식 사이트 조회가 막힌 숙소만 부킹닷컴·구글 호텔 중 싼 값을 써요. 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.</p>
     <div id="hotels"></div>
   </section>
 
@@ -528,7 +528,8 @@ function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');
 
 // ---- 숙소 계산 기준 ----
 // 실제 예약 금액이 확인된 숙소는 그 금액으로 고정하고, 아직 예약 전(금액 미확인)인 숙소는 공식 홈페이지 요금을 기준으로 계산한다.
-// 공식 요금은 일반가(public) 우선, 일반가가 없으면 회원가(member). 유로 금액은 페이지 환율(fx)로 환산한다.
+// 공식 요금은 회원가(member) 우선, 회원가가 없으면 일반가(public). (사용자는 조회하는 호텔 체인에 모두 회원이다)
+// 회원가도 일반가도 없으면 1박 평균(per_night)×박수. 유로 금액은 페이지 환율(fx)로 환산한다.
 function officialBasis(of, nights){
   if(!of) return null;
   const flex=!of.cancel||/free cancellation/i.test(of.cancel);   // 공식 요금이 무료 취소 조건인지
@@ -538,8 +539,8 @@ function officialBasis(of, nights){
     return {krw:Math.round(of.cur==='EUR'?amt*fx:amt), kind:label, amt:amt, cur:of.cur||'KRW', flex:flex};
   };
   const pub=pick('일반가',of.public), mem=pick('회원가',of.member);
-  if(pub) return {...pub, memberKrw:mem?mem.krw:null};
-  if(mem) return mem;
+  if(mem) return {...mem, publicKrw:pub?pub.krw:null};
+  if(pub) return pub;
   const per=(typeof of.per_night==='number')?of.per_night:0;
   if(per>0 && nights>0){
     const total=per*nights;

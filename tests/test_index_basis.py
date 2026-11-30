@@ -117,10 +117,10 @@ def booked_from_index():
 
 
 def official_krw(of, fx, nights):
-    """prices.json의 공식 요금에서 페이지가 쓰는 값(일반가 → 회원가 → 1박 평균×박수)을 원화로."""
+    """prices.json의 공식 요금에서 페이지가 쓰는 값(회원가 → 일반가 → 1박 평균×박수)을 원화로."""
     if not of:
         return None
-    for key in ("public", "member"):
+    for key in ("member", "public"):
         amt = (of.get(key) or {}).get("amt")
         if amt and amt > 0:
             return round(amt * fx) if of.get("cur") == "EUR" else round(amt)
@@ -164,8 +164,11 @@ class IndexBasisTest(unittest.TestCase):
     def test_helpers(self):
         self.assertTrue(self.js("typeof officialBasis==='function'"))
         self.assertTrue(self.js("typeof basisLabel==='function'"))
-        self.assertEqual(self.js("(officialBasis({cur:'EUR',cancel:'Free cancellation',public:{amt:100},member:{amt:80}},4)||{}).kind"), "일반가")
+        self.assertEqual(self.js("(officialBasis({cur:'EUR',cancel:'Free cancellation',public:{amt:100},member:{amt:80}},4)||{}).kind"), "회원가")
+        self.assertEqual(self.js("(officialBasis({cur:'EUR',cancel:'Free cancellation',public:{amt:100},member:{amt:80}},4)||{}).amt"), 80)
+        self.assertEqual(self.js("(officialBasis({cur:'KRW',public:{amt:100000},member:{amt:80000}},4)||{}).krw"), 80000)
         self.assertEqual(self.js("(officialBasis({cur:'EUR',cancel:'Free cancellation',member:{amt:80}},4)||{}).kind"), "회원가")
+        self.assertEqual(self.js("(officialBasis({cur:'EUR',cancel:'Free cancellation',public:{amt:100}},4)||{}).kind"), "일반가")
         self.assertEqual(self.js("(officialBasis({cur:'KRW',per_night:1000},3)||{}).krw"), 3000)
         self.assertIsNone(self.js("officialBasis({error:'403'},3)"))
 
