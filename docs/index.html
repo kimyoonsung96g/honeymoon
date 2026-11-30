@@ -202,7 +202,7 @@ h2{font-size:1rem;font-weight:700;margin:0 0 4px}
 
   <section>
     <h2>호텔 가격</h2>
-    <p class="hint" id="updatedHint">매일 오전 9시에 부킹닷컴과 구글 호텔 요금(숙박 전체, 2인)을 자동으로 조회하고, 더 싼 쪽으로 계산해요. 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.</p>
+    <p class="hint" id="updatedHint">실제 예약 금액이 확인된 숙소는 그 금액으로 고정해요. 아직 예약 전인 숙소는 매일 오전 9시에 공식 홈페이지 요금(무료취소·조식, 일반가 우선·없으면 회원가)을 자동 조회해 그 금액으로 계산하고, 공식 사이트 조회가 막힌 숙소만 부킹닷컴·구글 호텔 중 싼 값을 써요. 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.</p>
     <div id="hotels"></div>
   </section>
 
@@ -279,7 +279,7 @@ h2{font-size:1rem;font-weight:700;margin:0 0 4px}
 
     <section>
       <h2>호텔 가격</h2>
-      <p class="hint" id="s2UpdatedHint">매일 오전 9시에 부킹닷컴·구글 호텔·공식 홈페이지 요금을 자동 조회해요. 11/27 허니문리조트 일정 2 견적서(4도시 14박)와 같은 호텔·객실 기준이에요.</p>
+      <p class="hint" id="s2UpdatedHint">매일 오전 9시에 부킹닷컴·구글 호텔·공식 홈페이지 요금을 자동 조회해요. 실제 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산하고, 공식 조회가 막힌 숙소만 부킹닷컴·구글 값을 써요. 11/27 허니문리조트 일정 2 견적서(4도시 14박)와 같은 호텔·객실 기준이에요.</p>
       <div id="s2hotels"></div>
     </section>
 
@@ -343,7 +343,7 @@ h2{font-size:1rem;font-weight:700;margin:0 0 4px}
 
     <section>
       <h2>호텔 가격</h2>
-      <p class="hint" id="s3UpdatedHint">매일 오전 9시에 부킹닷컴·구글 호텔·공식 홈페이지 요금을 자동 조회해요. 11/27 허니문리조트 마요르카 선투숙 견적서(4도시 14박)와 같은 호텔·객실 기준이에요.</p>
+      <p class="hint" id="s3UpdatedHint">매일 오전 9시에 부킹닷컴·구글 호텔·공식 홈페이지 요금을 자동 조회해요. 실제 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산하고, 공식 조회가 막힌 숙소만 부킹닷컴·구글 값을 써요. 11/27 허니문리조트 마요르카 선투숙 견적서(4도시 14박)와 같은 호텔·객실 기준이에요.</p>
       <div id="s3hotels"></div>
     </section>
 
@@ -403,7 +403,7 @@ h2{font-size:1rem;font-weight:700;margin:0 0 4px}
 
     <section>
       <h2>호텔 가격 (마요르카 4박 개별진행 제외)</h2>
-      <p class="hint" id="s4UpdatedHint">일정 2와 같은 호텔·날짜(바르셀로나·세비야·포르투 3곳 10박) 자동 조회가를 그대로 써요. 마요르카 숙소는 양쪽 모두 제외해 같은 기준으로 비교해요.</p>
+      <p class="hint" id="s4UpdatedHint">일정 2와 같은 호텔·날짜(바르셀로나·세비야·포르투 3곳 10박)의 조회가·공식 홈페이지 요금을 그대로 써요. 실제 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산하고, 공식 조회가 막힌 숙소만 부킹닷컴·구글 값을 써요. 마요르카 숙소는 양쪽 모두 제외해 같은 기준으로 비교해요.</p>
       <div id="s4hotels"></div>
     </section>
 
@@ -525,6 +525,35 @@ const curOf=k=>manualCur[k]||'KRW';
 const $=id=>document.getElementById(id);
 function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2400);}
 
+// ---- 숙소 계산 기준 ----
+// 실제 예약 금액이 확인된 숙소는 그 금액으로 고정하고, 아직 예약 전(금액 미확인)인 숙소는 공식 홈페이지 요금을 기준으로 계산한다.
+// 공식 요금은 일반가(public) 우선, 일반가가 없으면 회원가(member). 유로 금액은 페이지 환율(fx)로 환산한다.
+function officialBasis(of, nights){
+  if(!of) return null;
+  const flex=!of.cancel||/free cancellation/i.test(of.cancel);   // 공식 요금이 무료 취소 조건인지
+  const pick=(label,o)=>{
+    const amt=Number(o&&o.amt);
+    if(!(amt>0)) return null;
+    return {krw:Math.round(of.cur==='EUR'?amt*fx:amt), kind:label, amt:amt, cur:of.cur||'KRW', flex:flex};
+  };
+  const pub=pick('일반가',of.public), mem=pick('회원가',of.member);
+  if(pub) return {...pub, memberKrw:mem?mem.krw:null};
+  if(mem) return mem;
+  const per=Number(of.per_night);
+  if(per>0 && nights>0){
+    const total=per*nights;
+    return {krw:Math.round(of.cur==='EUR'?total*fx:total), kind:`1박 평균×${nights}박`, amt:total, cur:of.cur||'KRW', flex:flex};
+  }
+  return null;
+}
+// 가격 옆에 붙는 기준 표시
+function basisLabel(r, noData){
+  if(r.actual) return '실제 예약가 반영';
+  if(r.basis==='official') return '공식 홈페이지 '+(r.ob&&r.ob.kind?r.ob.kind+' ':'')+'기준';
+  if(r.basis==='booking') return r.offMiss?'공식 조회 불가 · 부킹닷컴/구글 기준':'부킹닷컴/구글 조회가 기준';
+  return noData?'조회 불가 · 예상가':'예상가 (자동 조회 전)';
+}
+
 // 구글 호텔은 날짜·통화를 ts(protobuf) 파라미터로 받는다. 붙이지 않으면 오늘~내일 가격·달러로 열림.
 const pbV=n=>{const a=[];for(;;){const b=n&0x7f;n>>=7;if(n)a.push(b|0x80);else{a.push(b);return a}}};
 const pbL=(f,p)=>[...pbV(f<<3|2),...pbV(p.length),...p];
@@ -574,7 +603,7 @@ function renderHotels(){
     box.append(head,k);
     // 실제 예약 금액 입력 (유로/원)
     const ab=document.createElement('div'); ab.className='actual';
-    const lb=document.createElement('div'); lb.className='lbl'; lb.textContent='실제 예약 금액 (비우면 자동 조회가로 돌아감)';
+    const lb=document.createElement('div'); lb.className='lbl'; lb.textContent='실제 예약 금액 (비우면 공식 홈페이지 요금 기준)';
     const inRow=document.createElement('div'); inRow.className='in';
     const ain=document.createElement('input'); ain.type='number'; ain.inputMode='decimal'; ain.className='num'; ain.placeholder='입력';
     ain.setAttribute('aria-label',h.name+' 실제 예약 금액');
@@ -587,8 +616,7 @@ function renderHotels(){
     const paint=()=>{
       const r=hotelCalc(h);
       k.textContent=fmt(r.v);
-      if(r.actual){const e=document.createElement('span');e.className='est actual';e.textContent='실제 예약가 반영';k.append(e);}
-      else if(!p.auto){const e=document.createElement('span');e.className='est';e.textContent='예상가 (자동 조회 전)';k.append(e);}
+      const e=document.createElement('span'); e.className='est'+(r.actual?' actual':''); e.textContent=basisLabel(r); k.append(e);
       const a=hotelActual[h.id]; const v=a?Number(a.v):0;
       if(a && v>0){aconv.hidden=false;aconv.textContent=(a.cur==='EUR')?`= 약 ${fmt(v*fx)}`:`= 약 ${fmtEur(round2(v/fx))}`;}
       else {aconv.hidden=true;aconv.textContent='';}
@@ -712,30 +740,40 @@ function renderExtras(){
 function hotelCalc(h){
   const p=prices[h.id]||{krw:h.est,auto:false}; const rec=p.rec||{};
   const a=hotelActual[h.id]; const av=a?Number(a.v):0;
-  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'), actual:true};   // 실제 예약가가 있으면 조회가·옵션보다 우선
-  let v=p.krw, breakfast=true, aiFc=null, aiMiss=false, roMiss=false, fcMiss=false;
+  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'), actual:true, basis:'actual'};   // 실제 예약가가 있으면 조회가·옵션보다 우선
+  // 예약가 미확인 숙소: 공식 홈페이지 요금이 기준. 공식 조회가 막힌 숙소만 부킹닷컴·구글 호텔 값으로 돌아간다.
+  const ob=officialBasis(official[h.id], h.nights);
+  const offMiss=!ob;
+  let v=ob?ob.krw:p.krw, basis=ob?'official':(p.auto?'booking':'estimate');
+  let breakfast=true, aiFc=null, aiMiss=false, roMiss=false, fcMiss=false;
   if(opts.meal==='allinc' && h.id==='2'){
     const c=[lastK(rec.ai_history), lastK(rec.gh_ai_history)].filter(Boolean);
     if(c.length) v=Math.min(...c);
     else { v+=ZOETRY_AI_UPGRADE_TOTAL*fx; aiMiss=true; }
     aiFc=lastK(rec.ai_fc_history); breakfast=false;
   }
-  if(opts.meal==='mallorcaOnly' && h.id!=='2'){ const ro=lastK(rec.ro_history); if(ro) v=ro; else { v-=380000/3; roMiss=true; } breakfast=false; }
+  if(opts.meal==='mallorcaOnly' && h.id!=='2'){ const ro=lastK(rec.ro_history); if(ro){v=ro;basis='booking';} else { v-=380000/3; roMiss=true; } breakfast=false; }
   if(opts.cancel==='free'){
-    const fcs=[lastK(rec.fc_history), lastK(rec.gh_fc_history)].filter(Boolean);
-    const fc=fcs.length?Math.min(...fcs):null;
-    if(breakfast && fc) v=fc;
-    else if(aiFc) v=aiFc;
-    else { v*=1.12; fcMiss=true; }
+    if(ob && ob.flex && breakfast){ /* 공식 요금이 이미 무료 취소·조식 조건 — 그대로 쓴다 */ }
+    else {
+      const fcs=[lastK(rec.fc_history), lastK(rec.gh_fc_history)].filter(Boolean);
+      const fc=fcs.length?Math.min(...fcs):null;
+      if(breakfast && fc){ v=fc; basis='booking'; }
+      else if(aiFc) v=aiFc;
+      else { v*=1.12; fcMiss=true; }
+    }
   }
-  return {v, actual:false, aiMiss, roMiss, fcMiss};
+  return {v, actual:false, basis, offMiss, ob, aiMiss, roMiss, fcMiss};
 }
 function calculate(){
-  const notes=[]; let hotel=0, roMiss=0, fcMiss=0, aiMiss=false, actualCnt=0;
+  const notes=[]; let hotel=0, roMiss=0, fcMiss=0, aiMiss=false, actualCnt=0, officialCnt=0;
+  const offMissNames=[];
   for(const h of HOTELS){
     const r=hotelCalc(h);
     hotel+=r.v;
     if(r.actual) actualCnt++;
+    else if(r.basis==='official') officialCnt++;
+    else if(r.offMiss) offMissNames.push(h.name);
     if(r.aiMiss) aiMiss=true;
     if(r.roMiss) roMiss++;
     if(r.fcMiss) fcMiss++;
@@ -744,7 +782,9 @@ function calculate(){
   if(roMiss) notes.push(`조식 없는 요금 조회 전 ${roMiss}곳: 예상 차액 사용`);
   if(fcMiss) notes.push(`무료 취소 요금이 없는 ${fcMiss}곳: 호텔가 +12% 예상치 사용`);
   if(actualCnt) notes.push(`실제 예약가 반영 ${actualCnt}곳`);
-  if(!notes.length) notes.push(opts.meal==='allinc'?'마요르카는 올인클루시브, 나머지 3곳은 조식 포함 자동 조회가 기준':'4곳 모두 조식 포함 자동 조회가 기준');
+  if(officialCnt) notes.push(`공식 홈페이지 요금 ${officialCnt}곳 기준`);
+  if(offMissNames.length) notes.push(`공식 조회 불가 ${offMissNames.length}곳(${offMissNames.join(', ')}): 부킹닷컴·구글 값`);
+  if(!notes.length) notes.push(opts.meal==='allinc'?'마요르카는 올인클루시브, 나머지 3곳은 공식 홈페이지 요금 기준':'4곳 모두 공식 홈페이지 요금 기준');
   $('aiNote').textContent=notes.join(' / ');
 
   const M=k=>toKRW(Number(manual[k])||0, curOf(k));
@@ -1034,7 +1074,7 @@ function renderS2Hotels(){
 
     const ab=document.createElement('div'); ab.className='actual';
     const lb=document.createElement('div'); lb.className='lbl';
-    lb.textContent=h.custom?'실제 예약 금액 (비우면 0원 · 미정)':'실제 예약 금액 (비우면 자동 조회가로 돌아감)';
+    lb.textContent=h.custom?'실제 예약 금액 (비우면 0원 · 미정)':'실제 예약 금액 (비우면 공식 홈페이지 요금 기준)';
     const inRow=document.createElement('div'); inRow.className='in';
     const ain=document.createElement('input'); ain.type='number'; ain.inputMode='decimal'; ain.className='num'; ain.placeholder='입력';
     ain.dataset.s2act=h.id; ain.setAttribute('aria-label',h.name+' 실제 예약 금액');
@@ -1158,9 +1198,13 @@ function s2HotelCalc(h){
   const p=pricesS2[h.id]||{krw:h.est||0,auto:false};
   const rec=p.rec||{};
   const a=s2.hotelActual[h.id]; const av=a?Number(a.v):0;
-  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'),actual:true};
+  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'),actual:true,basis:'actual'};
   if(h.custom) return {v:0,pending:true};
-  let v=p.krw, breakfast=true, aiFc=null, aiMiss=false, roMiss=false, fcMiss=false;
+  // 예약가 미확인 숙소: 공식 홈페이지 요금이 기준. 공식 조회가 막힌 숙소만 부킹닷컴·구글 호텔 값으로 돌아간다.
+  const ob=officialBasis(officialS2[h.id], h.nights);
+  const offMiss=!ob;
+  let v=ob?ob.krw:p.krw, basis=ob?'official':(p.auto?'booking':'estimate');
+  let breakfast=true, aiFc=null, aiMiss=false, roMiss=false, fcMiss=false;
   if(s2.opts.meal==='allinc' && h.ai){
     const c=[lastK(rec.ai_history),lastK(rec.gh_ai_history)].filter(Boolean);
     if(c.length) v=Math.min(...c); else {v+=S2_AI_TOTAL*fx; aiMiss=true;}
@@ -1168,23 +1212,29 @@ function s2HotelCalc(h){
   }
   if(s2.opts.meal==='mallorcaOnly' && !h.ai){
     const ro=lastK(rec.ro_history);
-    if(ro) v=ro; else {v-=380000/3; roMiss=true;}
+    if(ro){v=ro;basis='booking';} else {v-=380000/3; roMiss=true;}
     breakfast=false;
   }
   if(s2.opts.cancel==='free'){
-    const fcs=[lastK(rec.fc_history),lastK(rec.gh_fc_history)].filter(Boolean);
-    const fc=fcs.length?Math.min(...fcs):null;
-    if(breakfast && fc) v=fc;
-    else if(aiFc) v=aiFc;
-    else {v*=1.12; fcMiss=true;}
+    if(ob && ob.flex && breakfast){ /* 공식 요금이 이미 무료 취소·조식 조건 — 그대로 쓴다 */ }
+    else {
+      const fcs=[lastK(rec.fc_history),lastK(rec.gh_fc_history)].filter(Boolean);
+      const fc=fcs.length?Math.min(...fcs):null;
+      if(breakfast && fc){v=fc;basis='booking';}
+      else if(aiFc) v=aiFc;
+      else {v*=1.12; fcMiss=true;}
+    }
   }
-  return {v,actual:false,aiMiss,roMiss,fcMiss};
+  return {v,actual:false,basis,offMiss,ob,aiMiss,roMiss,fcMiss};
 }
 function s2Calc(){
-  let hotel=0, actualCnt=0, aiMiss=false, fcMiss=0, roMiss=0, sevPending=false;
+  let hotel=0, actualCnt=0, aiMiss=false, fcMiss=0, roMiss=0, sevPending=false, officialCnt=0;
+  const offMissNames=[];
   for(const h of S2_HOTELS){
     const r=s2HotelCalc(h); hotel+=r.v;
     if(r.actual) actualCnt++;
+    else if(r.basis==='official') officialCnt++;
+    else if(r.offMiss && !h.custom) offMissNames.push(h.name);
     if(r.aiMiss) aiMiss=true;
     if(r.fcMiss) fcMiss++;
     if(r.roMiss) roMiss++;
@@ -1195,7 +1245,7 @@ function s2Calc(){
       const sp=document.createElement('span'); sp.className='est'+(r.actual?' actual':'');
       const rec2=pricesS2[h.id]&&pricesS2[h.id].rec;
       const noData=!!(rec2 && lastK(rec2.history)==null && lastK(rec2.gh_history)==null);
-      sp.textContent=r.actual?'실제 예약가 반영':(r.pending?'미정 (직접 입력 전)':(pricesS2[h.id]&&pricesS2[h.id].auto?'자동 조회가':(noData?'조회 불가 · 예상가':'예상가 (자동 조회 전)')));
+      sp.textContent=r.actual?'실제 예약가 반영':(r.pending?'미정 (직접 입력 전)':basisLabel(r,noData));
       el.append(sp);
     }
     const conv=document.querySelector('[data-s2actconv="'+h.id+'"]');
@@ -1269,11 +1319,13 @@ function s2Calc(){
 
   const hn=[];
   if(actualCnt) hn.push(`실제 예약가 ${actualCnt}곳 반영`);
+  if(officialCnt) hn.push(`공식 홈페이지 요금 ${officialCnt}곳 기준`);
+  if(offMissNames.length) hn.push(`공식 조회 불가 ${offMissNames.length}곳(${offMissNames.join(', ')}): 부킹닷컴·구글 값`);
   if(sevPending) hn.push('세비야 미정(0원)');
   if(aiMiss) hn.push(`올인클루시브 전환 +€${S2_AI_TOTAL.toLocaleString('ko-KR')} ≈ ${fmt(S2_AI_TOTAL*fx)}`);
   if(roMiss) hn.push(`조식 없는 요금 조회 전 ${roMiss}곳: 예상 차액`);
   if(fcMiss) hn.push(`무료 취소 요금이 없는 ${fcMiss}곳: 호텔가 +12% 예상`);
-  if(!hn.length) hn.push(s2.opts.meal==='allinc'?'마요르카는 올인클루시브, 나머지 3곳은 조식 포함 자동 조회가 기준':'4곳 모두 조식 포함 자동 조회가 기준');
+  if(!hn.length) hn.push(s2.opts.meal==='allinc'?'마요르카는 올인클루시브, 나머지 3곳은 공식 홈페이지 요금 기준':'4곳 모두 공식 홈페이지 요금 기준');
   $('s2bHotelNote').textContent=hn.join(' / ');
   $('s2bRouteNote').textContent=`직접 입력 ${srcCount.input} · 조회 참고가 ${srcCount.auto} · 예상값 ${srcCount.est}`;
   $('s2bCarNote').textContent=(car.src==='input'?'입력값':(car.src==='auto'?'카약 조회가 (기본 보험)':'예상값'))+(s2.opts.car==='suv'?' · SUV':' · 소형');
@@ -1436,7 +1488,7 @@ function renderS3Hotels(){
 
     const ab=document.createElement('div'); ab.className='actual';
     const lb=document.createElement('div'); lb.className='lbl';
-    lb.textContent=h.custom?'실제 예약 금액 (비우면 0원 · 미정)':'실제 예약 금액 (비우면 자동 조회가로 돌아감)';
+    lb.textContent=h.custom?'실제 예약 금액 (비우면 0원 · 미정)':'실제 예약 금액 (비우면 공식 홈페이지 요금 기준)';
     const inRow=document.createElement('div'); inRow.className='in';
     const ain=document.createElement('input'); ain.type='number'; ain.inputMode='decimal'; ain.className='num'; ain.placeholder='입력';
     ain.dataset.s3act=h.id; ain.setAttribute('aria-label',h.name+' 실제 예약 금액');
@@ -1560,9 +1612,13 @@ function s3HotelCalc(h){
   const p=pricesS3[h.id]||{krw:h.est||0,auto:false};
   const rec=p.rec||{};
   const a=s3.hotelActual[h.id]; const av=a?Number(a.v):0;
-  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'),actual:true};
+  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'),actual:true,basis:'actual'};
   if(h.custom) return {v:0,pending:true};
-  let v=p.krw, breakfast=true, aiFc=null, aiMiss=false, roMiss=false, fcMiss=false;
+  // 예약가 미확인 숙소: 공식 홈페이지 요금이 기준. 공식 조회가 막힌 숙소만 부킹닷컴·구글 호텔 값으로 돌아간다.
+  const ob=officialBasis(officialS3[h.id], h.nights);
+  const offMiss=!ob;
+  let v=ob?ob.krw:p.krw, basis=ob?'official':(p.auto?'booking':'estimate');
+  let breakfast=true, aiFc=null, aiMiss=false, roMiss=false, fcMiss=false;
   if(s3.opts.meal==='allinc' && h.ai){
     const c=[lastK(rec.ai_history),lastK(rec.gh_ai_history)].filter(Boolean);
     if(c.length) v=Math.min(...c); else {v+=S3_AI_TOTAL*fx; aiMiss=true;}
@@ -1570,23 +1626,29 @@ function s3HotelCalc(h){
   }
   if(s3.opts.meal==='mallorcaOnly' && !h.ai){
     const ro=lastK(rec.ro_history);
-    if(ro) v=ro; else {v-=380000/3; roMiss=true;}
+    if(ro){v=ro;basis='booking';} else {v-=380000/3; roMiss=true;}
     breakfast=false;
   }
   if(s3.opts.cancel==='free'){
-    const fcs=[lastK(rec.fc_history),lastK(rec.gh_fc_history)].filter(Boolean);
-    const fc=fcs.length?Math.min(...fcs):null;
-    if(breakfast && fc) v=fc;
-    else if(aiFc) v=aiFc;
-    else {v*=1.12; fcMiss=true;}
+    if(ob && ob.flex && breakfast){ /* 공식 요금이 이미 무료 취소·조식 조건 — 그대로 쓴다 */ }
+    else {
+      const fcs=[lastK(rec.fc_history),lastK(rec.gh_fc_history)].filter(Boolean);
+      const fc=fcs.length?Math.min(...fcs):null;
+      if(breakfast && fc){v=fc;basis='booking';}
+      else if(aiFc) v=aiFc;
+      else {v*=1.12; fcMiss=true;}
+    }
   }
-  return {v,actual:false,aiMiss,roMiss,fcMiss};
+  return {v,actual:false,basis,offMiss,ob,aiMiss,roMiss,fcMiss};
 }
 function s3Calc(){
-  let hotel=0, actualCnt=0, aiMiss=false, fcMiss=0, roMiss=0, sevPending=false;
+  let hotel=0, actualCnt=0, aiMiss=false, fcMiss=0, roMiss=0, sevPending=false, officialCnt=0;
+  const offMissNames=[];
   for(const h of S3_HOTELS){
     const r=s3HotelCalc(h); hotel+=r.v;
     if(r.actual) actualCnt++;
+    else if(r.basis==='official') officialCnt++;
+    else if(r.offMiss && !h.custom) offMissNames.push(h.name);
     if(r.aiMiss) aiMiss=true;
     if(r.fcMiss) fcMiss++;
     if(r.roMiss) roMiss++;
@@ -1597,7 +1659,7 @@ function s3Calc(){
       const sp=document.createElement('span'); sp.className='est'+(r.actual?' actual':'');
       const rec2=pricesS3[h.id]&&pricesS3[h.id].rec;
       const noData=!!(rec2 && lastK(rec2.history)==null && lastK(rec2.gh_history)==null);
-      sp.textContent=r.actual?'실제 예약가 반영':(r.pending?'미정 (직접 입력 전)':(pricesS3[h.id]&&pricesS3[h.id].auto?'자동 조회가':(noData?'조회 불가 · 예상가':'예상가 (자동 조회 전)')));
+      sp.textContent=r.actual?'실제 예약가 반영':(r.pending?'미정 (직접 입력 전)':basisLabel(r,noData));
       el.append(sp);
     }
     const conv=document.querySelector('[data-s3actconv="'+h.id+'"]');
@@ -1671,11 +1733,13 @@ function s3Calc(){
 
   const hn=[];
   if(actualCnt) hn.push(`실제 예약가 ${actualCnt}곳 반영`);
+  if(officialCnt) hn.push(`공식 홈페이지 요금 ${officialCnt}곳 기준`);
+  if(offMissNames.length) hn.push(`공식 조회 불가 ${offMissNames.length}곳(${offMissNames.join(', ')}): 부킹닷컴·구글 값`);
   if(sevPending) hn.push('세비야 미정(0원)');
   if(aiMiss) hn.push(`올인클루시브 전환 +€${S3_AI_TOTAL.toLocaleString('ko-KR')} ≈ ${fmt(S3_AI_TOTAL*fx)}`);
   if(roMiss) hn.push(`조식 없는 요금 조회 전 ${roMiss}곳: 예상 차액`);
   if(fcMiss) hn.push(`무료 취소 요금이 없는 ${fcMiss}곳: 호텔가 +12% 예상`);
-  if(!hn.length) hn.push(s3.opts.meal==='allinc'?'마요르카는 올인클루시브, 나머지 3곳은 조식 포함 자동 조회가 기준':'4곳 모두 조식 포함 자동 조회가 기준');
+  if(!hn.length) hn.push(s3.opts.meal==='allinc'?'마요르카는 올인클루시브, 나머지 3곳은 공식 홈페이지 요금 기준':'4곳 모두 공식 홈페이지 요금 기준');
   $('s3bHotelNote').textContent=hn.join(' / ');
   $('s3bRouteNote').textContent=`직접 입력 ${srcCount.input} · 조회 참고가 ${srcCount.auto} · 예상값 ${srcCount.est}`;
   $('s3bCarNote').textContent=(car.src==='input'?'입력값':(car.src==='auto'?'카약 조회가 (기본 보험)':'예상값'))+(s3.opts.car==='suv'?' · SUV':' · 소형');
@@ -1790,7 +1854,7 @@ function renderS4Hotels(){
 
     const ab=document.createElement('div'); ab.className='actual';
     const lb=document.createElement('div'); lb.className='lbl';
-    lb.textContent='실제 예약 금액 (비우면 자동 조회가로 돌아감)';
+    lb.textContent='실제 예약 금액 (비우면 공식 홈페이지 요금 기준)';
     const inRow=document.createElement('div'); inRow.className='in';
     const ain=document.createElement('input'); ain.type='number'; ain.inputMode='decimal'; ain.className='num'; ain.placeholder='입력';
     ain.dataset.s4act=h.id; ain.setAttribute('aria-label',h.name+' 실제 예약 금액');
@@ -1899,26 +1963,36 @@ function s4HotelCalc(h){
   const p=pricesS2[h.id]||{krw:h.est||0,auto:false};
   const rec=p.rec||{};
   const a=s4.hotelActual[h.id]; const av=a?Number(a.v):0;
-  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'),actual:true};
-  let v=p.krw, breakfast=true, roMiss=false, fcMiss=false;
+  if(a && av>0) return {v:toKRW(av,a.cur||'KRW'),actual:true,basis:'actual'};
+  // 예약가 미확인 숙소: 공식 홈페이지 요금이 기준. 공식 조회가 막힌 숙소만 부킹닷컴·구글 호텔 값으로 돌아간다.
+  const ob=officialBasis(officialS2[h.id], h.nights);
+  const offMiss=!ob;
+  let v=ob?ob.krw:p.krw, basis=ob?'official':(p.auto?'booking':'estimate');
+  let breakfast=true, roMiss=false, fcMiss=false;
   if(s4.opts.meal==='roomOnly'){
     const ro=lastK(rec.ro_history);
-    if(ro) v=ro; else {v-=380000/3; roMiss=true;}
+    if(ro){v=ro;basis='booking';} else {v-=380000/3; roMiss=true;}
     breakfast=false;
   }
   if(s4.opts.cancel==='free'){
-    const fcs=[lastK(rec.fc_history),lastK(rec.gh_fc_history)].filter(Boolean);
-    const fc=fcs.length?Math.min(...fcs):null;
-    if(breakfast && fc) v=fc;
-    else {v*=1.12; fcMiss=true;}
+    if(ob && ob.flex && breakfast){ /* 공식 요금이 이미 무료 취소·조식 조건 — 그대로 쓴다 */ }
+    else {
+      const fcs=[lastK(rec.fc_history),lastK(rec.gh_fc_history)].filter(Boolean);
+      const fc=fcs.length?Math.min(...fcs):null;
+      if(breakfast && fc){v=fc;basis='booking';}
+      else {v*=1.12; fcMiss=true;}
+    }
   }
-  return {v,actual:false,roMiss,fcMiss};
+  return {v,actual:false,basis,offMiss,ob,roMiss,fcMiss};
 }
 function s4Calc(){
-  let hotel=0, actualCnt=0, fcMiss=0, roMiss=0;
+  let hotel=0, actualCnt=0, fcMiss=0, roMiss=0, officialCnt=0;
+  const offMissNames=[];
   for(const h of S4_HOTELS){
     const r=s4HotelCalc(h); hotel+=r.v;
     if(r.actual) actualCnt++;
+    else if(r.basis==='official') officialCnt++;
+    else if(r.offMiss) offMissNames.push(h.name);
     if(r.fcMiss) fcMiss++;
     if(r.roMiss) roMiss++;
     const el=document.querySelector('[data-s4price="'+h.id+'"]');
@@ -1927,7 +2001,7 @@ function s4Calc(){
       const sp=document.createElement('span'); sp.className='est'+(r.actual?' actual':'');
       const rec2=pricesS2[h.id]&&pricesS2[h.id].rec;
       const noData=!!(rec2 && lastK(rec2.history)==null && lastK(rec2.gh_history)==null);
-      sp.textContent=r.actual?'실제 예약가 반영':(pricesS2[h.id]&&pricesS2[h.id].auto?'자동 조회가':(noData?'조회 불가 · 예상가':'예상가 (자동 조회 전)'));
+      sp.textContent=r.actual?'실제 예약가 반영':basisLabel(r,noData);
       el.append(sp);
     }
     const conv=document.querySelector('[data-s4actconv="'+h.id+'"]');
@@ -1998,9 +2072,11 @@ function s4Calc(){
 
   const hn=[];
   if(actualCnt) hn.push(`실제 예약가 ${actualCnt}곳 반영`);
+  if(officialCnt) hn.push(`공식 홈페이지 요금 ${officialCnt}곳 기준`);
+  if(offMissNames.length) hn.push(`공식 조회 불가 ${offMissNames.length}곳(${offMissNames.join(', ')}): 부킹닷컴·구글 값`);
   if(roMiss) hn.push(`조식 없는 요금 조회 전 ${roMiss}곳: 예상 차액`);
   if(fcMiss) hn.push(`무료 취소 요금이 없는 ${fcMiss}곳: 호텔가 +12% 예상`);
-  if(!hn.length) hn.push('바르셀로나·세비야·포르투 3곳 조식 포함 자동 조회가 기준');
+  if(!hn.length) hn.push('바르셀로나·세비야·포르투 3곳 공식 홈페이지 요금 기준');
   $('s4bHotelNote').textContent=hn.join(' / ');
   $('s4bRouteNote').textContent=`직접 입력 ${srcCount.input} · 조회 참고가 ${srcCount.auto} · 예상값 ${srcCount.est}`;
   $('s4bCarNote').textContent=(car.src==='input'?'입력값':(car.src==='auto'?'카약 조회가 (기본 보험)':'예상값'))+(s4.opts.car==='suv'?' · SUV':' · 소형');
@@ -2090,10 +2166,10 @@ fetch(RAW+'?t='+Date.now()).then(r=>{if(!r.ok) throw 0; return r.json();})
     pricesS3[h.id]=best?{krw:best.krw,src:best.src,auto:true,rec}:{krw:h.est,auto:false,rec};
   }
   extrasS3=d.extras_s3||{}; officialS3=d.official_s3||{};
-  if(d.updated) $('updatedHint').textContent=`마지막 자동 조회: ${d.updated}. 매일 오전 9시에 조회하고, 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.`;
-  if(d.updated) $('s2UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 1과 같은 호텔을 날짜만 9/8~22로 바꿔 조회해요.`;
-  if(d.updated) $('s3UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 3 날짜(9/8~22)로 같은 호텔·객실을 조회해요.`;
-  if(d.updated) $('s4UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 2의 바르셀로나·세비야·포르투 3곳(10박) 조회가를 공유하고, 마요르카 숙소는 양쪽 모두 제외했어요.`;
+  if(d.updated) $('updatedHint').textContent=`마지막 자동 조회: ${d.updated}. 실제 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준이고, 마요르카(조에트리)는 기본으로 올인클루시브 요금을 봐요.`;
+  if(d.updated) $('s2UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 1과 같은 호텔을 날짜만 9/8~22로 바꿔 조회하고, 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산해요.`;
+  if(d.updated) $('s3UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 3 날짜(9/8~22)로 같은 호텔·객실을 조회하고, 예약 금액이 없는 숙소는 공식 홈페이지 요금 기준으로 계산해요.`;
+  if(d.updated) $('s4UpdatedHint').textContent=`마지막 자동 조회: ${d.updated}. 일정 2의 바르셀로나·세비야·포르투 3곳(10박) 조회가와 공식 홈페이지 요금을 공유하고, 마요르카 숙소는 양쪽 모두 제외했어요.`;
   renderHotels(); calculate();
   renderS2(); s2Calc();
   renderS3(); s3Calc();
