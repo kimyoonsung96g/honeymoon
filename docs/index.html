@@ -540,7 +540,7 @@ function officialBasis(of, nights){
   const pub=pick('일반가',of.public), mem=pick('회원가',of.member);
   if(pub) return {...pub, memberKrw:mem?mem.krw:null};
   if(mem) return mem;
-  const per=Number(of.per_night);
+  const per=(typeof of.per_night==='number')?of.per_night:0;
   if(per>0 && nights>0){
     const total=per*nights;
     return {krw:Math.round(of.cur==='EUR'?total*fx:total), kind:`1박 평균×${nights}박`, amt:total, cur:of.cur||'KRW', flex:flex};
