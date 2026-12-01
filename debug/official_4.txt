@@ -53,8 +53,11 @@ OCCUPANCY
 0
 Promotional code
 BOOK
+
 YOU WILL GET THE BEST AVAILABLE PRICE IF YOU BOOK NOW!
+
 THE PRICES CAN RISE AT ANY MOMENT. DON´T WAIT ANY LONGER!
+
 Turim Boulevard Hotel
 2027.09.17. - 2027.09.18.
 1 night
@@ -63,6 +66,7 @@ Rooms
 Experiences
 (1)
 EUR
+Chosen currency
 Now only the rooms you have marked as favourites are displayed.
 Take advantage of the exclusive discounts of the TURIM Club program. Register for free!
 10% discount on accommodation
@@ -71,6 +75,7 @@ Discounts on Bar and Roomservice
 Join TURIM Club
 Are you registered?
 Identify yourself
+Rooms
 12345
 DOUBLE SUPERIOR
 
@@ -84,10 +89,7 @@ MODIFY
 Black Friday 2026 | Best Available Rate – No Modifications
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
-
-Booking conditions
-
+The perfect opportunity to secure the best price. Book now and save on your next s
 
 - DOUBLE SUPERIOR | 1256자
 - TWIN SUPERIOR | 1297자
@@ -100,7 +102,7 @@ Booking conditions
 - SUITE JUNIOR | 1286자
 - SUITE | 1276자
 
-선택: {'room': 'DOUBLE SUPERIOR', 'rate': 'Black Friday 2026 | Flexible Rate', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.15.!', 'cur': 'EUR', 'public': 228.69, 'member': None, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 363.00\n-37%\nPrice with discount\n€ 228.69\nAdd\nIncluded: VAT (6%).\nDirect payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED'}
+선택: {'room': 'DOUBLE SUPERIOR', 'rate': 'DOUBLE SUPERIOR', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.15.!', 'cur': 'EUR', 'public': 209.79, 'member': None, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 333.00\n-37%\nPrice with discount\n€ 209.79\nAdd\nIncluded: VAT (6%).\nDirect payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nBlack Friday 2026 | Flexible Rate\nVAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nFree cancellation until 2027.09.15.!\nThe perfect opportunity to secure the best price. Book now and save on your next stay.\nBooking conditions'}
 
 === 원문(첫 3000자) ===
 12345

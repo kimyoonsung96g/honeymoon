@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30 14:34",
- "eur_krw": 1463,
- "eur_krw_date": "2026-11-27",
+ "updated": "2026-12-01 22:31",
+ "eur_krw": 1450,
+ "eur_krw_date": "2026-11-30",
  "eur_krw_src": "frankfurter",
- "eur_krw_updated": "2026-11-30 14:34",
+ "eur_krw_updated": "2026-12-01 22:31",
  "hotels": {
   "1": {
    "history": [
@@ -26,11 +26,15 @@
     {
      "date": "2026-11-30",
      "krw": 2028926
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1997608
     }
    ],
    "name": "Ohla Eixample",
    "dates": "9/6~9/10",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "last_error": null,
    "fc_error": null,
    "fc_history": [
@@ -53,6 +57,10 @@
     {
      "date": "2026-11-30",
      "krw": 2028926
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1997608
     }
    ],
    "ro_error": "조식 미포함 요금이 없음",
@@ -60,7 +68,7 @@
    "ai_history": [],
    "method": "rows-v6",
    "ai_fc_history": [],
-   "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 더블룸 투숙 가능 인원: 성인 2명 더블침대 1개 이 세련된 객실은 현지 뒤뜰 전망을 자랑합니다. 침대에서 투명하게 보이는 레인 샤워기가 구비되어 있습니다. 객실, 디럭스 더블룸 - 다락 투숙 가능 인원: 성인 2명 대형 더블침대 1개 이 객실은 인더스트리얼 장식, 독)",
+   "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 더블룸 더블침대 1개 이 세련된 객실은 현지 뒤뜰 전망을 자랑합니다. 침대에서 투명하게 보이는 레인 샤워기가 구비되어 있습니다. 객실, 디럭스 더블룸 - 다락 대형 더블침대 1개 이 객실은 인더스트리얼 장식, 독특한 가구, 세라믹 벽으로 꾸며져 있으며, 코르세가 거리()",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -77,6 +85,10 @@
     {
      "date": "2026-11-29",
      "krw": 2175680
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2165199
     }
    ],
    "gh_fc_history": [
@@ -95,11 +107,15 @@
     {
      "date": "2026-11-29",
      "krw": 2175680
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2165199
     }
    ],
    "gh_ai_history": [],
-   "gh_error": "구글 호텔에 조식 포함 표시 요금이 없음",
-   "gh_fc_error": "구글 호텔에 조식 포함 무료 취소 표시 요금이 없음",
+   "gh_error": null,
+   "gh_fc_error": null,
    "gh_method": "gh-entity-v1",
    "gh_note": null
   },
@@ -124,11 +140,15 @@
     {
      "date": "2026-11-30",
      "krw": 2252313
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1995589
     }
    ],
    "name": "Zoëtry Mallorca",
    "dates": "9/10~9/14",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "last_error": null,
    "ai_error": null,
    "ai_history": [
@@ -151,6 +171,10 @@
     {
      "date": "2026-11-30",
      "krw": 4570207
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 3135638
     }
    ],
    "fc_error": null,
@@ -174,6 +198,10 @@
     {
      "date": "2026-11-30",
      "krw": 2500292
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2461698
     }
    ],
    "ro_error": "조식 미포함 요금이 없음",
@@ -199,6 +227,10 @@
     {
      "date": "2026-11-30",
      "krw": 4820236
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 4745831
     }
    ],
    "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 디럭스룸 - Ponent 선호 침대 선택(가능한 경우 제공) 싱글침대 2개 더블침대 1개 방음 시설과 발코니를 갖춘 이 트윈룸/더블룸에는 에어컨이 설치되어 있습니다. 객실, 디럭스룸 - Tramuntana 선호 침대 선택(가능한 경우 제공) 싱글침대 2개 더블침대 1개)",
@@ -248,8 +280,8 @@
     }
    ],
    "gh_ai_history": [],
-   "gh_error": null,
-   "gh_fc_error": null,
+   "gh_error": "구글 호텔에 조식 포함 표시 요금이 없음",
+   "gh_fc_error": "구글 호텔에 조식 포함 무료 취소 표시 요금이 없음",
    "gh_ai_error": "구글 호텔에 올인클루시브 표시 요금이 없음",
    "gh_method": "gh-entity-v1",
    "gh_note": null
@@ -275,11 +307,15 @@
     {
      "date": "2026-11-30",
      "krw": 1032688
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 727051
     }
    ],
    "name": "Mercure Porto Centro",
    "dates": "9/14~9/17",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "last_error": null,
    "fc_error": null,
    "fc_history": [
@@ -302,6 +338,10 @@
     {
      "date": "2026-11-30",
      "krw": 1190128
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 843146
     }
    ],
    "ro_error": null,
@@ -325,6 +365,10 @@
     {
      "date": "2026-11-30",
      "krw": 892156
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 657870
     }
    ],
    "ai_history": [],
@@ -351,6 +395,10 @@
     {
      "date": "2026-11-30",
      "krw": 1051240
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1004192
     }
    ],
    "gh_fc_history": [
@@ -377,7 +425,7 @@
    ],
    "gh_ai_history": [],
    "gh_error": null,
-   "gh_fc_error": null,
+   "gh_fc_error": "부킹닷컴과 차이가 커서 제외 (구글 1,200,446원)",
    "gh_method": "gh-entity-v1",
    "gh_note": null
   },
@@ -402,11 +450,15 @@
     {
      "date": "2026-11-30",
      "krw": 482595
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 475145
     }
    ],
    "name": "TURIM Boulevard",
    "dates": "9/17~9/18",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "last_error": null,
    "fc_error": null,
    "fc_history": [
@@ -429,6 +481,10 @@
     {
      "date": "2026-11-30",
      "krw": 526072
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 517951
     }
    ],
    "ro_error": null,
@@ -452,12 +508,16 @@
     {
      "date": "2026-11-30",
      "krw": 410133
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 403802
     }
    ],
    "ai_history": [],
    "method": "rows-v6",
    "ai_fc_history": [],
-   "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 디럭스 더블룸 - 대로 전망 투숙 가능 인원: 성인 2명 더블침대 1개 이 더블룸에는 샤워 시설, 헤어드라이어, 슬리퍼가 구비된 전용 욕실이 있으며, 무료 세면도구와 목욕 가운이 비치되어 있습니다. 이 넓은 더블룸에는 방음벽이 장치되어 있고, 에어컨, 평면 케이블 TV)",
+   "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 디럭스 더블룸 - 대로 전망 더블침대 1개 이 더블룸에는 샤워 시설, 헤어드라이어, 슬리퍼가 구비된 전용 욕실이 있으며, 무료 세면도구와 목욕 가운이 비치되어 있습니다. 이 넓은 더블룸에는 방음벽이 장치되어 있고, 에어컨, 평면 케이블 TV, 미니바, 커피/차가 마련되)",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -474,6 +534,10 @@
     {
      "date": "2026-11-30",
      "krw": 351512
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 351144
     }
    ],
    "gh_fc_history": [
@@ -492,6 +556,10 @@
     {
      "date": "2026-11-30",
      "krw": 417775
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 417338
     }
    ],
    "gh_ai_history": [],
@@ -504,8 +572,8 @@
  "extras": {
   "fl_bcn_pmi": {
    "name": "바르셀로나→마요르카 9/10",
-   "last_check": "2026-11-30 14:34",
-   "error": "구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
+   "last_check": "2026-12-01 22:31",
+   "error": "아직 판매 전이거나 항공편 목록을 찾지 못함",
    "history": [
     {
      "date": "2026-11-28",
@@ -529,7 +597,7 @@
   },
   "fl_pmi_opo": {
    "name": "마요르카→포르투 9/14",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "구글이 이 항공사의 위탁 요금을 안 줘서 에어유로파 공시 €40 적용",
    "history": [
     {
@@ -543,19 +611,23 @@
     {
      "date": "2026-11-30",
      "krw": 299134
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 296694
     }
    ],
    "method": "list-v3-bag20",
-   "fare_base": 90567,
+   "fare_base": 90347,
    "airline": "에어유로파",
-   "bag20": 59000,
+   "bag20": 58000,
    "bag20_src": "추정",
    "carry_add": 0
   },
   "fl_lis_bcn": {
    "name": "리스본→바르셀로나 9/18",
-   "last_check": "2026-11-30 14:34",
-   "error": "아직 판매 전이거나 항공편 목록을 찾지 못함",
+   "last_check": "2026-12-01 22:31",
+   "error": "구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
    "history": [
     {
      "date": "2026-11-28",
@@ -564,10 +636,14 @@
     {
      "date": "2026-11-29",
      "krw": 248022
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 247250
     }
    ],
    "method": "list-v3-bag20",
-   "fare_base": 44011,
+   "fare_base": 43625,
    "airline": "부엘링",
    "bag20": 80000,
    "bag20_src": "추정",
@@ -575,14 +651,14 @@
   },
   "car_small": {
    "name": "마요르카 렌터카 자동 최저가 (4일)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "카약이 자동 조회를 차단함 (사용자 확인 요구)",
    "history": [],
    "method": "list-v3-bag20"
   },
   "car_suv": {
    "name": "마요르카 렌터카 자동 SUV (4일)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "카약이 자동 조회를 차단함 (사용자 확인 요구)",
    "history": [],
    "method": "list-v3-bag20"
@@ -591,21 +667,21 @@
  "official": {
   "1": {
    "name": "올라 공식(Privilege Club)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "공식 사이트에서 해당 객실의 무료 취소 요금을 찾지 못함"
   },
   "2": {
    "name": "조에트리 공식(World of Hyatt)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "Ponent Room",
-   "rate": "Flexible Rate",
+   "rate": "Ponent Room",
    "cancel": "Free cancellation until 2027.09.09.!",
    "meal": "Bed & Breakfast",
    "cur": "EUR",
    "public": {
-    "amt": 1726.0,
-    "krw": 2525138
+    "amt": 1554.0,
+    "krw": 2253300
    },
    "history": [
     {
@@ -627,11 +703,15 @@
     {
      "date": "2026-11-30",
      "krw": 2525138
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2253300
     }
    ],
    "member": {
-    "amt": 1381.0,
-    "krw": 2020403
+    "amt": 1243.0,
+    "krw": 1802350
    },
    "member_error": null,
    "member_history": [
@@ -654,6 +734,10 @@
     {
      "date": "2026-11-30",
      "krw": 2020403
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1802350
     }
    ],
    "per_night": false,
@@ -661,7 +745,7 @@
   },
   "3": {
    "name": "아코르 공식(ALL 회원가)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "Superior room with 1 double bed and city view.",
    "rate": "FLEXIBLE/무료취소·조식 필터",
@@ -669,8 +753,8 @@
    "meal": "Breakfast included",
    "cur": "EUR",
    "public": {
-    "amt": 596.97,
-    "krw": 873367
+    "amt": 475.86,
+    "krw": 689997
    },
    "history": [
     {
@@ -692,11 +776,15 @@
     {
      "date": "2026-11-30",
      "krw": 873367
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 689997
     }
    ],
    "member": {
-    "amt": 568.02,
-    "krw": 831013
+    "amt": 452.97,
+    "krw": 656806
    },
    "member_error": null,
    "member_history": [
@@ -719,6 +807,10 @@
     {
      "date": "2026-11-30",
      "krw": 831013
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 656806
     }
    ],
    "per_night": false,
@@ -726,16 +818,16 @@
   },
   "4": {
    "name": "투림 공식(TURIM Club)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "DOUBLE SUPERIOR",
-   "rate": "Black Friday 2026 | Flexible Rate",
+   "rate": "DOUBLE SUPERIOR",
    "cancel": "Free cancellation until 2027.09.15.!",
    "meal": "Bed & Breakfast",
    "cur": "EUR",
    "public": {
-    "amt": 228.69,
-    "krw": 334573
+    "amt": 209.79,
+    "krw": 304196
    },
    "history": [
     {
@@ -757,6 +849,10 @@
     {
      "date": "2026-11-30",
      "krw": 334573
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 304196
     }
    ],
    "per_night": false,
@@ -767,7 +863,7 @@
   "1": {
    "name": "Ohla Eixample",
    "dates": "9/8~9/12",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -788,6 +884,10 @@
     {
      "date": "2026-11-30",
      "krw": 2228481
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1875376
     }
    ],
    "gh_fc_history": [
@@ -810,6 +910,10 @@
     {
      "date": "2026-11-30",
      "krw": 2228481
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1875376
     }
    ],
    "gh_ai_history": [],
@@ -834,6 +938,10 @@
     {
      "date": "2026-11-30",
      "krw": 2090409
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2058141
     }
    ],
    "fc_history": [
@@ -856,13 +964,17 @@
     {
      "date": "2026-11-30",
      "krw": 2090409
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2058141
     }
    ],
    "ro_history": [],
    "ai_history": [],
    "ai_fc_history": [],
    "method": "rows-v6",
-   "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 더블룸 투숙 가능 인원: 성인 2명 더블침대 1개 이 세련된 객실은 현지 뒤뜰 전망을 자랑합니다. 침대에서 투명하게 보이는 레인 샤워기가 구비되어 있습니다. 객실, 디럭스 더블룸 - 다락 투숙 가능 인원: 성인 2명 대형 더블침대 1개 이 객실은 인더스트리얼 장식, 독)",
+   "room_used": "견적 객실을 찾지 못해 전체 최저가 사용 (표의 객실: 더블룸 더블침대 1개 이 세련된 객실은 현지 뒤뜰 전망을 자랑합니다. 침대에서 투명하게 보이는 레인 샤워기가 구비되어 있습니다. 객실, 디럭스 더블룸 - 다락 대형 더블침대 1개 이 객실은 인더스트리얼 장식, 독특한 가구, 세라믹 벽으로 꾸며져 있으며, 코르세가 거리()",
    "last_error": null,
    "fc_error": null,
    "ro_error": "조식 미포함 요금이 없음",
@@ -873,7 +985,7 @@
   "2": {
    "name": "Zoëtry Mallorca",
    "dates": "9/12~9/16",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -890,6 +1002,10 @@
     {
      "date": "2026-11-29",
      "krw": 1886084
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1868024
     }
    ],
    "gh_fc_history": [
@@ -908,6 +1024,10 @@
     {
      "date": "2026-11-29",
      "krw": 2094040
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2073972
     }
    ],
    "gh_ai_history": [],
@@ -932,6 +1052,10 @@
     {
      "date": "2026-11-30",
      "krw": 2082211
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1844256
     }
    ],
    "fc_history": [
@@ -954,6 +1078,10 @@
     {
      "date": "2026-11-30",
      "krw": 2311746
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2276062
     }
    ],
    "ro_history": [
@@ -982,6 +1110,10 @@
     {
      "date": "2026-11-30",
      "krw": 4402155
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2986323
     }
    ],
    "ai_fc_history": [
@@ -1000,6 +1132,10 @@
     {
      "date": "2026-11-30",
      "krw": 4631690
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 4560195
     }
    ],
    "method": "rows-v6",
@@ -1007,8 +1143,8 @@
    "last_error": null,
    "fc_error": null,
    "ro_error": "조식 미포함 요금이 없음",
-   "gh_error": "구글 호텔에 조식 포함 표시 요금이 없음",
-   "gh_fc_error": "구글 호텔에 조식 포함 무료 취소 표시 요금이 없음",
+   "gh_error": null,
+   "gh_fc_error": null,
    "gh_note": null,
    "ai_error": null,
    "ai_fc_error": null,
@@ -1017,7 +1153,7 @@
   "3": {
    "name": "Hotel Sevilla Center",
    "dates": "9/16~9/19",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-28",
@@ -1056,6 +1192,10 @@
     {
      "date": "2026-11-30",
      "krw": 840252
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 773170
     }
    ],
    "fc_history": [
@@ -1074,6 +1214,10 @@
     {
      "date": "2026-11-30",
      "krw": 840252
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 773170
     }
    ],
    "ro_history": [
@@ -1092,6 +1236,10 @@
     {
      "date": "2026-11-30",
      "krw": 730349
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 719076
     }
    ],
    "ai_history": [],
@@ -1111,7 +1259,7 @@
   "4": {
    "name": "One Shot Aliados Goldsmith",
    "dates": "9/19~9/22",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [],
    "gh_fc_history": [],
    "gh_ai_history": [],
@@ -1132,6 +1280,10 @@
     {
      "date": "2026-11-30",
      "krw": 972245
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 963752
     }
    ],
    "fc_history": [
@@ -1150,6 +1302,10 @@
     {
      "date": "2026-11-30",
      "krw": 972245
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 963752
     }
    ],
    "ro_history": [
@@ -1168,6 +1324,10 @@
     {
      "date": "2026-11-30",
      "krw": 831143
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 824827
     }
    ],
    "ai_history": [],
@@ -1185,21 +1345,21 @@
  "official_s2": {
   "1": {
    "name": "올라 공식(Privilege Club)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "공식 사이트에서 해당 객실의 무료 취소 요금을 찾지 못함"
   },
   "2": {
    "name": "조에트리 공식(World of Hyatt)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "Ponent Room",
-   "rate": "Flexible Rate",
+   "rate": "Ponent Room",
    "cancel": "Free cancellation until 2027.09.11.!",
    "meal": "Bed & Breakfast",
    "cur": "EUR",
    "public": {
-    "amt": 1596.0,
-    "krw": 2334948
+    "amt": 1436.0,
+    "krw": 2082200
    },
    "history": [
     {
@@ -1221,11 +1381,15 @@
     {
      "date": "2026-11-30",
      "krw": 2334948
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2082200
     }
    ],
    "member": {
-    "amt": 1277.0,
-    "krw": 1868251
+    "amt": 1149.0,
+    "krw": 1666050
    },
    "member_error": null,
    "member_history": [
@@ -1248,6 +1412,10 @@
     {
      "date": "2026-11-30",
      "krw": 1868251
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1666050
     }
    ],
    "per_night": false,
@@ -1255,22 +1423,22 @@
   },
   "3": {
    "name": "세비야 센터 공식(Hoteles Center)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "공식 사이트가 자동 조회를 차단함(403) — 부킹닷컴·구글 호텔 값으로 비교"
   },
   "4": {
    "name": "원샷 공식(One Shot)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "One Shot Standard",
    "rate": "10% off Early booking. Do not wait any longer! · 회원 혜택 적용 -5%",
-   "cancel": "Free cancellation Until Aug 20 + ₩35,321",
+   "cancel": "Free cancellation Until Aug 20 + ₩35,192",
    "meal": "Breakfast included",
    "cur": "KRW",
-   "per_night": 247710.0,
+   "per_night": 246847.0,
    "member": {
-    "amt": 743130.0,
-    "krw": 743130
+    "amt": 740554.0,
+    "krw": 740554
    },
    "member_error": null,
    "member_history": [
@@ -1281,6 +1449,10 @@
     {
      "date": "2026-11-30",
      "krw": 743130
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 740554
     }
    ],
    "history": [
@@ -1291,6 +1463,10 @@
     {
      "date": "2026-11-30",
      "krw": 743130
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 740554
     }
    ],
    "note": null
@@ -1299,7 +1475,7 @@
  "extras_s2": {
   "fl_svq_opo": {
    "name": "세비야→포르투 9/19",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -1308,38 +1484,42 @@
     {
      "date": "2026-11-30",
      "krw": 319146
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 318370
     }
    ],
    "method": "list-v3-bag20",
    "error": null,
-   "fare_base": 72532,
+   "fare_base": 72356,
    "airline": "라이언에어",
-   "bag20": 87041,
+   "bag20": 86829,
    "bag20_src": "google",
    "carry_add": 0,
    "carry_range": [
-    18122,
-    52233
+    18078,
+    52106
    ],
    "carry_incl": false
   },
   "car_small": {
    "name": "마요르카 렌터카 자동 최저가 (9/12~9/16, 4일)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [],
    "method": "list-v3-bag20",
    "error": "카약이 자동 조회를 차단함 (사용자 확인 요구)"
   },
   "car_suv": {
    "name": "마요르카 렌터카 자동 SUV (9/12~9/16, 4일)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [],
    "method": "list-v3-bag20",
    "error": "카약이 자동 조회를 차단함 (사용자 확인 요구)"
   },
   "fl_bcn_pmi": {
    "name": "바르셀로나→마요르카 9/12",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -1352,11 +1532,15 @@
     {
      "date": "2026-11-30",
      "krw": 258634
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 258394
     }
    ],
    "method": "list-v3-bag20",
    "error": "구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
-   "fare_base": 49317,
+   "fare_base": 49197,
    "airline": "부엘링",
    "bag20": 80000,
    "bag20_src": "추정",
@@ -1364,7 +1548,7 @@
   },
   "fl_pmi_svq": {
    "name": "마요르카→세비야 9/16",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -1377,11 +1561,15 @@
     {
      "date": "2026-11-30",
      "krw": 246388
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 246178
     }
    ],
    "method": "list-v3-bag20",
-   "error": "구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
-   "fare_base": 43194,
+   "error": "예약 화면을 열지 못해 위탁 수하물 요금 조회 실패 · 구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
+   "fare_base": 43089,
    "airline": "부엘링",
    "bag20": 80000,
    "bag20_src": "추정",
@@ -1389,7 +1577,7 @@
   },
   "fl_opo_bcn": {
    "name": "포르투→바르셀로나 9/22",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -1405,7 +1593,7 @@
     }
    ],
    "method": "list-v3-bag20",
-   "error": "구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
+   "error": "아직 판매 전이거나 항공편 목록을 찾지 못함",
    "fare_base": 50101,
    "airline": "부엘링",
    "bag20": 80000,
@@ -1417,7 +1605,7 @@
   "1": {
    "name": "Zoëtry Mallorca",
    "dates": "9/8~9/12",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -1430,6 +1618,10 @@
     {
      "date": "2026-11-29",
      "krw": 2409940
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2123208
     }
    ],
    "gh_fc_history": [
@@ -1444,6 +1636,10 @@
     {
      "date": "2026-11-29",
      "krw": 2670248
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2357624
     }
    ],
    "gh_ai_history": [],
@@ -1468,6 +1664,10 @@
     {
      "date": "2026-11-30",
      "krw": 2367080
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2097488
     }
    ],
    "fc_history": [
@@ -1490,6 +1690,10 @@
     {
      "date": "2026-11-30",
      "krw": 2628382
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2587809
     }
    ],
    "ro_history": [],
@@ -1513,6 +1717,10 @@
     {
      "date": "2026-11-30",
      "krw": 4683950
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 3236528
     }
    ],
    "ai_fc_history": [
@@ -1535,6 +1743,10 @@
     {
      "date": "2026-11-30",
      "krw": 4947301
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 4870934
     }
    ],
    "method": "rows-v6",
@@ -1544,15 +1756,15 @@
    "ro_error": "조식 미포함 요금이 없음",
    "ai_error": null,
    "ai_fc_error": null,
-   "gh_error": "구글 호텔에 조식 포함 표시 요금이 없음",
-   "gh_fc_error": "구글 호텔에 조식 포함 무료 취소 표시 요금이 없음",
+   "gh_error": null,
+   "gh_fc_error": null,
    "gh_ai_error": "구글 호텔에 올인클루시브 표시 요금이 없음",
    "gh_note": null
   },
   "3": {
    "name": "Hotel Sevilla Center",
    "dates": "9/15~9/18",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -1611,6 +1823,10 @@
     {
      "date": "2026-11-30",
      "krw": 840252
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 773170
     }
    ],
    "fc_history": [
@@ -1625,6 +1841,10 @@
     {
      "date": "2026-11-30",
      "krw": 840252
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 773170
     }
    ],
    "ro_history": [
@@ -1639,6 +1859,10 @@
     {
      "date": "2026-11-30",
      "krw": 730349
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 719076
     }
    ],
    "ai_history": [],
@@ -1647,15 +1871,15 @@
    "last_error": null,
    "fc_error": null,
    "ro_error": null,
-   "gh_error": null,
-   "gh_fc_error": null,
+   "gh_error": "구글 호텔에 조식 포함 표시 요금이 없음",
+   "gh_fc_error": "구글 호텔에 조식 포함 무료 취소 표시 요금이 없음",
    "gh_note": null,
    "room_used": "더블룸/트윈룸 (성인 1~2명) 선호 침대 선택(가능한 경우 제공) 싱글침대 2개 대형 더블침대 1개 객실"
   },
   "2": {
    "name": "One Shot Aliados Goldsmith",
    "dates": "9/12~9/15",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-26",
@@ -1698,6 +1922,10 @@
     {
      "date": "2026-11-30",
      "krw": 967531
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 960408
     }
    ],
    "fc_history": [
@@ -1720,6 +1948,10 @@
     {
      "date": "2026-11-30",
      "krw": 967531
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 960408
     }
    ],
    "ro_history": [
@@ -1742,6 +1974,10 @@
     {
      "date": "2026-11-30",
      "krw": 826429
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 821484
     }
    ],
    "ai_history": [],
@@ -1758,7 +1994,7 @@
   "4": {
    "name": "Pestana Arena Barcelona",
    "dates": "9/18~9/22",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "gh_history": [
     {
      "date": "2026-11-28",
@@ -1771,6 +2007,10 @@
     {
      "date": "2026-11-30",
      "krw": 2781595
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2425316
     }
    ],
    "gh_fc_history": [],
@@ -1788,6 +2028,10 @@
     {
      "date": "2026-11-30",
      "krw": 2758177
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2630732
     }
    ],
    "fc_history": [],
@@ -1803,6 +2047,10 @@
     {
      "date": "2026-11-30",
      "krw": 2585777
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2545863
     }
    ],
    "ai_history": [],
@@ -1820,16 +2068,16 @@
  "official_s3": {
   "1": {
    "name": "조에트리 공식(World of Hyatt)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "Ponent Room",
-   "rate": "Flexible Rate",
+   "rate": "Ponent Room",
    "cancel": "Free cancellation until 2027.09.07.!",
    "meal": "Bed & Breakfast",
    "cur": "EUR",
    "public": {
-    "amt": 1814.0,
-    "krw": 2653882
+    "amt": 1634.0,
+    "krw": 2369300
    },
    "history": [
     {
@@ -1851,11 +2099,15 @@
     {
      "date": "2026-11-30",
      "krw": 2653882
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2369300
     }
    ],
    "member": {
-    "amt": 1451.0,
-    "krw": 2122813
+    "amt": 1307.0,
+    "krw": 1895150
    },
    "member_error": null,
    "member_history": [
@@ -1878,6 +2130,10 @@
     {
      "date": "2026-11-30",
      "krw": 2122813
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 1895150
     }
    ],
    "per_night": false,
@@ -1885,16 +2141,16 @@
   },
   "3": {
    "name": "세비야 센터 공식(Hoteles Center)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": "공식 사이트가 자동 조회를 차단함(403) — 부킹닷컴·구글 호텔 값으로 비교"
   },
   "2": {
    "name": "원샷 공식(One Shot)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "One Shot Standard",
    "rate": "10% off Early booking. Do not wait any longer! · 회원 혜택 적용 -5%",
-   "cancel": "Free cancellation Until Aug 13 + ₩35,102",
+   "cancel": "Free cancellation Until Aug 13 + ₩35,091",
    "meal": "Breakfast included",
    "cur": "KRW",
    "history": [
@@ -1905,11 +2161,15 @@
     {
      "date": "2026-11-30",
      "krw": 739503
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 738002
     }
    ],
    "member": {
-    "amt": 739503.0,
-    "krw": 739503
+    "amt": 738002.0,
+    "krw": 738002
    },
    "member_error": null,
    "member_history": [
@@ -1920,24 +2180,28 @@
     {
      "date": "2026-11-30",
      "krw": 739503
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 738002
     }
    ],
-   "per_night": 246501.0,
+   "per_night": 245996.0,
    "note": null
   },
   "4": {
    "name": "페스타나 공식(Pestana Guest Club)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "error": null,
    "room": "Standard, Interior Patio or City view",
    "rate": "Non-refundable rate · 회원 혜택 적용 -10%",
    "cancel": "Non refundable",
    "meal": "Breakfast included",
    "cur": "KRW",
-   "per_night": 671164.0,
+   "per_night": 664332.0,
    "member": {
-    "amt": 2684654.0,
-    "krw": 2684654
+    "amt": 2657328.0,
+    "krw": 2657328
    },
    "member_error": null,
    "member_history": [
@@ -1948,6 +2212,10 @@
     {
      "date": "2026-11-30",
      "krw": 2684654
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2657328
     }
    ],
    "history": [
@@ -1958,6 +2226,10 @@
     {
      "date": "2026-11-30",
      "krw": 2684654
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 2657328
     }
    ],
    "note": "무료 취소 요금 없음(환불불가 요금 기록)"
@@ -1966,7 +2238,7 @@
  "extras_s3": {
   "fl_bcn_pmi": {
    "name": "바르셀로나→마요르카 9/8",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -1975,11 +2247,15 @@
     {
      "date": "2026-11-30",
      "krw": 220910
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 220762
     }
    ],
    "method": "list-v3-bag20",
    "error": "구글이 이 항공사의 위탁 요금을 안 줘서 부엘링 공시 €55 적용",
-   "fare_base": 30455,
+   "fare_base": 30381,
    "airline": "부엘링",
    "bag20": 80000,
    "bag20_src": "추정",
@@ -1987,21 +2263,21 @@
   },
   "car_small": {
    "name": "마요르카 렌터카 자동 최저가 (9/8~9/12, 4일)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [],
    "method": "list-v3-bag20",
    "error": "카약이 자동 조회를 차단함 (사용자 확인 요구)"
   },
   "car_suv": {
    "name": "마요르카 렌터카 자동 SUV (9/8~9/12, 4일)",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [],
    "method": "list-v3-bag20",
    "error": "카약이 자동 조회를 차단함 (사용자 확인 요구)"
   },
   "fl_pmi_opo": {
    "name": "마요르카→포르투 9/12",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -2010,20 +2286,24 @@
     {
      "date": "2026-11-29",
      "krw": 379854
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 404896
     }
    ],
    "method": "list-v3-bag20",
-   "error": "아직 판매 전이거나 항공편 목록을 찾지 못함",
-   "fare_base": 123927,
+   "error": null,
+   "fare_base": 122841,
    "airline": "Tap Air Portugal",
-   "bag20": 66000,
-   "bag20_src": "추정",
+   "bag20": 79607,
+   "bag20_src": "google",
    "carry_add": 0,
    "carry_incl": true
   },
   "fl_opo_svq": {
    "name": "포르투→세비야 9/15",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",
@@ -2036,14 +2316,18 @@
     {
      "date": "2026-11-30",
      "krw": 391692
+    },
+    {
+     "date": "2026-12-01",
+     "krw": 319214
     }
    ],
    "method": "list-v3-bag20",
-   "error": null,
-   "fare_base": 108805,
-   "airline": "라이언에어",
-   "bag20": 87041,
-   "bag20_src": "google",
+   "error": "구글이 이 항공사의 위탁 요금을 안 줘서 에어유로파 공시 €40 적용",
+   "fare_base": 101607,
+   "airline": "에어유로파",
+   "bag20": 58000,
+   "bag20_src": "추정",
    "carry_add": 0,
    "carry_range": [
     18122,
@@ -2053,7 +2337,7 @@
   },
   "fl_svq_bcn": {
    "name": "세비야→바르셀로나 9/18",
-   "last_check": "2026-11-30 14:34",
+   "last_check": "2026-12-01 22:31",
    "history": [
     {
      "date": "2026-11-28",

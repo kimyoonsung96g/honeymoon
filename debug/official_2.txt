@@ -30,12 +30,14 @@ Discover the hotel
 Experiences
 (11)
 EUR
+Chosen currency
 Now only the rooms you have marked as favourites are displayed.
 A world of rewards designed to revolve around you.
 Earn Free Nights: Earn points to use towards free nights, room upgrades and more.
 Membership Is Free: Access exclusive offers and meaningful benefits.
 Enjoy Member Rates: Save up to 10% with your member rate at participating hotels.
 BECOME A MEMBER
+Rooms
 Ponent Room
 1234567
 NON-REFUNDABLE RESELLABLE - Web Exclusive
@@ -44,6 +46,7 @@ Taxes included except city tax payable at the hotel
 If your plans change, resell your reservation or change the name on the reservation.
 
 Booking conditions
+Meal plan · NON-REFUNDABLE RESELLABLE - Web Exclusive
 Bed & Breakfast
 € 389 / night
 UNLOCK
@@ -73,6 +76,7 @@ Payment at hotel
 Taxes included except city tax payable at the hotel
 Free cancellation until 2027.09.09.!
 Booking conditions
+Meal plan · Flexible Rate
 Bed & Breakfast
 € 432 / night
 UNLOCK
@@ -95,23 +99,18 @@ UNLOCK PRICE WORLD OF HYATT
 Price with discount
 € 3,326
 Included: VAT (10%).
-Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
-Add
-Tramuntana Room
-1234
-NON-REFUNDABLE RESELLABLE - Web Exclusive
-Taxes i
+Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(cit
 
-- Ponent Room | 1208자
-- Tramuntana Room | 1209자
-- Ponent Deluxe Room | 1215자
-- Tramuntana Deluxe Room | 1254자
-- Tramuntana Junior Suite | 1218자
-- Ponent Junior Suite | 1252자
-- Ponent Suite | 1208자
-- Elegant Suite | 1248자
+- Ponent Room | 1288자
+- Tramuntana Room | 1289자
+- Ponent Deluxe Room | 1295자
+- Tramuntana Deluxe Room | 1334자
+- Tramuntana Junior Suite | 1298자
+- Ponent Junior Suite | 1332자
+- Ponent Suite | 1288자
+- Elegant Suite | 1328자
 
-선택: {'room': 'Ponent Room', 'rate': 'Flexible Rate', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.09.!', 'cur': 'EUR', 'public': 1726.0, 'member': 1381.0, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 432 / night\nUNLOCK\nUNLOCK PRICE WORLD OF HYATT\n€ 1,381\nPrice with discount\n€ 1,726'}
+선택: {'room': 'Ponent Room', 'rate': 'Ponent Room', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.09.!', 'cur': 'EUR', 'public': 1554.0, 'member': 1243.0, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 389 / night\nUNLOCK\nUNLOCK PRICE WORLD OF HYATT\n€ 1,243\nPrice with discount\n€ 1,554'}
 
 === 원문(첫 3000자) ===
 Ponent Room
@@ -122,6 +121,7 @@ Taxes included except city tax payable at the hotel
 If your plans change, resell your reservation or change the name on the reservation.
 
 Booking conditions
+Meal plan · NON-REFUNDABLE RESELLABLE - Web Exclusive
 Bed & Breakfast
 € 389 / night
 UNLOCK
@@ -151,6 +151,7 @@ Payment at hotel
 Taxes included except city tax payable at the hotel
 Free cancellation until 2027.09.09.!
 Booking conditions
+Meal plan · Flexible Rate
 Bed & Breakfast
 € 432 / night
 UNLOCK
@@ -184,6 +185,7 @@ Taxes included except city tax payable at the hotel
 If your plans change, resell your reservation or change the name on the reservation.
 
 Booking conditions
+Meal plan · NON-REFUNDABLE RESELLABLE - Web Exclusive
 Bed & Breakfast
 € 399 / night
 UNLOCK
@@ -213,6 +215,7 @@ Payment at hotel
 Taxes included except city tax payable at the hotel
 Free cancellation until 2027.09.09.!
 Booking conditions
+Meal plan · Flexible Rate
 Bed & Breakfast
 € 444 / night
 UNLOCK
@@ -246,6 +249,7 @@ Taxes included except city tax payable at the hotel
 If your plans change, resell your reservation or change the name on the reservation.
 
 Booking conditions
+Meal plan · NON-REFUNDABLE RESELLABLE - Web Exclusive
 Bed & Breakfast
 € 410 / night
 UNLOCK
@@ -275,6 +279,7 @@ Payment at hotel
 Taxes included except city tax payable at the hotel
 Free cancellation until 2027.09.09.!
 Booking conditions
+Meal plan · Flexible Rate
 Bed & Breakfast
 € 456 / night
 UNLOCK
