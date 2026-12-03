@@ -51,21 +51,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,307
-Price with discount
 € 1,634
 Half Board
 € 539 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,723
-Price with discount
 € 2,154
 Endless Privileges®
 € 809 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,587
-Price with discount
 € 3,234
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
@@ -81,38 +78,39 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,451
-Price with discount
 € 1,814
 Half Board
 € 584 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,867
-Price with discount
 € 2,334
 Endless Privileges®
 € 854 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,731
-Price with discount
 € 3,414
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
 Add
 Tramuntana Room
-123
+1234
+NON-REFUNDABLE RESELLABLE - Web Exclusive
+Taxes included except city tax payable at the hotel
 
-- Ponent Room | 1288자
-- Tramuntana Room | 1289자
-- Ponent Deluxe Room | 1295자
-- Tramuntana Deluxe Room | 1334자
-- Tramuntana Junior Suite | 1298자
-- Ponent Junior Suite | 1332자
-- Ponent Suite | 1288자
-- Elegant Suite | 1330자
+If your plans change, r
 
-선택: {'room': 'Ponent Room', 'rate': 'Ponent Room', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.07.!', 'cur': 'EUR', 'public': 1634.0, 'member': 1307.0, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 409 / night\nUNLOCK\nUNLOCK PRICE WORLD OF HYATT\n€ 1,307\nPrice with discount\n€ 1,634'}
+- Ponent Room | 1168자
+- Tramuntana Room | 1169자
+- Ponent Deluxe Room | 1175자
+- Tramuntana Deluxe Room | 1214자
+- Tramuntana Junior Suite | 1178자
+- Ponent Junior Suite | 1212자
+- Ponent Suite | 1168자
+- Elegant Suite | 1210자
+
+선택: {'room': 'Ponent Room', 'rate': 'Ponent Room', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.07.!', 'cur': 'EUR', 'public': 1634.0, 'member': 1307.0, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 409 / night\nUNLOCK\nUNLOCK PRICE WORLD OF HYATT\n€ 1,307\n€ 1,634'}
 
 === 원문(첫 3000자) ===
 Ponent Room
@@ -129,21 +127,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,307
-Price with discount
 € 1,634
 Half Board
 € 539 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,723
-Price with discount
 € 2,154
 Endless Privileges®
 € 809 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,587
-Price with discount
 € 3,234
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
@@ -159,21 +154,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,451
-Price with discount
 € 1,814
 Half Board
 € 584 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,867
-Price with discount
 € 2,334
 Endless Privileges®
 € 854 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,731
-Price with discount
 € 3,414
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
@@ -193,21 +185,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,342
-Price with discount
 € 1,677
 Half Board
 € 549 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,758
-Price with discount
 € 2,197
 Endless Privileges®
 € 819 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,622
-Price with discount
 € 3,277
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
@@ -223,21 +212,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,491
-Price with discount
 € 1,864
 Half Board
 € 596 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,907
-Price with discount
 € 2,384
 Endless Privileges®
 € 866 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,771
-Price with discount
 € 3,464
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
@@ -257,21 +243,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,376
-Price with discount
 € 1,720
 Half Board
 € 560 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,792
-Price with discount
 € 2,240
 Endless Privileges®
 € 830 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,656
-Price with discount
 € 3,320
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
@@ -287,21 +270,18 @@ Bed & Breakfast
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,530
-Price with discount
 € 1,912
 Half Board
 € 608 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 1,946
-Price with discount
 € 2,432
 Endless Privileges®
 € 878 / night
 UNLOCK
 UNLOCK PRICE WORLD OF HYATT
 € 2,810
-Price with discount
 € 3,512
 Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
