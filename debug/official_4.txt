@@ -86,23 +86,23 @@ See more
 Occupancy
 2 Adults
 MODIFY
-Black Friday 2026 | Best Available Rate – No Modifications
+Best Available Rate – No Modifications
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 
-The perfect opportunity to secure the best price. Boo
+Enjoy unique moments with special offers at TURIM Hotels with our non-ref
 
-- DOUBLE SUPERIOR | 1348자
-- TWIN SUPERIOR | 1389자
-- DOUBLE SUPERIOR AVENUE VIEW | 1392자
-- TWIN SUPERIOR AVENUE VIEW | 1356자
-- DOUBLE EXECUTIVE | 1337자
-- TWIN EXECUTIVE | 1342자
-- DOUBLE DELUXE AVENUE VIEW | 1390자
-- TWIN DELUXE AVENUE VIEW | 1391자
-- SUITE JUNIOR | 1378자
-- SUITE | 1368자
+- DOUBLE SUPERIOR | 1326자
+- TWIN SUPERIOR | 1367자
+- DOUBLE SUPERIOR AVENUE VIEW | 1370자
+- TWIN SUPERIOR AVENUE VIEW | 1334자
+- DOUBLE EXECUTIVE | 1315자
+- TWIN EXECUTIVE | 1320자
+- DOUBLE DELUXE AVENUE VIEW | 1368자
+- TWIN DELUXE AVENUE VIEW | 1369자
+- SUITE JUNIOR | 1356자
+- SUITE | 1346자
 
-선택: {'room': 'DOUBLE SUPERIOR', 'rate': 'DOUBLE SUPERIOR', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.15.!', 'cur': 'EUR', 'public': 209.79, 'member': None, 'per_night': False, 'raw': 'Bed & Breakfast\nPrice without discount\n€ 333.00\n-37%\nPrice with discount\n€ 209.79\nAdd\nIncluded: VAT (6%).\nDirect payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nBlack Friday 2026 | Flexible Rate\nVAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nFree cancellation until 2027.09.15.!\nThe perfect opportunity to secure the best price. Book now and save on your next stay.\nBooking conditions'}
+선택: {'room': 'DOUBLE SUPERIOR', 'rate': 'DOUBLE SUPERIOR', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.15.!', 'cur': 'EUR', 'public': 299.7, 'member': None, 'per_night': False, 'raw': 'Bed & Breakfast\nPrice without discount\n€ 333.00\n-10%\nPrice with discount\n€ 299.70\nAdd\nIncluded: VAT (6%).\nDirect payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nFlexible Rate\nVAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nFree cancellation until 2027.09.15.!\nEnjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.\nBooking conditions'}
 
 === 원문(첫 3000자) ===
 12345
@@ -115,48 +115,48 @@ See more
 Occupancy
 2 Adults
 MODIFY
-Black Friday 2026 | Best Available Rate – No Modifications
+Best Available Rate – No Modifications
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
+Enjoy unique moments with special offers at TURIM Hotels with our non-refundable rate.
 
 Booking conditions
 Room Only
 Price without discount
 € 283.00
--37%
+-10%
 Price with discount
-€ 178.29
+€ 254.70
 Add
 Bed & Breakfast
 Price without discount
 € 333.00
--37%
+-10%
 Price with discount
-€ 209.79
+€ 299.70
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Black Friday 2026 | Flexible Rate
+Flexible Rate
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 Free cancellation until 2027.09.15.!
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
+Enjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.
 
 Booking conditions
 Room Only
 Price without discount
 € 313.00
--37%
+-10%
 Price with discount
-€ 197.19
+€ 281.70
 Add
 Bed & Breakfast
 Price without discount
 € 363.00
--37%
+-10%
 Price with discount
-€ 228.69
+€ 326.70
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
@@ -171,50 +171,50 @@ See more
 Occupancy
 2 Adults
 MODIFY
-Black Friday 2026 | Best Available Rate – No Modifications
+Best Available Rate – No Modifications
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 ONLY 5 ROOMS LEFT!
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
+Enjoy unique moments with special offers at TURIM Hotels with our non-refundable rate.
 
 Booking conditions
 Room Only
 Price without discount
 € 283.00
--37%
+-10%
 Price with discount
-€ 178.29
+€ 254.70
 Add
 Bed & Breakfast
 Price without discount
 € 333.00
--37%
+-10%
 Price with discount
-€ 209.79
+€ 299.70
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Black Friday 2026 | Flexible Rate
+Flexible Rate
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 Free cancellation until 2027.09.15.!
 ONLY 5 ROOMS LEFT!
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
+Enjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.
 
 Booking conditions
 Room Only
 Price without discount
 € 313.00
--37%
+-10%
 Price with discount
-€ 197.19
+€ 281.70
 Add
 Bed & Breakfast
 Price without discount
 € 363.00
--37%
+-10%
 Price with discount
-€ 228.69
+€ 326.70
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
@@ -229,50 +229,50 @@ See more
 Occupancy
 2 Adults
 MODIFY
-Black Friday 2026 | Best Available Rate – No Modifications
+Best Available Rate – No Modifications
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 ONLY 3 ROOMS LEFT!
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
+Enjoy unique moments with special offers at TURIM Hotels with our non-refundable rate.
 
 Booking conditions
 Room Only
 Price without discount
 € 303.00
--37%
+-10%
 Price with discount
-€ 190.89
+€ 272.70
 Add
 Bed & Breakfast
 Price without discount
 € 353.00
--37%
+-10%
 Price with discount
-€ 222.39
+€ 317.70
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Black Friday 2026 | Flexible Rate
+Flexible Rate
 VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 Free cancellation until 2027.09.15.!
 ONLY 3 ROOMS LEFT!
 
-The perfect opportunity to secure the best price. Book now and save on your next stay.
+Enjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.
 
 Booking conditions
 Room Only
 Price without discount
 € 325.00
--37%
+-10%
 Price with discount
-€ 204.75
+€ 292.50
 Add
 Bed & Breakfast
 Price without discount
 € 375.00
--37%
+-10%
 Price with discount
-€ 236.25
+€ 337.50
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
