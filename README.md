@@ -20,4 +20,4 @@ GitHub가 매일 오전 9시에 부킹닷컴 가격을 자동으로 조회하고
 1. 휴대폰에 **ntfy** 앱 설치 → + 눌러서 남이 추측하기 어려운 이름으로 구독 (예: `yoonsung-honeymoon-8231`)
 2. GitHub 저장소 **Settings → Secrets and variables → Actions → New repository secret**
    - Name: `NTFY_TOPIC` / Secret: 위에서 정한 이름
-3. 가격이 3만 원 이상 내려가면 휴대폰으로 알림이 옵니다.
+3. 일정 2(9/8~9/22) 가격이 3만 원 이상 내려가면 휴대폰으로 알림이 옵니다. 일정 1·3은 가격을 기록하고 화면에 표시만 하며 알림은 보내지 않습니다(2026-12-06 요청).
