@@ -1,6 +1,6 @@
-"""ntfy 알림 문구 검사 — 일정 표기와 '내 예약가 대비' 차액.
+"""ntfy 알림 문구·대상 일정 검사 — 일정 표기, '내 예약가 대비' 차액, 일정 2만 알림.
 
-실제 사이트를 열지 않고 모의 put으로 알림 문구가 만들어지는지 확인한다.
+실제 사이트를 열지 않고 모의 put으로 알림 문구와 알림 대상이 만들어지는지 확인한다.
     python3 -m unittest discover -s tests -v
 """
 import os
@@ -15,6 +15,9 @@ sys.path.insert(0, ROOT)
 import check_prices as cp  # noqa: E402
 
 INDEX = os.path.join(ROOT, "docs", "index.html")
+
+# 모의 조회가(원) — 부킹닷컴 표의 조건별 값
+FAKE_PRICES = {"breakfast": 3000000, "fc": 2900000, "ro": 2800000, "ai": 4000000, "ai_fc": 4100000}
 
 
 def booked_from_index():
@@ -86,25 +89,27 @@ class BookedMatchesIndexTest(unittest.TestCase):
             self.assertIn(cond, set(cp.BOOKED_COND.values()))
 
 
-def fake_run_hotels(tag, hotels, off_map=None, official=False):
-    """track_hotels를 사이트 조회 없이 돌려 put 호출을 모은다."""
+def fake_run_hotels(tag, hotels, off_map=None, put=None, prices=None, store=None):
+    """track_hotels를 사이트 조회 없이 돌린다. put을 주면 그 put으로 기록하고, 없으면 put 호출만 모은다."""
     calls = []
 
-    def put(rec, key, val, err_key, err, label, sched="", booked=None):
-        calls.append({"key": key, "label": label, "sched": sched, "booked": booked})
+    def collect(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
+        calls.append({"key": key, "label": label, "sched": sched, "booked": booked, "tag": tag})
+
+    sink = put if put is not None else collect
 
     def fake_rows(page, h, hid, tag_):
         return ([{"fake": True}], None)
 
     def fake_analyze(rows, room):
-        return ({"breakfast": 3000000, "fc": 2900000, "ro": 2800000, "ai": 4000000, "ai_fc": 4100000},
-                "모의 객실", ["모의 객실"])
+        return (dict(prices or FAKE_PRICES), "모의 객실", ["모의 객실"])
 
     orig = (cp.fetch_booking_rows, cp.analyze_rows, cp.google_hotel)
     cp.fetch_booking_rows, cp.analyze_rows = fake_rows, fake_analyze
     cp.google_hotel = lambda page, hid, h, tag_: (None, "테스트: 구글 호텔 생략")
     try:
-        cp.track_hotels(None, hotels, off_map or {}, {}, {}, tag, datetime(2026, 11, 30, 9, 0), put)
+        cp.track_hotels(None, hotels, off_map or {}, {} if store is None else store, {}, tag,
+                        datetime(2026, 11, 30, 9, 0), sink)
     finally:
         cp.fetch_booking_rows, cp.analyze_rows, cp.google_hotel = orig
     return calls
@@ -127,6 +132,8 @@ class TrackHotelsTest(unittest.TestCase):
             for c in calls:
                 h = next(h for h in hotels.values() if h["name"] in c["label"])
                 self.assertEqual(c["sched"], f"{num} · {h['dates']}", f"{num} {c['label']} {c['key']}")
+                # 알림 대상 판단은 sched 문자열이 아니라 이 tag로 한다(한 곳이라도 빠지면 알림이 새거나 사라짐)
+                self.assertEqual(c["tag"], tag, f"{num} {c['label']} {c['key']}")
                 seen.add(h["name"])
             self.assertEqual(seen, {h["name"] for h in hotels.values()})
 
@@ -144,8 +151,8 @@ class TrackExtrasTest(unittest.TestCase):
     def test_flight_uses_name_date_and_car_uses_url_date(self):
         calls = []
 
-        def put(rec, key, val, err_key, err, label, sched="", booked=None):
-            calls.append({"label": label, "sched": sched})
+        def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
+            calls.append({"label": label, "sched": sched, "tag": tag})
 
         orig_flight, orig_car = cp.fetch_flight, cp.fetch_car
         cp.fetch_flight = lambda page, url, key: (None, "테스트")
@@ -154,9 +161,83 @@ class TrackExtrasTest(unittest.TestCase):
             cp.track_extras(None, cp.EXTRAS, {}, "", datetime(2026, 11, 30, 9, 0), put)
         finally:
             cp.fetch_flight, cp.fetch_car = orig_flight, orig_car
-        by_label = {c["label"]: c["sched"] for c in calls}
-        self.assertEqual(by_label["바르셀로나→마요르카 9/10"], "일정 1")          # 이름에 이미 날짜
-        self.assertEqual(by_label["마요르카 렌터카 자동 최저가 (4일)"], "일정 1 · 9/10~9/14")  # URL에서 채움
+        by_label = {c["label"]: c for c in calls}
+        self.assertEqual(by_label["바르셀로나→마요르카 9/10"]["sched"], "일정 1")          # 이름에 이미 날짜
+        self.assertEqual(by_label["마요르카 렌터카 자동 최저가 (4일)"]["sched"], "일정 1 · 9/10~9/14")  # URL에서 채움
+        self.assertTrue(all(c["tag"] == "" for c in calls), "track_extras가 tag를 put에 넘기지 않음")
+
+    def test_schedule2_extras_carry_its_tag(self):
+        calls = []
+
+        def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
+            calls.append({"label": label, "sched": sched, "tag": tag})
+
+        orig_flight, orig_car = cp.fetch_flight, cp.fetch_car
+        cp.fetch_flight = lambda page, url, key: (None, "테스트")
+        cp.fetch_car = lambda page, url, key, prev: (None, "테스트")
+        try:
+            cp.track_extras(None, cp.EXTRAS_S2, {}, "s2_", datetime(2026, 11, 30, 9, 0), put)
+        finally:
+            cp.fetch_flight, cp.fetch_car = orig_flight, orig_car
+        self.assertTrue(calls)
+        for c in calls:
+            self.assertEqual(c["tag"], "s2_", c["label"])
+            self.assertTrue(c["sched"].startswith("일정 2"), c["label"])
+
+
+class AlertFilterTest(unittest.TestCase):
+    """ntfy 알림은 일정 2만 나가고, 일정 1·3은 가격만 기록되는지 확인한다."""
+
+    def setUp(self):
+        self._rate = cp.EUR_KRW
+        cp.EUR_KRW = 1475
+
+    def tearDown(self):
+        cp.EUR_KRW = self._rate
+
+    def test_alert_tags_are_schedule2_only(self):
+        self.assertEqual(cp.ALERT_TAGS, {"s2_"})
+        self.assertTrue(cp.alert_enabled("s2_"))
+        for tag in ("", "s3_", None):
+            self.assertFalse(cp.alert_enabled(tag), tag)
+
+    def test_only_schedule2_alerts_after_a_drop(self):
+        high = {k: v + 100000 for k, v in FAKE_PRICES.items()}  # 어제(10만 원 비싼) 값
+        got = {}
+        for tag, hotels, num in (("", cp.HOTELS, "일정 1"), ("s2_", cp.HOTELS_S2, "일정 2"),
+                                 ("s3_", cp.HOTELS_S3, "일정 3")):
+            store, alerts = {}, []
+            fake_run_hotels(tag, hotels, prices=high, store=store, put=cp.make_put([], "2026-12-05"))
+            fake_run_hotels(tag, hotels, prices=FAKE_PRICES, store=store,
+                            put=cp.make_put(alerts, "2026-12-06"))
+            got[num] = (store, alerts)
+        self.assertEqual(got["일정 1"][1], [], "일정 1 알림이 만들어짐")
+        self.assertEqual(got["일정 3"][1], [], "일정 3 알림이 만들어짐")
+        self.assertTrue(got["일정 2"][1], "일정 2 알림이 없음")
+        for line in got["일정 2"][1]:
+            self.assertTrue(line.startswith("[일정 2 · "), line)
+            self.assertIn(" -> ", line)
+        # 일정 1·3도 기록은 그대로 남는다(다음 조회의 비교 기준·화면 표시)
+        self.assertTrue(got["일정 1"][0])
+        self.assertTrue(got["일정 3"][0])
+
+    def test_small_drop_is_not_alerted_even_for_schedule2(self):
+        alerts = []
+        put = cp.make_put(alerts, "2026-12-06")
+        hotel = cp.HOTELS_S2["1"]
+        store = {"1": {"method": "rows-v6", "gh_method": "gh-entity-v1",
+                       "history": [{"date": "2026-12-05", "krw": 3000000 + 29999}]}}
+        fake_run_hotels("s2_", {"1": hotel}, prices={**FAKE_PRICES, "breakfast": 3000000}, store=store, put=put)
+        self.assertEqual(alerts, [])
+
+    def test_make_put_with_explicit_tags(self):
+        alerts = []
+        put = cp.make_put(alerts, "2026-12-06", tags={""})
+        rec = {"history": [{"date": "2026-12-05", "krw": 3000000}]}
+        put(rec, "history", 2000000, "last_error", None, "Ohla Eixample", sched="일정 1 · 9/6~9/10", tag="")
+        put(rec, "history", 2000000, "last_error", None, "Ohla Eixample", sched="일정 2 · 9/8~9/12", tag="s2_")
+        self.assertEqual(len(alerts), 1)
+        self.assertTrue(alerts[0].startswith("[일정 1 · "))
 
 
 if __name__ == "__main__":
