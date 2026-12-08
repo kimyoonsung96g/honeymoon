@@ -24,6 +24,9 @@ prices.json의 eur_krw / eur_krw_date에 저장한다 (실패하면 저장값, �
 결과: docs/prices.json / 확인용 화면 글자: debug/ 폴더
 가격이 3만 원 이상 내려가면 휴대폰 푸시 알림 (ntfy 앱, NTFY_TOPIC 설정 시)
   - 알림은 일정 2만 보낸다(2026-12-06 요청). 일정 1·3은 가격을 기록하고 화면에 표시만 한다.
+  - 조에트리 마요르카(올인클루시브 숙소)는 구글이 조식 포함 요금만 주므로, 공식 홈페이지에서 확인한
+    무료취소 기준 차액(+€360/박, 4박 +€1,440)을 더한 '올인클루시브 환산가'로 한 번만 알린다(2026-12-09 요청).
+    구글의 조식 포함 원본(gh_history·gh_fc_history)은 화면·기록용으로만 남기고 그 값으로는 알리지 않는다.
 """
 import base64, json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -808,6 +811,8 @@ def fetch_car(page, url, key, prev_total):
 # 엔진 화면의 'Price with discount'(할인 적용가)와 회원가(Privilege Club / World of Hyatt / TURIM Club / ALL)를 읽는다.
 EUR_KRW_DEFAULT = 1475  # 환율 조회가 모두 실패했을 때 쓰는 기본값 (2026-11-26 기준)
 EUR_KRW = EUR_KRW_DEFAULT  # 실행할 때마다 fetch_eur_krw()가 갱신하고, 공식 홈페이지 유로 요금 환산에 쓴다
+# 직전 실행이 쓴 환율(prices.json에 저장돼 있던 값). 올인 환산 기록을 처음 만들 때 어제 값을 어제 환율로 맞춘다.
+EUR_KRW_PREV = EUR_KRW_DEFAULT
 # 유로→원 환율 공개 API (앞에서부터 시도, 실패하면 다음 것으로)
 EUR_KRW_API = [
     ("frankfurter", "https://api.frankfurter.app/latest?from=EUR&to=KRW"),
@@ -1479,7 +1484,14 @@ BOOKED_EUR = {
 # 기록 키 → 요금 조건. 조건이 다른 기록에는 예약가를 견주지 않는다(예: 올인클루시브 예약가를 조식 요금과 비교 금지).
 BOOKED_COND = {"history": "breakfast", "gh_history": "breakfast",
                "fc_history": "fc", "gh_fc_history": "fc",
-               "ai_history": "ai", "gh_ai_history": "ai"}
+               "ai_history": "ai", "gh_ai_history": "ai",
+               # 구글 조식 포함가 + 올인 차액 = 올인클루시브 환산가라서 조건은 'ai'
+               "gh_ai_conv_history": "ai"}
+
+# 조식 포함 → 올인클루시브 차액 (2인, 1박당 유로).
+# 조에트리 공식(World of Hyatt) 무료취소 회원가 실조회: 2027-09-12~16 포넨트 룸 4박 기준
+# 조식 포함 대비 올인클루시브가 +€1,440 (+€360/박) — 2026-12-09 확인.
+AI_UPGRADE_EUR_PER_NIGHT = 360
 
 
 def sched_head(tag, dates=""):
@@ -1513,6 +1525,32 @@ def alert_line(sched, label, prev, val, booked_krw=None):
         sign = "+" if d > 0 else ("-" if d < 0 else "")
         line += f" (내 예약가 {booked_krw:,}원 대비 {sign}{abs(d):,}원)"
     return line
+
+
+def ai_uplift_krw(h, rate=None):
+    """조식 포함 요금에 더할 올인클루시브 차액(원). 4박이면 +€1,440."""
+    r = EUR_KRW if rate is None else rate
+    return round(AI_UPGRADE_EUR_PER_NIGHT * (h.get("nights") or 1) * r)
+
+
+def ai_conv_label(h):
+    """올인 환산 기록·알림 이름. 조식 포함 원본과 섞이지 않게 기준을 이름에 적는다."""
+    eur = int(AI_UPGRADE_EUR_PER_NIGHT * (h.get("nights") or 1))
+    return f"Google {h['name']} 올인 환산(조식 포함+€{eur:,})"
+
+
+def seed_ai_conv(rec, h, today):
+    """올인 환산 기록을 처음 만들 때, 마지막 구글 조식 포함 기록(직전 조회)을 같은 기준으로 환산해 이어 둔다.
+    그래야 첫날부터 그날의 하락을 알릴 수 있고, 비교 기준이 '조식 포함 + 올인 차액'으로 같다.
+    (그날 값은 put이 오늘 날짜로 기록하므로 여기서는 오늘 이전 값만 옮긴다)"""
+    if rec.get("gh_ai_conv_history"):
+        return
+    prev = [e for e in (rec.get("gh_history") or []) if e.get("date") != today and e.get("krw")]
+    if not prev:
+        return
+    last = prev[-1]
+    rec["gh_ai_conv_history"] = [{"date": last["date"],
+                                  "krw": last["krw"] + ai_uplift_krw(h, EUR_KRW_PREV)}]
 
 
 def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
@@ -1576,9 +1614,18 @@ def track_hotels(page, hotels, off_map, store, off_store, tag, now, put):
             kf, kferr = gp(g["fc"], r["fc"], "조식 포함 무료 취소")
         else:
             k, kerr2, kf, kferr = None, gerr, None, gerr
-        put(rec, "gh_history", k, "gh_error", kerr2, "Google " + h["name"], sched=sched, booked=booked_krw("gh_history"), tag=tag)
-        put(rec, "gh_fc_history", kf, "gh_fc_error", kferr, "Google " + h["name"] + " 무료취소", sched=sched, booked=booked_krw("gh_fc_history"), tag=tag)
+        # 올인클루시브 숙소는 구글 조식 포함 값 대신 아래 올인 환산가로 한 번만 알린다.
+        # (같은 하락을 조식·무료취소·올인 환산으로 세 번 알리면 어떤 조건의 가격인지 헷갈린다 — 2026-12-09 요청)
+        put(rec, "gh_history", k, "gh_error", kerr2, "Google " + h["name"], sched=sched, booked=booked_krw("gh_history"), tag=tag, alert=not h.get("all_inclusive"))
+        put(rec, "gh_fc_history", kf, "gh_fc_error", kferr, "Google " + h["name"] + " 무료취소", sched=sched, booked=booked_krw("gh_fc_history"), tag=tag, alert=not h.get("all_inclusive"))
         if h.get("all_inclusive"):
+            # 구글 호텔은 조식 포함 요금만 주므로(올인 표시 없음), 공식 홈페이지 무료취소 기준 차액을 더한
+            # 올인클루시브 환산가를 따로 기록하고 이 값으로 알린다. 예약가 비교는 실제 올인 예약가(BOOKED_EUR 'ai').
+            seed_ai_conv(rec, h, now.strftime("%Y-%m-%d"))
+            conv = k + ai_uplift_krw(h) if k is not None else None
+            put(rec, "gh_ai_conv_history", conv, "gh_ai_conv_error", kerr2 if k is None else None,
+                ai_conv_label(h), sched=sched, booked=booked_krw("gh_ai_conv_history"), tag=tag)
+            print("  google 올인 환산:", conv, ai_conv_label(h))
             ka, aerr = gp(g["ai"], r["ai"], "올인클루시브") if g else (None, gerr)
             put(rec, "gh_ai_history", ka, "gh_ai_error", aerr, "Google " + h["name"] + " 올인클루시브", sched=sched, booked=booked_krw("gh_ai_history"), tag=tag)
         rec["gh_note"] = "; ".join(notes) or None
@@ -1666,11 +1713,13 @@ def make_put(alerts, today, tags=None):
     """가격을 기록하고, 알릴 만큼(3만 원 이상) 내려갔고 그 일정이 알림 대상이면 alerts에 한 줄 더한다.
     tags를 주면 그 일정만 알린다(기본은 ALERT_TAGS — 일정 2)."""
 
-    def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
+    def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None, alert=True):
         rec[err_key] = err
         if val is None:
             return
         prev = record(rec, key, val, today)
+        if not alert:
+            return  # 기록만 하고 알림은 보내지 않는다(같은 가격을 다른 기준으로 이미 알리는 경우)
         if prev is None or prev - val < DROP_ALERT_KRW:
             return
         if not (alert_enabled(tag) if tags is None else tag in tags):
@@ -1682,7 +1731,7 @@ def make_put(alerts, today, tags=None):
 
 def main():
     from playwright.sync_api import sync_playwright
-    global EUR_KRW
+    global EUR_KRW, EUR_KRW_PREV
     only = ""
     for a in sys.argv[1:]:
         if a.lstrip("-") in ("s1", "s2", "s3"):
@@ -1694,6 +1743,13 @@ def main():
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
     alerts = []
+
+    # 직전 실행이 저장해 둔 환율(올인 환산 기록을 처음 만들 때 어제 값을 어제 환율로 맞추는 데 쓴다)
+    try:
+        pr = float(data.get("eur_krw") or 0)
+        EUR_KRW_PREV = pr if 500 <= pr <= 5000 else EUR_KRW_DEFAULT
+    except (TypeError, ValueError):
+        EUR_KRW_PREV = EUR_KRW_DEFAULT
 
     # 최신 유로 환율을 받아 오늘 기록에 남기고, 공식 홈페이지 유로 요금 환산에도 쓴다
     rate, rate_date, rate_src = fetch_eur_krw(data.get("eur_krw"))

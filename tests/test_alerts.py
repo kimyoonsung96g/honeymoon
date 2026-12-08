@@ -89,12 +89,15 @@ class BookedMatchesIndexTest(unittest.TestCase):
             self.assertIn(cond, set(cp.BOOKED_COND.values()))
 
 
-def fake_run_hotels(tag, hotels, off_map=None, put=None, prices=None, store=None):
-    """track_hotels를 사이트 조회 없이 돌린다. put을 주면 그 put으로 기록하고, 없으면 put 호출만 모은다."""
+def fake_run_hotels(tag, hotels, off_map=None, put=None, prices=None, store=None,
+                   google=None, when=None):
+    """track_hotels를 사이트 조회 없이 돌린다. put을 주면 그 put으로 기록하고, 없으면 put 호출만 모은다.
+    google을 주면 구글 호텔 조회 결과로 쓴다(없으면 조회 실패로 둔다)."""
     calls = []
 
-    def collect(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
-        calls.append({"key": key, "label": label, "sched": sched, "booked": booked, "tag": tag})
+    def collect(rec, key, val, err_key, err, label, sched="", booked=None, tag=None, alert=True):
+        calls.append({"key": key, "label": label, "sched": sched, "booked": booked,
+                      "tag": tag, "alert": alert})
 
     sink = put if put is not None else collect
 
@@ -106,10 +109,10 @@ def fake_run_hotels(tag, hotels, off_map=None, put=None, prices=None, store=None
 
     orig = (cp.fetch_booking_rows, cp.analyze_rows, cp.google_hotel)
     cp.fetch_booking_rows, cp.analyze_rows = fake_rows, fake_analyze
-    cp.google_hotel = lambda page, hid, h, tag_: (None, "테스트: 구글 호텔 생략")
+    cp.google_hotel = lambda page, hid, h, tag_: google or (None, "테스트: 구글 호텔 생략")
     try:
         cp.track_hotels(None, hotels, off_map or {}, {} if store is None else store, {}, tag,
-                        datetime(2026, 11, 30, 9, 0), sink)
+                        when or datetime(2026, 11, 30, 9, 0), sink)
     finally:
         cp.fetch_booking_rows, cp.analyze_rows, cp.google_hotel = orig
     return calls
@@ -151,7 +154,7 @@ class TrackExtrasTest(unittest.TestCase):
     def test_flight_uses_name_date_and_car_uses_url_date(self):
         calls = []
 
-        def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
+        def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None, alert=True):
             calls.append({"label": label, "sched": sched, "tag": tag})
 
         orig_flight, orig_car = cp.fetch_flight, cp.fetch_car
@@ -169,7 +172,7 @@ class TrackExtrasTest(unittest.TestCase):
     def test_schedule2_extras_carry_its_tag(self):
         calls = []
 
-        def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None):
+        def put(rec, key, val, err_key, err, label, sched="", booked=None, tag=None, alert=True):
             calls.append({"label": label, "sched": sched, "tag": tag})
 
         orig_flight, orig_car = cp.fetch_flight, cp.fetch_car
@@ -238,6 +241,98 @@ class AlertFilterTest(unittest.TestCase):
         put(rec, "history", 2000000, "last_error", None, "Ohla Eixample", sched="일정 2 · 9/8~9/12", tag="s2_")
         self.assertEqual(len(alerts), 1)
         self.assertTrue(alerts[0].startswith("[일정 1 · "))
+
+
+# 구글 호텔 조식 포함 요금(올인 표시 없음) 모의 응답 — (금액, 조건문구, 객실명, 예약사이트)
+def gh_breakfast(bf, fc=None):
+    return ({"breakfast": [(bf, "조식 포함 · 무료 취소", "Ponent Double", "Booking.com")],
+             "fc": [((fc if fc is not None else bf), "조식 포함 · 무료 취소", "Ponent Double", "Booking.com")],
+             "ai": []}, None)
+
+
+class AiConversionTest(unittest.TestCase):
+    """조에트리(올인클루시브 숙소)는 구글 조식 포함가 + 올인 차액(€360/박)을 더한 환산가로만 알린다."""
+
+    def setUp(self):
+        self._r, self._pr = cp.EUR_KRW, cp.EUR_KRW_PREV
+        cp.EUR_KRW, cp.EUR_KRW_PREV = 1426, 1426
+
+    def tearDown(self):
+        cp.EUR_KRW, cp.EUR_KRW_PREV = self._r, self._pr
+
+    def test_uplift_is_360_per_night(self):
+        h = cp.HOTELS_S2["2"]
+        self.assertTrue(h.get("all_inclusive"))
+        self.assertEqual(h["nights"], 4)
+        self.assertEqual(cp.ai_uplift_krw(h), 1440 * 1426)          # 4박 +€1,440
+        self.assertEqual(cp.ai_uplift_krw(h), 2053440)
+        self.assertEqual(cp.ai_uplift_krw({"nights": 3}), 360 * 3 * 1426)
+        self.assertEqual(cp.ai_conv_label(h), "Google Zoëtry Mallorca 올인 환산(조식 포함+€1,440)")
+
+    def test_converted_value_matches_the_brief_example(self):
+        # 2026-12-08 실제 값: 구글 조식 포함 1,977,184원 · EUR_KRW 1,426 · 일정 2 올인 예약가 €2,557
+        conv = 1977184 + cp.ai_uplift_krw(cp.HOTELS_S2["2"])
+        self.assertEqual(conv, 4030624)
+        booked = round(2557 * 1426)
+        self.assertEqual(booked, 3646282)
+        self.assertEqual(
+            cp.alert_line("일정 2 · 9/12~9/16", cp.ai_conv_label(cp.HOTELS_S2["2"]),
+                          4153440, 4053440, booked),
+            "[일정 2 · 9/12~9/16 | Google Zoëtry Mallorca 올인 환산(조식 포함+€1,440)] "
+            "4,153,440 -> 4,053,440 KRW (내 예약가 3,646,282원 대비 +407,158원)")
+
+    def test_only_one_google_alert_and_it_is_the_all_in_price(self):
+        hotels = {"2": cp.HOTELS_S2["2"]}
+        store, alerts = {}, []
+        # 첫날: 비교 기준이 없어 알림 없음. 조식 포함·무료취소는 기록만
+        fake_run_hotels("s2_", hotels, prices=FAKE_PRICES, store=store,
+                        google=gh_breakfast(2100000, 2200000), when=datetime(2026, 12, 8, 9, 0),
+                        put=cp.make_put(alerts, "2026-12-08"))
+        rec = store["2"]
+        self.assertEqual(alerts, [])
+        self.assertEqual(rec["gh_history"][-1]["krw"], 2100000)
+        self.assertEqual(rec["gh_fc_history"][-1]["krw"], 2200000)
+        self.assertEqual(rec["gh_ai_conv_history"][-1]["krw"], 2100000 + 2053440)
+
+        # 둘째날: 조식 포함·무료취소가 함께 내려도 알림은 올인 환산 한 줄뿐
+        alerts2 = []
+        fake_run_hotels("s2_", hotels, prices=FAKE_PRICES, store=store,
+                        google=gh_breakfast(2000000, 2100000), when=datetime(2026, 12, 9, 9, 0),
+                        put=cp.make_put(alerts2, "2026-12-09"))
+        gh = [a for a in alerts2 if "Google" in a]
+        self.assertEqual(len(gh), 1, alerts2)
+        self.assertTrue(gh[0].startswith("[일정 2 · 9/12~9/16 | Google Zoëtry Mallorca 올인 환산(조식 포함+€1,440)] "), gh[0])
+        self.assertIn("4,153,440 -> 4,053,440 KRW", gh[0])
+        self.assertIn("(내 예약가 3,646,282원 대비 +407,158원)", gh[0])
+        self.assertFalse([a for a in alerts2 if "무료취소" in a or a.endswith("Mallorca] 2,200,000 -> 2,100,000 KRW")], alerts2)
+        # 기록은 그대로 남는다(화면·다음 조회의 비교 기준)
+        self.assertEqual(rec["gh_history"][-1]["krw"], 2000000)
+        self.assertEqual(rec["gh_fc_history"][-1]["krw"], 2100000)
+
+    def test_seed_from_yesterdays_breakfast_price(self):
+        # 새 기록을 처음 만들 때는 직전 조회(어제)의 조식 포함가를 어제 환율로 환산해 이어 둔다
+        cp.EUR_KRW, cp.EUR_KRW_PREV = 1426, 1427
+        rec = {"gh_history": [{"date": "2026-12-07", "krw": 2200785},
+                             {"date": "2026-12-08", "krw": 1977184}]}
+        cp.seed_ai_conv(rec, cp.HOTELS_S2["2"], "2026-12-09")
+        self.assertEqual(rec["gh_ai_conv_history"],
+                         [{"date": "2026-12-08", "krw": 1977184 + 1440 * 1427}])
+        # 이미 기록이 있으면 건드리지 않는다
+        cp.seed_ai_conv(rec, cp.HOTELS_S2["2"], "2026-12-09")
+        self.assertEqual(len(rec["gh_ai_conv_history"]), 1)
+
+    def test_non_all_inclusive_hotel_keeps_plain_google_alerts(self):
+        hotels = {"1": cp.HOTELS_S2["1"]}
+        store, alerts = {}, []
+        fake_run_hotels("s2_", hotels, prices=FAKE_PRICES, store=store,
+                        google=gh_breakfast(2100000), when=datetime(2026, 12, 8, 9, 0),
+                        put=cp.make_put(alerts, "2026-12-08"))
+        alerts2 = []
+        fake_run_hotels("s2_", hotels, prices=FAKE_PRICES, store=store,
+                        google=gh_breakfast(2000000), when=datetime(2026, 12, 9, 9, 0),
+                        put=cp.make_put(alerts2, "2026-12-09"))
+        self.assertNotIn("gh_ai_conv_history", store["1"])
+        self.assertTrue(any("Google Ohla Eixample] 2,100,000 -> 2,000,000 KRW" in a for a in alerts2), alerts2)
 
 
 if __name__ == "__main__":
