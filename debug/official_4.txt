@@ -76,203 +76,121 @@ Join TURIM Club
 Are you registered?
 Identify yourself
 Rooms
-12345
-DOUBLE SUPERIOR
+Double Superior
+Rate
+Price from
+Best Available Rate – No Modifications 
+€ 254.70
+Flexible Rate 
+€ 281.70
+Meal plan
+Price from
+Room Only
+€ 254.70
+Bed & Breakfast
+€ 299.70
+Price without discount
+€ 283.00
+-10%
+Price with discount
+€ 254.70
+Add
+Included: VAT (6%).
+Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
+only 5 rooms left!
+Twin Superior
+Rate
+Price from
+Best Available Rate – No Modifications 
+€ 254.70
+Flexible Rate 
+€ 281.70
+Meal plan
+Price from
+Room Only
+€ 254.70
+Bed & Breakfast
+€ 299.70
+Price wi
 
-A contemporary retreat in the heart of Lisbon, where every detail has been crafted for your comfort.
-21 m² featuring a contemporary design in warm beige tones and golden accents. Upholstered headboard, double bed, bathrobe and slippers, turndown service and bathroom with Alqvimia vegan amenities.
+- Double Superior | 335자
+- Twin Superior | 352자
+- Double Superior Avenue View | 366자
+- Twin Superior Avenue View | 345자
+- Double Executive | 355자
+- Twin Executive | 353자
+- Double Deluxe Avenue View | 364자
+- Twin Deluxe Avenue View | 362자
+- Suite Junior | 351자
+- Suite | 336자
 
-See more
-Occupancy
-2 Adults
-MODIFY
-Best Available Rate – No Modifications
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-
-Enjoy unique moments with special offers at TURIM Hotels with our non-ref
-
-- DOUBLE SUPERIOR | 1326자
-- TWIN SUPERIOR | 1367자
-- DOUBLE SUPERIOR AVENUE VIEW | 1370자
-- TWIN SUPERIOR AVENUE VIEW | 1334자
-- DOUBLE EXECUTIVE | 1315자
-- TWIN EXECUTIVE | 1320자
-- DOUBLE DELUXE AVENUE VIEW | 1368자
-- TWIN DELUXE AVENUE VIEW | 1369자
-- SUITE JUNIOR | 1356자
-- SUITE | 1346자
-
-선택: {'room': 'DOUBLE SUPERIOR', 'rate': 'DOUBLE SUPERIOR', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.15.!', 'cur': 'EUR', 'public': 299.7, 'member': None, 'per_night': False, 'raw': 'Bed & Breakfast\nPrice without discount\n€ 333.00\n-10%\nPrice with discount\n€ 299.70\nAdd\nIncluded: VAT (6%).\nDirect payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nFlexible Rate\nVAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED\nFree cancellation until 2027.09.15.!\nEnjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.\nBooking conditions'}
+요금 블록을 찾지 못함
 
 === 원문(첫 3000자) ===
-12345
-DOUBLE SUPERIOR
-
-A contemporary retreat in the heart of Lisbon, where every detail has been crafted for your comfort.
-21 m² featuring a contemporary design in warm beige tones and golden accents. Upholstered headboard, double bed, bathrobe and slippers, turndown service and bathroom with Alqvimia vegan amenities.
-
-See more
-Occupancy
-2 Adults
-MODIFY
-Best Available Rate – No Modifications
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-
-Enjoy unique moments with special offers at TURIM Hotels with our non-refundable rate.
-
-Booking conditions
+Double Superior
+Rate
+Price from
+Best Available Rate – No Modifications 
+€ 254.70
+Flexible Rate 
+€ 281.70
+Meal plan
+Price from
 Room Only
+€ 254.70
+Bed & Breakfast
+€ 299.70
 Price without discount
 € 283.00
 -10%
 Price with discount
 € 254.70
 Add
-Bed & Breakfast
-Price without discount
-€ 333.00
--10%
-Price with discount
-€ 299.70
-Add
-Included: VAT (6%).
-Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Flexible Rate
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Free cancellation until 2027.09.15.!
-
-Enjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.
-
-Booking conditions
-Room Only
-Price without discount
-€ 313.00
--10%
-Price with discount
-€ 281.70
-Add
-Bed & Breakfast
-Price without discount
-€ 363.00
--10%
-Price with discount
-€ 326.70
-Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 ---
-1234
-TWIN SUPERIOR
-
-A contemporary retreat in the heart of Lisbon, where every detail has been crafted for your comfort.
-21 m² featuring a contemporary design in warm beige tones and golden accents. Upholstered headboards, two single beds, bathrobe and slippers, turndown service and bathroom with Alqvimia vegan amenities.
-
-See more
-Occupancy
-2 Adults
-MODIFY
-Best Available Rate – No Modifications
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-ONLY 5 ROOMS LEFT!
-
-Enjoy unique moments with special offers at TURIM Hotels with our non-refundable rate.
-
-Booking conditions
+only 5 rooms left!
+Twin Superior
+Rate
+Price from
+Best Available Rate – No Modifications 
+€ 254.70
+Flexible Rate 
+€ 281.70
+Meal plan
+Price from
 Room Only
+€ 254.70
+Bed & Breakfast
+€ 299.70
 Price without discount
 € 283.00
 -10%
 Price with discount
 € 254.70
 Add
-Bed & Breakfast
-Price without discount
-€ 333.00
--10%
-Price with discount
-€ 299.70
-Add
-Included: VAT (6%).
-Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Flexible Rate
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Free cancellation until 2027.09.15.!
-ONLY 5 ROOMS LEFT!
-
-Enjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.
-
-Booking conditions
-Room Only
-Price without discount
-€ 313.00
--10%
-Price with discount
-€ 281.70
-Add
-Bed & Breakfast
-Price without discount
-€ 363.00
--10%
-Price with discount
-€ 326.70
-Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
 ---
-123456
-DOUBLE SUPERIOR AVENUE VIEW
-
-Wake up to Avenida da Liberdade at your window — one of Europe's most elegant boulevards.
-21 m² with direct views over Avenida da Liberdade. Contemporary design in warm tones and golden accents, double bed, bathrobe and slippers, turndown service and bathroom with Alqvimia vegan amenities.
-
-See more
-Occupancy
-2 Adults
-MODIFY
-Best Available Rate – No Modifications
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-ONLY 3 ROOMS LEFT!
-
-Enjoy unique moments with special offers at TURIM Hotels with our non-refundable rate.
-
-Booking conditions
+only 3 rooms left!
+Double Superior Avenue View
+Rate
+Price from
+Best Available Rate – No Modifications 
+€ 272.70
+Flexible Rate 
+€ 292.50
+Meal plan
+Price from
 Room Only
+€ 272.70
+Bed & Breakfast
+€ 317.70
 Price without discount
 € 303.00
 -10%
 Price with discount
 € 272.70
-Add
-Bed & Breakfast
-Price without discount
-€ 353.00
--10%
-Price with discount
-€ 317.70
-Add
-Included: VAT (6%).
-Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Flexible Rate
-VAT INCLUDED. CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED
-Free cancellation until 2027.09.15.!
-ONLY 3 ROOMS LEFT!
-
-Enjoy unique moments at TURIM Boulevard, with the reassurance of our flexible rate and pay at the hotel.
-
-Booking conditions
-Room Only
-Price without discount
-€ 325.00
--10%
-Price with discount
-€ 292.50
-Add
-Bed & Breakfast
-Price without discount
-€ 375.00
--10%
-Price with discount
-€ 337.50
 Add
 Included: VAT (6%).
 Direct payment at the hotel: CITY TAX OF 4€ PER NIGHT / PERSON NOT INCLUDED

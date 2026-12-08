@@ -1,15 +1,15 @@
 === 페스타나 공식(Pestana Guest Club) 2027-09-18~2027-09-22 / https://www.pestana.com/step1?chainSelectorValue=36249&checkin=18%2F09%2F2027&idtokenprovider=100378245&currency=KRW&idchain=500659&clientCode=&hsri=02080&lang=en&nights=4&parties=W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119XQ%3D%3D&type=chain&step=1 ===
-선택: {'room': 'Standard, Interior Patio or City view', 'rate': 'Non-refundable rate · 회원 혜택 적용 -10%', 'meal': 'Breakfast included', 'cancel': 'Non refundable', 'cur': 'KRW', 'public': None, 'member': 2623759.0, 'per_night': 655940.0, 'strike': 2915288.0, 'note': '무료 취소 요금 없음(환불불가 요금 기록)'}
+선택: {'room': 'Standard, Interior Patio or City view', 'rate': 'Non-refundable rate · 회원 혜택 적용 -10%', 'meal': 'Breakfast included', 'cancel': 'Non refundable', 'cur': 'KRW', 'public': None, 'member': 2637652.0, 'per_night': 659413.0, 'strike': 2930725.0, 'note': '무료 취소 요금 없음(환불불가 요금 기록)'}
 메모: 무료 취소 요금 없음(환불불가 요금 기록)
-- Standard, Interior Patio or City view | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Premium, Interior Patio or City view | [{'p': '₩2,659,631', 'strike': False}, {'p': '₩2,955,145', 'strike': True}] | ₩664,908 per night
-- Deluxe | [{'p': '₩2,805,680', 'strike': False}, {'p': '₩3,117,422', 'strike': True}] | ₩701,420 per night
-- Junior Suite with Jacuzzi on the Terrace | [{'p': '₩3,566,672', 'strike': False}, {'p': '₩3,962,969', 'strike': True}] | ₩891,668 per night
-- Large Family Room | [{'p': '₩5,411,503', 'strike': False}, {'p': '₩6,012,781', 'strike': True}] | ₩1,352,876 per night
-- Superior Family, City View | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Accommodation plan | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Immersive booking | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Add extras | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Pestana Arena Barcelona | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Cookie information | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
-- Cookies and your privacy | [{'p': '₩2,459,774', 'strike': False}, {'p': '₩2,733,082', 'strike': True}] | ₩614,943 per night
+- Standard, Interior Patio or City view | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Premium, Interior Patio or City view | [{'p': '₩2,673,714', 'strike': False}, {'p': '₩2,970,793', 'strike': True}] | ₩668,428 per night
+- Deluxe | [{'p': '₩2,820,536', 'strike': False}, {'p': '₩3,133,929', 'strike': True}] | ₩705,134 per night
+- Junior Suite with Jacuzzi on the Terrace | [{'p': '₩3,585,558', 'strike': False}, {'p': '₩3,983,954', 'strike': True}] | ₩896,390 per night
+- Large Family Room | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Superior Family, City View | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Accommodation plan | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Immersive booking | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Add extras | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Pestana Arena Barcelona | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Cookie information | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
+- Cookies and your privacy | [{'p': '₩2,472,799', 'strike': False}, {'p': '₩2,747,554', 'strike': True}] | ₩618,200 per night
