@@ -3,8 +3,8 @@
 메모: 무료 취소 요금 없음(환불불가 요금 기록)
 - Standard, Interior Patio or City view | [{'p': '₩2,748,319', 'strike': False}, {'p': '₩3,053,688', 'strike': True}] | ₩687,080 per night
 - Premium, Interior Patio or City view | [{'p': '₩2,968,185', 'strike': False}, {'p': '₩3,297,983', 'strike': True}] | ₩742,046 per night
-- Deluxe | [{'p': '₩3,133,084', 'strike': False}, {'p': '₩3,481,204', 'strike': True}] | ₩783,271 per night
 - Large Family Room | [{'p': '₩2,748,319', 'strike': False}, {'p': '₩3,053,688', 'strike': True}] | ₩687,080 per night
+- Deluxe | [{'p': '₩2,748,319', 'strike': False}, {'p': '₩3,053,688', 'strike': True}] | ₩687,080 per night
 - Superior Family, City View | [{'p': '₩2,748,319', 'strike': False}, {'p': '₩3,053,688', 'strike': True}] | ₩687,080 per night
 - Junior Suite with Jacuzzi on the Terrace | [{'p': '₩2,748,319', 'strike': False}, {'p': '₩3,053,688', 'strike': True}] | ₩687,080 per night
 - Accommodation plan | [{'p': '₩2,748,319', 'strike': False}, {'p': '₩3,053,688', 'strike': True}] | ₩687,080 per night
