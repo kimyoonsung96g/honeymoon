@@ -9,7 +9,6 @@ AGENCIES
 PROMOTIONS
 CAREERS
 CONTACTS
-Take advantage of the exclusive discounts of the TURIM Club program. Register for free!
 EN
 
 NEW YEAR IN MADEIRA 2026
@@ -49,9 +48,8 @@ CHECK-OUT
 18
 SEP 2027
 OCCUPANCY
-2
-0
-Promotional code
+2 Adults
+0 Children
 BOOK
 
 Small gestures that change lives!
@@ -110,7 +108,14 @@ Price from
 Room Only
 € 254.70
 Bed & Breakfast
-€ 299
+€ 299.70
+Price without discount
+€ 283.00
+-10%
+Price with discount
+€ 254.70
+Add
+Included: VAT (
 
 - Double Superior | 335자
 - Twin Superior | 352자
