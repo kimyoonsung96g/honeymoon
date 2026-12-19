@@ -2,14 +2,11 @@
 
 
 === 화면 전체 ===
-
-
-페이지 정보
-
-Google의 시스템이 컴퓨터 네트워크에서 비정상적인 트래픽을 감지했습니다. 이 페이지는 로봇이 아니라 실제 사용자가 요청을 보내고 있는지를 확인하는 페이지입니다. 왜 이런 현상이 발생하는 거죠?
-
-
-
-IP주소: 3.42.157.53
-시간: 2026-12-18T03:36:53Z
-URL: https://www.google.com/sgsync?url=https%3A%2F%2Fwww.google.com%2Ftravel%2Fflights%3Fq%3DFlights%2Bfrom%2BPMI%2Bto%2BOPO%2Bon%2B2027-09-14%2Bone%2Bway%26curr%3DKRW%26hl%3Dko%26gl%3DKR&sig=1797565012_AeR99zk8mVJwtN3PLr0Ql43JJ47vwVAKoZm9T3cUz6z79PnCng&sg_fe=flights&ei=VKoka6yiMJzt_tMPjZy7uA4
+주요 콘텐츠로 이동
+접근성 관련 의견 보내기
+살펴보기
+항공편
+호텔
+공유숙박
+테마 변경
+로그인
