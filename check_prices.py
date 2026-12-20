@@ -362,13 +362,16 @@ def analyze_rows(rows, room_words):
 # ---------------- 구글 호텔 ----------------
 # 호텔 상세(엔티티) 화면의 '가격' 탭에서 예약 사이트별 요금을 읽음.
 # 일정·통화는 URL의 ts로 넘기고, 실제 화면의 날짜/통화가 맞는지 확인한 뒤 값만 사용.
-GH_NO_BF = ["조식 불포함", "조식 별도", "조식 미포함"]
+GH_NO_BF = ["조식 불포함", "조식 별도", "조식 미포함",
+            "아침식사 불포함", "아침식사 별도", "아침식사 미포함", "아침식사 없음"]
+# 구글 호텔 한국어 화면은 아침 식사 포함 요금을 '조식 포함'(예약 사이트 카드) 또는 '아침식사'(객실 요금 줄)로 쓴다.
+GH_BF = ["조식", "아침식사"]
 
 # 예약 사이트 카드(제목 h3)와 객실 줄(h4)을 문서 순서대로 읽어 (사이트, 객실, 조건문구, 가격들)로 반환
 GH_EXTRACT_JS = r"""
 (args) => {
   const EX = /비슷한 호텔|관련 항목|근처 공유숙박|인기 호텔|웹 검색결과|주변 장소|최근에 본|저장된 항목|모든 검색결과/;
-  const out = {heads: [], dates: {}, offers: [], entity: false, won: 0, usd: 0, date_ok: false, tabs: []};
+  const out = {heads: [], dates: {}, offers: [], entity: false, won: 0, usd: 0, cur: '', date_ok: false, tabs: []};
   const flat = (s) => (s || '').replace(/\s+/g, ' ').trim();
   out.heads = [...document.querySelectorAll('h1')].map(e => flat(e.innerText)).slice(0, 4);
   out.tabs = [...document.querySelectorAll('[role=tab]')].map(t => flat(t.innerText));
@@ -379,6 +382,10 @@ GH_EXTRACT_JS = r"""
   const body = document.body.innerText || '';
   out.won = (body.match(/₩/g) || []).length;
   out.usd = (body.match(/US\$/g) || []).length;
+  // 화면에 고른 표시 통화('통화 KRW', '통화 USD' — 사이에 보이지 않는 문자가 끼기도 함).
+  // 본문의 ₩/US$ 개수만으로는 판단하지 않는다: 스폰서 카드·다른 목록에 US$ 표시가 섞여 들어온다.
+  const curM = body.replace(/[\u200b-\u200f\ufeff]/g, '').match(/통화\s*([A-Z]{3})/);
+  out.cur = curM ? curM[1] : '';
   out.date_ok = !!args.ci && body.indexOf(args.ci) >= 0;
   const provFromText = (t) => {
     let s = t.replace(/₩\s?[\d,]+/g, ' ').replace(/US\$\s?[\d,.]+/g, ' ');
@@ -543,6 +550,26 @@ def _gh_open(page, hid, h):
     return info, how, body
 
 
+def gh_cur_ok(info):
+    """화면 표시 통화가 원화인지 확인한다.
+    화면의 통화 표시('통화 KRW')가 있으면 그것으로 판단하고, 없을 때만 본문의 ₩/US$ 개수를 본다.
+    구글 호텔 본문에는 스폰서 호텔 카드 등에 US$ 금액이 섞여 들어와(₩ 55회, US$ 4회)
+    개수만으로 판단하면 실제 요금이 원화여도 '원화로 표시되지 않음'으로 잘못 버려진다."""
+    cur = (info.get("cur") or "").strip().upper()
+    if cur:
+        return cur == "KRW"
+    return info.get("won", 0) > 0 and info.get("usd", 0) == 0
+
+
+def gh_cur_label(info):
+    return (info.get("cur") or "미상").strip().upper() or "미상"
+
+
+def gh_is_breakfast(text):
+    """구글 호텔 요금 문구가 '조식 포함' 조건인지 ('조식 포함'과 '아침식사' 둘 다 인정)."""
+    return any(w in text for w in GH_BF) and not has(text, GH_NO_BF) and not has(text, ALL_INC)
+
+
 def google_hotel(page, hid, h, tag=""):
     """반환: ({'breakfast': [...], 'fc': [...], 'ai': [...]}, 오류)
     각 항목은 (숙박 전체 금액, 설명문, 객실명, 예약사이트)"""
@@ -559,7 +586,7 @@ def google_hotel(page, hid, h, tag=""):
             continue
         dates_ok = bool(info.get("date_ok")) or (
             _md(info["dates"].get("체크인", "")) == want_ci and _md(info["dates"].get("체크아웃", "")) == want_co)
-        cur_ok = info.get("won", 0) > 0 and info.get("usd", 0) == 0
+        cur_ok = gh_cur_ok(info)
         uniq = {}
         for o in info.get("offers", []):
             total = gh_total(o["vals"], nights)
@@ -569,7 +596,7 @@ def google_hotel(page, hid, h, tag=""):
         found = list(uniq.values())
         head = (f"=== {h['name']} / {how} / 시도 {attempt + 1} / "
                 f"날짜 {info.get('dates')} (요청 {ci}~{co}, 적용 {'확인' if dates_ok else '실패'}) / "
-                f"₩ {info.get('won', 0)}회 US$ {info.get('usd', 0)}회 / 탭 {info.get('tabs')} ===\n"
+                f"통화 {gh_cur_label(info)} / ₩ {info.get('won', 0)}회 US$ {info.get('usd', 0)}회 / 탭 {info.get('tabs')} ===\n"
                 f"=== 제목 {info.get('heads')} ===\n")
         save_debug(f"google_{tag}{hid}.txt", head +
                    "\n".join(f"[{t:,}] <{r}> {p} | {x}" for t, x, r, p in found[:250]) +
@@ -577,12 +604,13 @@ def google_hotel(page, hid, h, tag=""):
         if not dates_ok:
             err = f"구글 호텔에 요청 일정이 적용되지 않음 (화면: {info.get('dates')})"
         elif not cur_ok:
-            err = f"구글 호텔이 원화로 표시되지 않음 (₩ {info.get('won', 0)}회, US$ {info.get('usd', 0)}회)"
+            err = (f"구글 호텔이 원화로 표시되지 않음 (통화 {gh_cur_label(info)}, "
+                   f"₩ {info.get('won', 0)}회, US$ {info.get('usd', 0)}회)")
         elif not found:
             err = "상세 가격 목록을 찾지 못함"
         else:
             res = {
-                "breakfast": [f for f in found if "조식" in f[1] and not has(f[1], GH_NO_BF) and not has(f[1], ALL_INC)],
+                "breakfast": [f for f in found if gh_is_breakfast(f[1])],
                 "ai": [f for f in found if has(f[1], ALL_INC)],
             }
             res["fc"] = [f for f in res["breakfast"] if has(f[1], FREE_CANCEL)]
