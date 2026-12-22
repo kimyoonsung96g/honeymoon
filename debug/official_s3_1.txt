@@ -38,7 +38,13 @@ Enjoy Member Rates: Save up to 10% with your member rate at participating hotels
 BECOME A MEMBER
 Rooms
 Ponent Room
-1234567
+1
+2
+3
+4
+5
+6
+7
 NON-REFUNDABLE RESELLABLE - Web Exclusive
 Taxes included except city tax payable at the hotel
 
@@ -95,26 +101,35 @@ Included: VAT (10%).
 Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax per person per night)
 Add
 Tramuntana Room
-1234
+1
+2
+3
+4
 NON-REFUNDABLE RESELLABLE - Web Exclusive
 Taxes included except city tax payable at the hotel
 
-If your plans change, r
+If your plans 
 
-- Ponent Room | 1168자
-- Tramuntana Room | 1169자
-- Ponent Deluxe Room | 1175자
-- Tramuntana Deluxe Room | 1214자
-- Tramuntana Junior Suite | 1178자
-- Ponent Junior Suite | 1214자
-- Ponent Suite | 1170자
-- Elegant Suite | 1210자
+- Ponent Room | 1174자
+- Tramuntana Room | 1172자
+- Ponent Deluxe Room | 1181자
+- Tramuntana Deluxe Room | 1217자
+- Tramuntana Junior Suite | 1182자
+- Ponent Junior Suite | 1218자
+- Ponent Suite | 1175자
+- Elegant Suite | 1214자
 
 선택: {'room': 'Ponent Room', 'rate': 'Ponent Room', 'meal': 'Bed & Breakfast', 'cancel': 'Free cancellation until 2027.09.07.!', 'cur': 'EUR', 'public': 1720.0, 'member': 1548.0, 'per_night': False, 'raw': 'Bed & Breakfast\n€ 430 / night\nUNLOCK\nUNLOCK PRICE WORLD OF HYATT\n€ 1,548\n€ 1,720'}
 
 === 원문(첫 3000자) ===
 Ponent Room
-1234567
+1
+2
+3
+4
+5
+6
+7
 NON-REFUNDABLE RESELLABLE - Web Exclusive
 Taxes included except city tax payable at the hotel
 
@@ -172,7 +187,10 @@ Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax 
 Add
 ---
 Tramuntana Room
-1234
+1
+2
+3
+4
 NON-REFUNDABLE RESELLABLE - Web Exclusive
 Taxes included except city tax payable at the hotel
 
@@ -230,7 +248,13 @@ Direct payment at the hotel: €4.40 (May - Oct) // €1.1 (Nov - Apr)(city tax 
 Add
 ---
 Ponent Deluxe Room
-1234567
+1
+2
+3
+4
+5
+6
+7
 NON-REFUNDABLE RESELLABLE - Web Exclusive
 Taxes included except city tax payable at the hotel
 
