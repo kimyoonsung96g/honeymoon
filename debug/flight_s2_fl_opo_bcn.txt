@@ -10,6 +10,6 @@ Google의 시스템이 컴퓨터 네트워크에서 비정상적인 트래픽을
 
 
 
-IP주소: 74.249.191.229
-시간: 2026-12-24T04:39:31Z
-URL: https://www.google.com/sgsync?url=https%3A%2F%2Fwww.google.com%2Ftravel%2Fflights%3Fq%3DFlights%2Bfrom%2BOPO%2Bto%2BBCN%2Bon%2B2027-09-22%2Bone%2Bway%26curr%3DKRW%26hl%3Dko%26gl%3DKR&sig=1798087171_AeR99zkLuLPPWESuyv6gs8he1MzVUVeMyEb6tvbRfAdJ2wA0uQ&sg_fe=flights&ei=A6Isa4aLA4mDoLsPmcyqgQ0
+IP주소: 40.75.165.68
+시간: 2026-12-25T04:19:50Z
+URL: https://www.google.com/sgsync?url=https%3A%2F%2Fwww.google.com%2Ftravel%2Fflights%3Fq%3DFlights%2Bfrom%2BOPO%2Bto%2BBCN%2Bon%2B2027-09-22%2Bone%2Bway%26curr%3DKRW%26hl%3Dko%26gl%3DKR&sig=1798172389_AeR99zkxipiyURGvMVpveoay-yK2oRIhADnAEhCdqkolZsnSdQ&sg_fe=flights&ei=5e4ta4a9NpOV_tMPmIG4KA
