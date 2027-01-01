@@ -1,4 +1,4 @@
-=== Zoëtry Mallorca / 상세 화면 바로 열림 / 시도 1 / 날짜 {'체크인': '9월 8일 (수)', '체크아웃': '9월 12일 (일)'} (요청 2027-09-08~2027-09-12, 적용 확인) / 통화 KRW / ₩ 71회 US$ 0회 / 탭 ['개요', '가격', '리뷰', '사진', '정보', '주요 명소', '음식점', '공항'] ===
+=== Zoëtry Mallorca / 상세 화면 바로 열림 / 시도 1 / 날짜 {'체크인': '9월 8일 (수)', '체크아웃': '9월 12일 (일)'} (요청 2027-09-08~2027-09-12, 적용 확인) / 통화 KRW / ₩ 57회 US$ 0회 / 탭 ['개요', '가격', '리뷰', '사진', '정보', '주요 명소', '음식점', '공항'] ===
 === 제목 ['마요르카 · 검색결과 15,000개', 'Zoëtry Mallorca'] ===
 [2,480,700] <None> Expedia.com | Expedia.com₩552,485₩620,175₩2,480,700사이트 방문숙박 리워드 적립
 [2,480,747] <더블룸, 테라스 (포넨트)> Expedia.com | 더블룸, 테라스 (포넨트)더블 사이즈 침대 1개 · 아침식사₩552,496₩620,187₩2,480,747사이트 방문
@@ -32,9 +32,9 @@
 [5,458,747] <스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)> Expedia.com | 스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)스위트룸 · 아침식사 · 스위트룸₩1,229,316₩1,364,687₩5,458,747사이트 방문
 [6,060,823] <스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)> Expedia.com | 스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)스위트룸 · 무료 취소 기한: 9월 6일 · 아침식사 · 스위트룸₩1,366,154₩1,515,206₩6,060,823사이트 방문
 [2,480,700] <None> Hotels.com | Hotels.com Hotels.com에서 예약하고 추가 비용 없이 아침식사, Wi-Fi 등의 혜택을 받으세요. ₩552,485₩620,175₩2,480,700사이트 방문
-[2,236,981] <None> Zoetry Mallorca | Zoetry Mallorca 공식 사이트조식 포함 회원가, 5% 절약 ₩523,104₩587,858₩2,351,431₩497,097₩559,245₩2,236,981사이트 방문
+[2,109,820] <None> Vio.com | Vio.com조식 포함₩478,542₩527,455₩2,109,820사이트 방문
+[2,468,574] <None> Booking.com | Booking.com무료 Wi-Fi · 조식 포함₩549,788₩617,144₩2,468,574사이트 방문
 [2,480,700] <None> Travelocity.com | Travelocity.com Travelocity.com에서 예약하고 추가 비용 없이 아침식사, Wi-Fi 등의 혜택을 받으세요. ₩552,485₩620,175₩2,480,700사이트 방문
-[2,205,270] <None> Stayforlong | Stayforlong조식 포함₩502,321₩551,318₩2,205,270사이트 방문
 [2,209,940] <None> Expedia.com | Expedia.com ₩552,485 사이트 방문 숙박 리워드 적립
 [2,209,984] <더블룸, 테라스 (포넨트)> Expedia.com | 더블룸, 테라스 (포넨트) 더블 사이즈 침대 1개 · 아침식사 ₩552,496 사이트 방문
 [2,451,548] <더블룸, 테라스 (포넨트)> Expedia.com | 더블룸, 테라스 (포넨트) 더블 사이즈 침대 1개 · 무료 취소 기한: 9월 6일 · 아침식사 ₩612,887 사이트 방문
@@ -70,7 +70,10 @@
 [5,287,687] <주니어 스위트, 테라스 (포넨트, 성인 2명 + 어린이 2명)> Hotels.com | 주니어 스위트, 테라스 (포넨트, 성인 2명 + 어린이 2명)스위트룸 · 무료 취소 기한: 9월 6일 · 아침식사 · 스위트룸₩1,190,443₩1,321,922₩5,287,687사이트 방문
 [5,458,747] <스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)> Hotels.com | 스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)스위트룸 · 아침식사 · 스위트룸₩1,229,316₩1,364,687₩5,458,747사이트 방문
 [6,060,823] <스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)> Hotels.com | 스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)스위트룸 · 무료 취소 기한: 9월 6일 · 아침식사 · 스위트룸₩1,366,154₩1,515,206₩6,060,823사이트 방문
-[2,092,416] <None> Zoetry Mallorca | Zoetry Mallorca 공식 사이트 조식 포함 회원가, 5% 절약 ₩523,104 ₩497,097 사이트 방문
+[1,914,168] <None> Vio.com | Vio.com 조식 포함 ₩478,542 사이트 방문
+[2,199,152] <None> Booking.com | Booking.com 무료 Wi-Fi · 조식 포함 ₩549,788 사이트 방문
+[2,468,592] <포넨트 더블룸> Booking.com | 포넨트 더블룸더블 사이즈 침대 1개 · 아침식사 · 발코니 · 스위트룸₩549,792₩617,148₩2,468,592사이트 방문
+[2,733,004] <포넨트 더블룸> Booking.com | 포넨트 더블룸더블 사이즈 침대 1개 · 무료 취소 기한: 9월 5일 · 아침식사 · 발코니 · 스위트룸₩609,886₩683,251₩2,733,004사이트 방문
 [2,209,940] <None> Travelocity.com | Travelocity.com Travelocity.com에서 예약하고 추가 비용 없이 아침식사, Wi-Fi 등의 혜택을 받으세요. ₩552,485 사이트 방문
 [2,480,747] <더블룸, 테라스 (포넨트)> Travelocity.com | 더블룸, 테라스 (포넨트)더블 사이즈 침대 1개 · 아침식사₩552,496₩620,187₩2,480,747사이트 방문
 [2,746,453] <더블룸, 테라스 (포넨트)> Travelocity.com | 더블룸, 테라스 (포넨트)더블 사이즈 침대 1개 · 무료 취소 기한: 9월 6일 · 아침식사₩612,887₩686,613₩2,746,453사이트 방문
@@ -102,14 +105,9 @@
 [5,287,687] <주니어 스위트, 테라스 (포넨트, 성인 2명 + 어린이 2명)> Travelocity.com | 주니어 스위트, 테라스 (포넨트, 성인 2명 + 어린이 2명)스위트룸 · 무료 취소 기한: 9월 6일 · 아침식사 · 스위트룸₩1,190,443₩1,321,922₩5,287,687사이트 방문
 [5,458,747] <스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)> Travelocity.com | 스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)스위트룸 · 아침식사 · 스위트룸₩1,229,316₩1,364,687₩5,458,747사이트 방문
 [6,060,823] <스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)> Travelocity.com | 스위트룸, 테라스 (엘리베이터, 성인 2명 + 어린이 1명)스위트룸 · 무료 취소 기한: 9월 6일 · 아침식사 · 스위트룸₩1,366,154₩1,515,206₩6,060,823사이트 방문
-[2,009,284] <None> Stayforlong | Stayforlong 조식 포함 ₩502,321 사이트 방문
-[2,209,340] <None> Booking.com | Booking.com 무료 Wi-Fi · 조식 포함 ₩552,335 사이트 방문
-[2,480,028] <포넨트 더블룸> Booking.com | 포넨트 더블룸더블 사이즈 침대 1개 · 아침식사 · 발코니 · 스위트룸₩552,339₩620,007₩2,480,028사이트 방문
-[2,745,665] <포넨트 더블룸> Booking.com | 포넨트 더블룸더블 사이즈 침대 1개 · 무료 취소 기한: 9월 5일 · 아침식사 · 발코니 · 스위트룸₩612,711₩686,416₩2,745,665사이트 방문
-[1,651,044] <None> Reserving | Reserving ₩412,761 사이트 방문
-[1,921,836] <None> Vio.com | Vio.com ₩480,459 사이트 방문
-[1,947,680] <None> Traveluro | Traveluro ₩486,920 사이트 방문
-[1,921,836] <None> Etrip.net | Etrip.net ₩480,459 사이트 방문
+[1,643,432] <None> Reserving | Reserving ₩410,858 사이트 방문
+[1,914,168] <None> Etrip.net | Etrip.net ₩478,542 사이트 방문
+[1,999,448] <None> Stayforlong | Stayforlong ₩499,862 사이트 방문
 [2,209,940] <None> Orbitz.com | Orbitz.com ₩552,485 사이트 방문
 
 === 화면 전체 ===
@@ -124,22 +122,8 @@
 모든 필터
 펼치기
 마요르카 · 검색결과 15,000개
-스폰서· Hotels.com
-Finca Serena Mallorca, member of Small Luxury Hotels
-₩1,072,166 · 
-4.5
-(327)
-5성급 호텔 · 온수 욕조
-Hotels.com 방문
-스폰서· Booking.com
-Sa Cabana
-₩349,708 · 
-4.7
-(212)
-4성급 호텔 · 온수 욕조
-Booking.com 방문
 Grupotel Molins
-₩480,043 · 
+₩497,966 · 
 4.5
 (1.6천)
 5성급 호텔 · 
@@ -152,16 +136,24 @@ Grupotel Molins
 공유숙박 · 
 에어컨
 세부정보 보기
+Hotel Nixe Palace
+₩365,836 · 
+4.6
+(1.9천)
+5성급 호텔 · 
+유료 조식
+파격 할인가 일반적인 가격 대비 29% 저렴
+가격 보기
 Hotel de Mar Gran Meliá - The Leading Hotels of the World - Adults only
-₩1,007,102 · 
+₩973,090 · 
 4.6
 (710)
 5성급 호텔 · 
 유료 조식
-할인 상품 일반적인 가격 대비 23% 저렴
+파격 할인가 일반적인 가격 대비 26% 저렴
 가격 보기
 3명 숙박 가능한, 야외 그릴이 있는, 침실 2개짜리 별장 주택
-₩143,349 · 
+₩142,688 · 
 4.2
 (64)
 공유숙박 · 
@@ -175,125 +167,104 @@ Hotel de Mar Gran Meliá - The Leading Hotels of the World - Adults only
 에어컨
 세부정보 보기
 Son Bunyola Hotel & Villas
-₩1,613,071 · 
+₩1,610,028 · 
 4.7
 (169)
 5성급 호텔 · 
 조식 포함
 가격 보기
+EIX Lagotel Holiday Resort
+₩119,365 · 
+4.1
+(2.4천)
+4성급 호텔 · 
+유료 조식
+파격 할인가 일반적인 가격 대비 26% 저렴
+가격 보기
 반려동물 동반 가능 베케이션 렌탈
-₩331,516 · 
+₩329,987 · 
 4.7
 (172)
 공유숙박 · 
 에어컨
 세부정보 보기
-Valldemossa Hotel
-₩1,555,934 · 
-4.6
-(448)
-5성급 호텔 · 
-유료 조식
-가격 보기
-스폰서· Agroturismo Torrent Fals
-Agroturismo Torrent Fals
-₩380,086 · 
-4.4
-(70)
-4성급 호텔 · 수영장
-공식 사이트 방문
 6명 숙박 가능한, 수영장이 있는, 침실 3개짜리 베케이션 렌탈
-₩476,896 · 
+₩474,697 · 
 4.8
 (236)
 공유숙박 · 
 에어컨
 세부정보 보기
-EIX Lagotel Holiday Resort
-₩119,844 · 
-4.1
-(2.4천)
-4성급 호텔 · 
-유료 조식
-파격 할인가 일반적인 가격 대비 27% 저렴
-가격 보기
-Hotel Nixe Palace
-₩407,747 · 
-4.6
-(1.9천)
-5성급 호텔 · 
-유료 조식
-합리적인 가격 5성급 호텔
-가격 보기
 Hotel Negresco
-₩244,679 · 
+₩243,710 · 
 4.5
 (1.1천)
 4성급 호텔 · 
 조식
-파격 할인가 일반적인 가격 대비 25% 저렴
+할인 상품 일반적인 가격 대비 23% 저렴
+가격 보기
+Valldemossa Hotel
+₩1,548,759 · 
+4.6
+(448)
+5성급 호텔 · 
+유료 조식
 가격 보기
 Hotel Santuari de Cura
-₩170,229 · 
+₩169,444 · 
 4.5
 (3.5천)
 3성급 호텔 · 
 유료 조식
 가격 보기
-Leonardo Boutique Hotel Mallorca Port Portals - Adults Only
-₩242,105 · 
-4.5
-(1.1천)
-4성급 호텔 · 
-유료 조식
-가격 보기
 Es Figueral Nou Hotel (+12)
-₩369,357 · 
+₩367,653 · 
 4.7
 (234)
 4성급 호텔 · 
 조식
 가격 보기
+Universal Hotel Aquamarin
+₩304,856 · 
+4.4
+(887)
+4성급 호텔 · 
+유료 조식
+가격 보기
 MiM Mallorca member of Meliá Collection
-₩244,627 · 
+₩244,908 · 
 4.5
 (1.5천)
 4성급 호텔 · 
 수영장
 가격 보기
-스폰서· Booking.com
-Agroturisme Es Quatre Cantons
-₩313,004 · 
-4.7
-(283)
-4성급 호텔 · 수영장
-Booking.com 방문
-Sky Bel Mallorca by Bluebay - Adults Only
-₩203,687 · 
-4.4
-(239)
-4성급 호텔 · 
-조식 포함
-가격 보기
-BelleVue Club
-₩122,309 · 
-3.5
-(1.1만)
-3성급 호텔 · 
-조식
-가격 보기
-Hotel Bonanza Palace Playa & Spa
-₩244,648 · 
-4.4
-(1.9천)
-4성급 호텔 · 
-조식
-가격 보기
 Hotel Apartamentos Cala Santanyí
-₩199,967 · 
+₩199,045 · 
 4.5
 (265)
 4성급 호텔 · 
+조식
+가격 보기
+Palma Suites Hotel Residence
+₩349,205 · 
+4.7
+(307)
+4성급 호텔 · 
+조식
+할인 상품 일반적인 가격 대비 17% 저렴
+가격 보기
+Leonardo Boutique Hotel Mallorca Port Portals - Adults Only
+₩309,539 · 
+4.5
+(1.1천)
+4성급 호텔 · 
+유료 조식
+가격 보기
+BelleVue Club
+₩135,947 · 
+3.5
+(1.1만)
+3성급 호텔 · 
 조식
 가격 보기
 결과 더보기
@@ -333,171 +304,101 @@ Hotels.com
 Hotels.com에서 예약하고 추가 비용 없이 아침식사, Wi-Fi 등의 혜택을 받으세요.
 ₩552,485
 사이트 방문
-Zoetry Mallorca
-공식 사이트
+Vio.com
 조식 포함
-회원가, 5% 절약
-₩523,104
-₩497,097
+₩478,542
+사이트 방문
+Booking.com
+무료 Wi-Fi · 조식 포함
+₩549,788
 사이트 방문
 Travelocity.com
 Travelocity.com에서 예약하고 추가 비용 없이 아침식사, Wi-Fi 등의 혜택을 받으세요.
 ₩552,485
-사이트 방문
-Stayforlong
-조식 포함
-₩502,321
-사이트 방문
-Booking.com
-무료 Wi-Fi · 조식 포함
-₩552,335
 사이트 방문
 모든 옵션
 Zoetry Mallorca
  공식 사이트
 회원가, 5% 절약
 ,
-₩523,104
-₩497,097
+₩520,692
+₩494,805
 사이트 방문
 Reserving
-₩412,761
-사이트 방문
-Booking.com
-₩552,335
+₩410,858
 사이트 방문
 Vio.com
-₩480,459
+₩478,542
 사이트 방문
-Traveluro
-₩486,920
-사이트 방문
-Stayforlong
-₩502,321
+Booking.com
+₩549,788
 사이트 방문
 Expedia.com
 ₩552,485
 사이트 방문
 Etrip.net
-₩480,459
+₩478,542
+사이트 방문
+Stayforlong
+₩499,862
 사이트 방문
 Hotels.com
+₩552,485
+사이트 방문
+Travelocity.com
 ₩552,485
 사이트 방문
 Orbitz.com
 ₩552,485
 사이트 방문
-최저가 ₩552,485부터의 옵션 더보기
 호텔 가격 추적하기
 가격 변동에 관한 이메일을 받으세요.
-스폰서·비슷한 호텔
-벨몬드 라 레지덴시아
-₩4,098,765
- Expedia.com
-4.6/5
-(907)
- · 5성급 호텔
-무료 취소 · 온수 욕조
-Expedia.com 방문
-Melia Cala Millor
-₩404,614
- Melia Cala Millor
-4.7/5
-(4.3천)
- · 4성급 호텔
-스파 · 수영장
-공식 사이트 방문
-Hotel El Vicenç de la Mar
-₩649,727
- Hotels.com
-4.7/5
-(362)
- · 5성급 호텔
-무료 취소 · 온수 욕조
-Hotels.com 방문
-Hotel Glòria de Sant Jaume
-₩781,897
- Booking.com
-4.8/5
-(337)
- · 5성급 호텔
-온수 욕조 · 스파
-Booking.com 방문
-Iberostar Selection Llaut Palma
-₩394,680
- ZenHotels.com
-4.8/5
-(4.1천)
- · 5성급 호텔
-무료 취소 · 온수 욕조
-ZenHotels.com 방문
-바르셀로 일레타스 알바트로스 어덜츠 온리
-₩380,550
- ZenHotels.com
-4.4/5
-(1.9천)
- · 4성급 호텔
-온수 욕조 · 스파
-ZenHotels.com 방문
-Hotel Pabisa Sofía
-₩310,233
- ZenHotels.com
-4.2/5
-(2.6천)
- · 4성급 호텔
-조식 포함
-ZenHotels.com 방문
-BQ 아구아마리나 부티크 호텔
-₩314,450
- BQ Aguamarina
-4.6/5
-(662)
- · 4성급 호텔
-온수 욕조 · 스파
-공식 사이트 방문
-Hotel Illa d´Or
-₩647,914
- Travelocity.com
-4.5/5
-(1.3천)
- · 4성급 호텔
-무료 취소 · 온수 욕조
-Travelocity.com 방문
 관련 항목
-₩264,224
+₩263,005
 Agroturisme Puig de Ros d'Alt
 4.8
 (232)
-₩148,537 더 저렴한 4성급 호텔
+₩147,853 더 저렴한 4성급 호텔
 1.7km 거리
-₩399,723
+₩393,158
 Iberostar Selection Llaut Palma
 4.8
 (4.1천)
 더 높은 투숙객 평점
 9.4km 거리
-₩393,863
+₩346,897
+베녹 페티트 호텔
+4.6
+(248)
+6.3km 거리
+₩535,196
+Son Julia Country House
+4.7
+(225)
+7.8km 거리
+₩392,046
 Hipotels Gran Playa de Palma
 4.6
 (4.2천)
 9.6km 거리
-₩486,412
+₩471,644
 Iberostar Selection Playa de Palma
 4.7
 (3.8천)
 10.9km 거리
-₩348,789
-Grupotel Playa de Palma Suites & Spa
-4.6
-(2.1천)
-9.3km 거리
-₩314,450
-BQ 아구아마리나 부티크 호텔
-4.6
-(662)
-₩98,311 더 저렴한 4성급 호텔
-13km 거리
 인기 호텔
+₩289,903
+Agroturismo Petit Hotel Son Perdiu - Adults Only
+4.9
+(151)
+₩120,954 더 저렴한 4성급 호텔
+11km 거리
+₩590,267
+Villa Xaloc
+5.0
+(5)
+더 높은 투숙객 평점
+8.4km 거리
 CASA DEL DIAMANTE
 5.0
 (105)
@@ -518,41 +419,88 @@ Villa Inés
 (18)
 더 높은 투숙객 평점
 4.5km 거리
-Agroturismo Petit Hotel Son Perdiu - Adults Only
-4.9
-(151)
-더 높은 투숙객 평점
-11km 거리
-Ca’n Fosquet
-5.0
-(12)
-더 높은 투숙객 평점
-6.7km 거리
 근처 공유숙박
 ₩1,364,810
 Preciosa villa con WiFi y aire acondicionado
 침실 4개8박
 3.6km 거리
-₩568,512
+₩565,890
 Villa 'Amelia Cerca De Cala Pi' con terraza privada, Wi-Fi y aire acondicionado
 침실 3개6박
 3.8km 거리
-₩810,465
+₩806,728
 Encantadora casa con piscina, amplia terraza, jardín y Wi-Fi
 침실 2개6박
 4.1km 거리
-₩891,945
+₩886,588
 Chalet Carrer Ondategui a pocos metros de la playa
 침실 4개8박
 4.1km 거리
-₩758,451
+₩754,953
 Casa 'Villa La Primera' con piscina privada y Wi-Fi
 침실 3개6박
 4.1km 거리
-₩385,032
+₩383,256
 Villa Carpe Diem - Casa de vacaciones Cozi Mallorca
 침실 3개6박
 4.2km 거리
 Zoëtry Mallorca에 관한 자주 묻는 질문(FAQ)
 Zoëtry Mallorca의 체크인 및 체크아웃 시간은 언제인가요?
-Zoëtry Mallorca에는 어떤 주요 편의시설이 있나요
+Zoëtry Mallorca에는 어떤 주요 편의시설이 있나요?
+Zoëtry Mallorca에서 무료 Wi-Fi를 제공하나요?
+Zoëtry Mallorca에 주차장이 있나요? 무료인가요?
+Zoëtry Mallorca에서 Catedral-Basílica de Santa María de Mallorca까지 가는 데 얼마나 걸리나요?
+Zoëtry Mallorca에서 팔마데마요르카 국제공항까지 가는 데 얼마나 걸리나요?
+Zoëtry Mallorca의 공식 별표 평점은 무엇인가요?
+비슷한 호텔
+Agroturisme Puig de Ros d'Alt
+Iberostar Selection Llaut Palma
+베녹 페티트 호텔
+Son Julia Country House
+Hipotels Gran Playa de Palma
+Iberostar Selection Playa de Palma
+근처 공유숙박
+Preciosa villa con WiFi y aire acondicionado
+Villa 'Amelia Cerca De Cala Pi' con terraza privada, Wi-Fi y aire acondicionado
+Encantadora casa con piscina, amplia terraza, jardín y Wi-Fi
+Chalet Carrer Ondategui a pocos metros de la playa
+Casa 'Villa La Primera' con piscina privada y Wi-Fi
+Villa Carpe Diem - Casa de vacaciones Cozi Mallorca
+인기 호텔
+Agroturismo Petit Hotel Son Perdiu - Adults Only
+Villa Xaloc
+CASA DEL DIAMANTE
+Sa Font Blava
+THE CRYSTAL BAY
+Villa Inés
+통화​KRW
+결과가 타임라인을 기반으로 표시될 수도 있습니다. 자세히 알아보기
+정보
+개인정보처리방침
+서비스 약관
+의견
+가격 문제
+고객센터
+데이터 정보
+웹 검색결과
+
+표시된 통화가 숙박 시설 예약 시 사용 가능한 통화와 다를 수 있습니다. 자세히 알아보기
+
+Zoëtry Mallorca
+₩410,858
+•
+9월 8일~12일
+가격 보기
+사용 안함
+도보
+자동차
+대중교통
+식당 구역
+관광명소
+쇼핑 구역
+₩410,858
+키보드 단축키
+지도 데이터 ©2027 Google, Inst. Geogr. Nacional
+50 m 
+약관
+페이지가 로드되었습니다.

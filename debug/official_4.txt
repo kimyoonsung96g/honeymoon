@@ -53,11 +53,6 @@ OCCUPANCY
 2 Adults
 0 Children
 BOOK
-
-Small gestures that change lives!
-
-IN DECEMBER, €1 FROM EVERY BOOKING AT OUR HOTELS WILL BE DONATED TO THE INSTITUTO DE APOIO À CRIANÇA (IAC).
-
 Turim Boulevard Hotel
 2027.09.17. - 2027.09.18.
 1 night
@@ -109,7 +104,16 @@ Meal plan
 Price from
 Room Only
 € 232.20
-Bed & Breakfas
+Bed & Breakfast
+€ 277.20
+Price without discount
+€ 258.00
+-10%
+Price with discount
+€ 232.20
+Add
+Included: VAT (6%).
+Direct payment at the hotel: CITY TAX OF 4€ 
 
 - Double Superior | 335자
 - Twin Superior | 352자

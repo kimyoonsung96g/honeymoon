@@ -28,6 +28,8 @@ Rooms
 Discover the hotel
 Experiences
 (11)
+EUR
+Chosen currency
 Now only the rooms you have marked as favourites are displayed.
 A world of rewards designed to revolve around you.
 Earn Free Nights: Earn points to use towards free nights, room upgrades and more.
@@ -106,7 +108,7 @@ Tramuntana Room
 NON-REFUNDABLE RESELLABLE - Web Exclusive
 Taxes included except city tax payable at the hotel
 
-If your plans change, resell your 
+If your plans 
 
 - Ponent Room | 1174자
 - Tramuntana Room | 1172자
