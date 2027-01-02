@@ -1,5 +1,5 @@
 === 아코르 공식(ALL 회원가) 2027-09-14 / 카드 11개 ===
-선택: {'room': 'Superior room with 1 double bed and city view.', 'rate': 'FLEXIBLE/무료취소·조식 필터', 'meal': 'Breakfast included', 'cancel': 'Free cancellation 필터 적용', 'cur': 'EUR', 'public': 596.97, 'member': 568.02, 'per_night': False, 'raw': 'Classic room with 1 double bed\n\n1/7\n\n1 Queen size bed(s)\n2 pers. max\nBath\n\nMember rate\n\nFrom €568.02\n\nPublic rate from €596.97\n\n3 nights\n2 adults\nTaxes and fees included.\nSee the room details\nChoose this room\nStandard room with 1 double bed\n\n1/3\n\n1 Double bed(s)\n2 pers. max\n12m²\nBath\n\nMember rate\n\nFrom €568.02\n\nPublic rate from €596.97\n\n3 nights\n2 adults\nTaxes and fees included.\nOnly 3 rooms left\nSee the room details\nChoose this room\nSuperior room with 1 double bed and city view.\n\n1/2\n\n1 Queen size bed(s)\n2 pers. max\n17m²\nCity View\n\nMember rate\n\nFrom €683.10\n\nPublic rate from €718.11\n\n3 nights'}
+선택: {'room': 'Superior room with 1 double bed and city view.', 'rate': 'FLEXIBLE/무료취소·조식 필터', 'meal': 'Breakfast included', 'cancel': 'Free cancellation 필터 적용', 'cur': 'EUR', 'public': 596.97, 'member': 568.02, 'per_night': False, 'raw': 'Classic room with 1 double bed\n\n1/7\n\n1 Queen size bed(s)\n2 pers. max\nBath\n\nMember rate\n\nFrom €568.02\n\nPublic rate from €596.97\n\n3 nights\n2 adults\nTaxes and fees included.\nSee the room details\nChoose this room\nStandard room with 1 double bed\n\n1/3\n\n1 Double bed(s)\n2 pers. max\n12m²\nBath\n\nMember rate\n\nFrom €568.02\n\nPublic rate from €596.97\n\n3 nights\n2 adults\nTaxes and fees included.\nOnly 2 rooms left\nSee the room details\nChoose this room\nSuperior room with 1 double bed and city view.\n\n1/2\n\n1 Queen size bed(s)\n2 pers. max\n17m²\nCity View\n\nMember rate\n\nFrom €683.10\n\nPublic rate from €718.11\n\n3 nights'}
 
 === 원문 ===
 Classic room with 1 double bed
@@ -39,7 +39,7 @@ Public rate from €596.97
 3 nights
 2 adults
 Taxes and fees included.
-Only 3 rooms left
+Only 2 rooms left
 See the room details
 Choose this room
 Superior room with 1 double bed and city view.
@@ -114,7 +114,7 @@ Public rate from €596.97
 3 nights
 2 adults
 Taxes and fees included.
-Only 3 rooms left
+Only 2 rooms left
 See the room details
 Choose this room
 Superior room with 1 double bed and city view.
@@ -189,7 +189,7 @@ Public rate from €596.97
 3 nights
 2 adults
 Taxes and fees included.
-Only 3 rooms left
+Only 2 rooms left
 See the room details
 Choose this room
 Superior room with 1 double bed and city view.
@@ -264,7 +264,7 @@ Public rate from €596.97
 3 nights
 2 adults
 Taxes and fees included.
-Only 3 rooms left
+Only 2 rooms left
 See the room details
 Choose this room
 Superior room with 1 double bed and city view.
@@ -339,7 +339,7 @@ Public rate from €596.97
 3 nights
 2 adults
 Taxes and fees included.
-Only 3 rooms left
+Only 2 rooms left
 See the room details
 Choose this room
 Superior room with 1 double bed and city view.
@@ -414,7 +414,7 @@ Public rate from €596.97
 3 nights
 2 adults
 Taxes and fees included.
-Only 3 rooms left
+Only 2 rooms left
 See the room details
 Choose this room
 Superior room with 1 double bed and city view.

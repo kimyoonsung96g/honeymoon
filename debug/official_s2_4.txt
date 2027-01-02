@@ -1,10 +1,10 @@
 === 원샷 공식(One Shot) 2027-09-19~2027-09-22 / https://www.oneshothotels.com/reservations/bookingstep1.html?chainSelectorValue=17576&checkin=19%2F09%2F2027&idtokenprovider=100377172&currency=KRW&idchain=501180&clientCode=&hsri=02080&lang=en&nights=3&parties=W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119XQ%3D%3D&type=chain&step=1 ===
-선택: {'room': 'One Shot Standard', 'rate': '10% off Early booking. Do not wait any longer! · 회원 혜택 적용 -5%', 'meal': 'Breakfast included', 'cancel': 'Free cancellation Until Aug 20 + ₩36,167', 'cur': 'KRW', 'public': None, 'member': 755345.0, 'per_night': 251782.0, 'strike': 883425.0, 'note': None}
+선택: {'room': 'One Shot Standard', 'rate': '10% off Early booking. Do not wait any longer! · 회원 혜택 적용 -5%', 'meal': 'Breakfast included', 'cancel': 'Free cancellation Until Aug 20 + ₩36,097', 'cur': 'KRW', 'public': None, 'member': 753493.0, 'per_night': 251164.0, 'strike': 881264.0, 'note': None}
 메모: None
-- One Shot Standard | [{'p': '₩615,251', 'strike': False}, {'p': '₩719,585', 'strike': True}] | ₩205,088 per night
-- One Shot Executive | [{'p': '₩644,121', 'strike': False}, {'p': '₩753,338', 'strike': True}] | ₩214,702 per night
-- One Shot Balcony | [{'p': '₩690,309', 'strike': False}, {'p': '₩807,358', 'strike': True}] | ₩230,098 per night
-- One Shot Premium | [{'p': '₩730,714', 'strike': False}, {'p': '₩854,626', 'strike': True}] | ₩243,571 per night
-- One Shot Terrace | [{'p': '₩846,177', 'strike': False}, {'p': '₩989,668', 'strike': True}] | ₩282,054 per night
-- One Shot Suite | [{'p': '₩961,655', 'strike': False}, {'p': '₩1,124,737', 'strike': True}] | ₩320,552 per night
-- One Shot Standard Single | [{'p': '₩615,251', 'strike': False}, {'p': '₩719,585', 'strike': True}] | ₩205,088 per night
+- One Shot Standard | [{'p': '₩613,455', 'strike': False}, {'p': '₩717,480', 'strike': True}] | ₩204,485 per night
+- One Shot Executive | [{'p': '₩642,338', 'strike': False}, {'p': '₩751,247', 'strike': True}] | ₩214,113 per night
+- One Shot Balcony | [{'p': '₩688,526', 'strike': False}, {'p': '₩805,280', 'strike': True}] | ₩229,509 per night
+- One Shot Premium | [{'p': '₩728,932', 'strike': False}, {'p': '₩852,535', 'strike': True}] | ₩242,982 per night
+- One Shot Terrace | [{'p': '₩844,395', 'strike': False}, {'p': '₩987,577', 'strike': True}] | ₩281,465 per night
+- One Shot Suite | [{'p': '₩959,858', 'strike': False}, {'p': '₩1,122,632', 'strike': True}] | ₩319,948 per night
+- One Shot Standard Single | [{'p': '₩613,455', 'strike': False}, {'p': '₩717,480', 'strike': True}] | ₩204,485 per night
